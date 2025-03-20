@@ -46,7 +46,19 @@ public class JwtTokenProvider {
     }
 
     private SecretKey key() {
-        return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+        try {
+            // Try original method first
+            return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+        } catch (Exception e) {
+            try {
+                // If that fails, derive a 256-bit key using SHA-256
+                java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+                byte[] hashedKey = digest.digest(jwtSecret.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                return Keys.hmacShaKeyFor(hashedKey);
+            } catch (java.security.NoSuchAlgorithmException nsaEx) {
+                throw new RuntimeException("Error creating JWT key", nsaEx);
+            }
+        }
     }
 
     /**
