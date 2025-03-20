@@ -17,9 +17,7 @@ public class RegisterDto {
     private String username;
     private String email;
     private String password;
-	public RegisterDto(String string, String string2, String string3, String string4) {
-		// TODO Auto-generated constructor stub
-	}
+
 	public String getUsername() {
 		// TODO Auto-generated method stub
 		return null;
