@@ -43,12 +43,12 @@ class RecipeRepositoryTest {
         recipeRepository.deleteAll();
 
         final Map<String, Integer> ingredients1 = new HashMap<String, Integer>();
-        ingredients1.put( "Coffee", 5 );
+        ingredients1.put( "Coffee Beans", 5 );
         ingredients1.put( "Milk", 9 );
         ingredients1.put( "Sugar", 14 );
         ingredients1.put( "Chocolate", 23 );
         final Map<String, Integer> ingredients2 = new HashMap<String, Integer>();
-        ingredients2.put( "Coffee", 15 );
+        ingredients2.put( "Coffee Beans", 15 );
         ingredients2.put( "Milk", 10 );
         ingredients2.put( "Sugar", 10 );
         ingredients2.put( "Chocolate", 13 );

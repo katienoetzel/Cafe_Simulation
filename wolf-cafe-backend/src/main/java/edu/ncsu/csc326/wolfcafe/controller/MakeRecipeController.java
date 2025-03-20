@@ -3,6 +3,7 @@ package edu.ncsu.csc326.wolfcafe.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,6 +49,7 @@ public class MakeRecipeController {
      *            amount paid
      * @return The change the customer is due if successful
      */
+	@PreAuthorize("hasRole('STAFF')")
 	@PostMapping("{name}")
 	public ResponseEntity<Integer> makeRecipe(@PathVariable("name") String recipeName, @RequestBody Integer amtPaid) {
 		RecipeDto recipeDto = recipeService.getRecipeByName(recipeName);

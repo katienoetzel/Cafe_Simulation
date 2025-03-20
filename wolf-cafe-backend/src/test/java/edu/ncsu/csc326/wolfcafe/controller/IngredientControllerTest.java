@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,6 +50,7 @@ public class IngredientControllerTest {
 	 */
 	@Test
 	@Transactional
+	@WithMockUser(username = "staff", roles = "STAFF")
 	void testCreateIngredientValid() throws Exception {
 		IngredientDto ingredient1 = new IngredientDto(1L, "Coffee", 5);
 		
@@ -67,6 +69,7 @@ public class IngredientControllerTest {
 	 */
 	@Test
 	@Transactional
+	@WithMockUser(username = "staff", roles = "STAFF")
 	void testCreateIngredientInvalidUnit() throws Exception {
 		IngredientDto ingredient1 = new IngredientDto(1L, "Pumpkin", 0);
 		
@@ -83,6 +86,7 @@ public class IngredientControllerTest {
 	 */
 	@Test
 	@Transactional
+	@WithMockUser(username = "staff", roles = "STAFF")
 	void testCreateIngredientDuplicateName() throws Exception {
 IngredientDto ingredient1 = new IngredientDto(1L, "Coffee", 5);
 		
@@ -108,6 +112,7 @@ IngredientDto ingredient1 = new IngredientDto(1L, "Coffee", 5);
 	 */
 	@Test
 	@Transactional
+	@WithMockUser(username = "staff", roles = "STAFF")
 	void testGetIngredients() throws Exception {
 		IngredientDto ingredient1 = new IngredientDto(null, "Coffee", 5);
 		

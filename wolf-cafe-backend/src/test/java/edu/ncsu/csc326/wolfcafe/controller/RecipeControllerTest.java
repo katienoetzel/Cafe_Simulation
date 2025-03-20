@@ -9,12 +9,15 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -48,9 +51,7 @@ public class RecipeControllerTest {
     @Autowired
     private RecipeRepository recipeRepository;
 
-    /** Reference to EntityManager */
-    @Autowired
-    private EntityManager    entityManager;
+
 
     /**
      * Sets up the test case.
@@ -70,6 +71,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
+    @WithMockUser(username = "staff", roles = "STAFF")
     public void testGetRecipe () throws Exception {
         final String recipe = mvc.perform( get( "/api/recipes" ) ).andDo( print() ).andExpect( status().isOk() )
                 .andReturn().getResponse().getContentAsString();
@@ -92,12 +94,13 @@ public class RecipeControllerTest {
      * @throws Exception
      */
     @Test
-    @Transactional
+    @WithMockUser(username = "staff", roles = "STAFF")
     public void testCreateRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
         final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -115,6 +118,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
+    @WithMockUser(username = "staff", roles = "STAFF")
     public void testCreateRecipeDupeName () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
@@ -139,6 +143,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
+    @WithMockUser(username = "staff", roles = "STAFF")
     public void testEditRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
@@ -169,6 +174,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
+    @WithMockUser(username = "staff", roles = "STAFF")
     public void testDeleteRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
