@@ -39,4 +39,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
      * @return true if username exists for a user
      */
     Boolean existsByUsername(String username);
+
+
 }

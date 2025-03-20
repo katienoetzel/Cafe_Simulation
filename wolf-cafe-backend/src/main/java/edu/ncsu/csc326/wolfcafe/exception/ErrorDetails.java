@@ -16,7 +16,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class ErrorDetails {
 
-    private LocalDateTime timeStamp;
+
+	private LocalDateTime timeStamp;
     private String message;
     private String details;
 }
