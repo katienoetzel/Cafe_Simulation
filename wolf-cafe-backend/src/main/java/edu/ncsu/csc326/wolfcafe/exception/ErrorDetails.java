@@ -16,7 +16,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class ErrorDetails {
 
-    private LocalDateTime timeStamp;
+    public ErrorDetails(LocalDateTime now, String message2, String description) {
+		// TODO Auto-generated constructor stub
+	}
+	private LocalDateTime timeStamp;
     private String message;
     private String details;
 }

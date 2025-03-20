@@ -25,6 +25,18 @@ public class Item {
     private String description;
     @Column(nullable = false)
     private double price;
+	public void setName(Object name2) {
+		// TODO Auto-generated method stub
+		
+	}
+	public void setDescription(Object description2) {
+		// TODO Auto-generated method stub
+		
+	}
+	public void setPrice(Object price2) {
+		// TODO Auto-generated method stub
+		
+	}
 
 
 }

@@ -20,6 +20,14 @@ public class Role {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+	public void setName(String name2) {
+		// TODO Auto-generated method stub
+		
+	}
+	public String getName() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 
 }

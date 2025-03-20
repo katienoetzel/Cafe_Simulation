@@ -1,7 +1,7 @@
-package edu.ncsu.csc326.coffee_maker.mapper;
+package edu.ncsu.csc326.wolfcafe.mapper;
 
-import edu.ncsu.csc326.coffee_maker.dto.RecipeDto;
-import edu.ncsu.csc326.coffee_maker.entity.Recipe;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.entity.Recipe;
 
 /**
  * Converts between RecipeDto and Recipe entity

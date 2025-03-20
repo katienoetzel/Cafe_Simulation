@@ -1,4 +1,4 @@
-package edu.ncsu.csc326.coffee_maker.controllers;
+package edu.ncsu.csc326.wolfcafe.controller;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -21,10 +21,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import edu.ncsu.csc326.coffee_maker.TestUtils;
-import edu.ncsu.csc326.coffee_maker.dto.RecipeDto;
-import edu.ncsu.csc326.coffee_maker.repositories.RecipeRepository;
-import edu.ncsu.csc326.coffee_maker.services.RecipeService;
+import edu.ncsu.csc326.wolfcafe.TestUtils;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.repository.RecipeRepository;
+import edu.ncsu.csc326.wolfcafe.service.RecipeService;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 

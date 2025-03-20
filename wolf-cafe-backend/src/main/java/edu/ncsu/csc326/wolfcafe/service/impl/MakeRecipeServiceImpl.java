@@ -1,16 +1,16 @@
-package edu.ncsu.csc326.coffee_maker.services.impl;
+package edu.ncsu.csc326.wolfcafe.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import edu.ncsu.csc326.coffee_maker.dto.InventoryDto;
-import edu.ncsu.csc326.coffee_maker.dto.RecipeDto;
-import edu.ncsu.csc326.coffee_maker.entity.Inventory;
-import edu.ncsu.csc326.coffee_maker.entity.Recipe;
-import edu.ncsu.csc326.coffee_maker.mapper.InventoryMapper;
-import edu.ncsu.csc326.coffee_maker.mapper.RecipeMapper;
-import edu.ncsu.csc326.coffee_maker.repositories.InventoryRepository;
-import edu.ncsu.csc326.coffee_maker.services.MakeRecipeService;
+import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.entity.Inventory;
+import edu.ncsu.csc326.wolfcafe.entity.Recipe;
+import edu.ncsu.csc326.wolfcafe.mapper.InventoryMapper;
+import edu.ncsu.csc326.wolfcafe.mapper.RecipeMapper;
+import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
+import edu.ncsu.csc326.wolfcafe.service.MakeRecipeService;
 
 /**
  * Implementation of the MakeRecipeService interface.

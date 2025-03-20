@@ -1,4 +1,4 @@
-package edu.ncsu.csc326.coffee_maker.controllers;
+package edu.ncsu.csc326.wolfcafe.controller;
 
 import java.util.List;
 
@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import edu.ncsu.csc326.coffee_maker.dto.IngredientDto;
-import edu.ncsu.csc326.coffee_maker.services.IngredientService;
+import edu.ncsu.csc326.wolfcafe.dto.IngredientDto;
+import edu.ncsu.csc326.wolfcafe.service.IngredientService;
 
 /**
  * Controller for the CoffeeMaker application's ingredients.

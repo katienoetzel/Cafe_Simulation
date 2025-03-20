@@ -1,4 +1,4 @@
-package edu.ncsu.csc326.coffee_maker.controllers;
+package edu.ncsu.csc326.wolfcafe.controller;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -12,9 +12,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-import edu.ncsu.csc326.coffee_maker.dto.IngredientDto;
-import edu.ncsu.csc326.coffee_maker.repositories.IngredientRepository;
-import edu.ncsu.csc326.coffee_maker.TestUtils;
+import edu.ncsu.csc326.wolfcafe.dto.IngredientDto;
+import edu.ncsu.csc326.wolfcafe.repository.IngredientRepository;
+import edu.ncsu.csc326.wolfcafe.TestUtils;
 
 /**
  * Tests the IngredientController class

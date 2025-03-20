@@ -1,7 +1,7 @@
-package edu.ncsu.csc326.coffee_maker.mapper;
+package edu.ncsu.csc326.wolfcafe.mapper;
 
-import edu.ncsu.csc326.coffee_maker.dto.InventoryDto;
-import edu.ncsu.csc326.coffee_maker.entity.Inventory;
+import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
+import edu.ncsu.csc326.wolfcafe.entity.Inventory;
 
 /**
  * Converts between InventoryDto and Inventory entity.

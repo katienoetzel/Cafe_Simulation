@@ -1,10 +1,10 @@
 /**
  * 
  */
-package edu.ncsu.csc326.coffee_maker.mapper;
+package edu.ncsu.csc326.wolfcafe.mapper;
 
-import edu.ncsu.csc326.coffee_maker.dto.IngredientDto;
-import edu.ncsu.csc326.coffee_maker.entity.Ingredient;
+import edu.ncsu.csc326.wolfcafe.dto.IngredientDto;
+import edu.ncsu.csc326.wolfcafe.entity.Ingredient;
 
 /**
  * Converts between IngredientDto and Ingredient entity.

@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.Collection;
+import java.util.Optional;
 
 /**
  * System user.
@@ -34,5 +35,37 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id")
     )
     private Collection<Role> roles;
+	public void setName(String name2) {
+		// TODO Auto-generated method stub
+		
+	}
+	public void setUsername(String username2) {
+		// TODO Auto-generated method stub
+		
+	}
+	public void setEmail(String email2) {
+		// TODO Auto-generated method stub
+		
+	}
+	public void setPassword(String encode) {
+		// TODO Auto-generated method stub
+		
+	}
+	public void setRoles(Collection<Role> roles2) {
+		// TODO Auto-generated method stub
+		
+	}
+	public Collection<Role> getRoles() {
+		// TODO Auto-generated method stub
+		return roles;
+	}
+	public String getPassword() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	public String getName() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

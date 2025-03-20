@@ -1,5 +1,5 @@
 
-package edu.ncsu.csc326.coffee_maker.services.impl;
+package edu.ncsu.csc326.wolfcafe.service.impl;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -7,16 +7,16 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import edu.ncsu.csc326.coffee_maker.dto.IngredientDto;
-import edu.ncsu.csc326.coffee_maker.entity.Ingredient;
-import edu.ncsu.csc326.coffee_maker.entity.Inventory;
-import edu.ncsu.csc326.coffee_maker.exception.ResourceNotFoundException;
-import edu.ncsu.csc326.coffee_maker.mapper.IngredientMapper;
-import edu.ncsu.csc326.coffee_maker.mapper.InventoryMapper;
-import edu.ncsu.csc326.coffee_maker.repositories.IngredientRepository;
-import edu.ncsu.csc326.coffee_maker.repositories.InventoryRepository;
-import edu.ncsu.csc326.coffee_maker.services.IngredientService;
-import edu.ncsu.csc326.coffee_maker.services.InventoryService;
+import edu.ncsu.csc326.wolfcafe.dto.IngredientDto;
+import edu.ncsu.csc326.wolfcafe.entity.Ingredient;
+import edu.ncsu.csc326.wolfcafe.entity.Inventory;
+import edu.ncsu.csc326.wolfcafe.exception.ResourceNotFoundException;
+import edu.ncsu.csc326.wolfcafe.mapper.IngredientMapper;
+import edu.ncsu.csc326.wolfcafe.mapper.InventoryMapper;
+import edu.ncsu.csc326.wolfcafe.repository.IngredientRepository;
+import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
+import edu.ncsu.csc326.wolfcafe.service.IngredientService;
+import edu.ncsu.csc326.wolfcafe.service.InventoryService;
 
 /**
  * Implementation of the IngredientService interface.

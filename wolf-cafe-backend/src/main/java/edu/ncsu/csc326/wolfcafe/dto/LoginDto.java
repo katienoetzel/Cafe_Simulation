@@ -16,5 +16,16 @@ public class LoginDto {
 
     private String usernameOrEmail;
     private String password;
+	public LoginDto(String string, String adminUserPassword) {
+		// TODO Auto-generated constructor stub
+	}
+	public Object getUsernameOrEmail() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	public Object getPassword() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

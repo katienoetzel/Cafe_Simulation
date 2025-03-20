@@ -1,10 +1,10 @@
-package edu.ncsu.csc326.coffee_maker.repositories;
+package edu.ncsu.csc326.wolfcafe.repository;
 
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import edu.ncsu.csc326.coffee_maker.entity.Ingredient;
+import edu.ncsu.csc326.wolfcafe.entity.Ingredient;
 
 
 /**

@@ -11,6 +11,9 @@ import org.springframework.http.HttpStatus;
 @AllArgsConstructor
 public class WolfCafeAPIException extends RuntimeException {
     
+	public WolfCafeAPIException(HttpStatus badRequest, String string) {
+		// TODO Auto-generated constructor stub
+	}
 	private static final long serialVersionUID = 1L;
 	private HttpStatus status;
     private String message;
