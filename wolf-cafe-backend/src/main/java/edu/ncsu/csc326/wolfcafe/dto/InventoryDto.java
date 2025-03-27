@@ -62,7 +62,7 @@ public class InventoryDto {
      *            the name of the ingredient
      * @return amount of the ingredient
      */
-    public Integer getIngredient ( final String ingredientName ) {
+    public Integer getAmount ( final String ingredientName ) {
         final Integer amount = ingredients.get( ingredientName );
         if ( amount != null ) {
             return amount;
@@ -79,7 +79,7 @@ public class InventoryDto {
      * @param amount
      *            amount of the ingredient
      */
-    public void setIngredient ( final String ingredientName, final int amount ) {
+    public void setAmount ( final String ingredientName, final int amount ) {
         if ( amount >= 0 ) {
             ingredients.put( ingredientName, amount );
         }

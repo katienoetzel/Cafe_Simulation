@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.entity.Ingredient;
 import edu.ncsu.csc326.wolfcafe.entity.Inventory;
 import edu.ncsu.csc326.wolfcafe.entity.Recipe;
 import edu.ncsu.csc326.wolfcafe.mapper.InventoryMapper;
@@ -38,13 +39,11 @@ public class MakeRecipeServiceImpl implements MakeRecipeService {
         final Recipe recipe = RecipeMapper.mapToRecipe( recipeDto );
 
         if ( enoughIngredients( inventory, recipe ) ) {
-            // inventory.setCoffee( inventory.getCoffee() - recipe.getCoffee()
-            // );
-            // inventory.setMilk( inventory.getMilk() - recipe.getMilk() );
-            // inventory.setSugar( inventory.getSugar() - recipe.getSugar() );
-            // inventory.setChocolate( inventory.getChocolate() -
-            // recipe.getChocolate() );
 
+            for ( final Ingredient i : recipe.getIngredients() ) {
+                final int newAmount = inventory.getIngredientAmount( i ) - recipe.getIngredientAmount( i );
+                inventory.setIngredientAmount( i, newAmount );
+            }
             inventoryRepository.save( inventory );
             return true;
         }
@@ -63,18 +62,13 @@ public class MakeRecipeServiceImpl implements MakeRecipeService {
      */
     private boolean enoughIngredients ( final Inventory inventory, final Recipe recipe ) {
         final boolean isEnough = true;
-        // if ( inventory.getCoffee() < recipe.getCoffee() ) {
-        // isEnough = false;
-        // }
-        // if ( inventory.getMilk() < recipe.getMilk() ) {
-        // isEnough = false;
-        // }
-        // if ( inventory.getSugar() < recipe.getSugar() ) {
-        // isEnough = false;
-        // }
-        // if ( inventory.getChocolate() < recipe.getChocolate() ) {
-        // isEnough = false;
-        // }
+        for ( final Ingredient i : recipe.getIngredients() ) { // check
+            // ingredient
+            // amounts
+            if ( inventory.getIngredientAmount( i ) < recipe.getIngredientAmount( i ) ) {
+                return false;
+            }
+        }
         return isEnough;
     }
 
