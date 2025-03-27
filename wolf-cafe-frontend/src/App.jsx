@@ -6,6 +6,8 @@ import ListItemsComponent from './components/ListItemsComponent'
 import ItemComponent from './components/ItemComponent'
 import RegisterComponent from './components/RegisterComponent'
 import LoginComponent from './components/LoginComponent'
+import StaffHomeComponent from './components/StaffHomeComponent'
+import AdminHomeComponent from './components/AdminHomeComponent'
 import { isUserLoggedIn } from './services/AuthService'
 
 function App() {
@@ -27,6 +29,8 @@ function App() {
 		<Route path='/register' element={<RegisterComponent />}></Route>
 		<Route path='/login' element={<LoginComponent />}></Route>
 		<Route path='/items' element={<AuthenticatedRoute><ListItemsComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/staff-home' element={<AuthenticatedRoute><StaffHomeComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/admin-home' element={<AuthenticatedRoute><AdminHomeComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/add-item' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/update-item/:id' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 	  </Routes>

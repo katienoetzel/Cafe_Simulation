@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { loginAPICall, saveLoggedInUser, storeToken } from '../services/AuthService'
+import { loginAPICall, saveLoggedInUser, storeToken, isAdminUser, isCustomerUser, isStaffUser } from '../services/AuthService'
 import { useNavigate } from 'react-router-dom'
 
 const LoginComponent = () => {
@@ -26,8 +26,17 @@ const LoginComponent = () => {
 
             storeToken(token)
             saveLoggedInUser(usernameOrEmail, role)
-
-            navigator('/items')
+			
+			if (isCustomerUser) {
+				navigator('/items')
+			}
+			else if (isStaffUser) {
+				navigator('/staff-home')
+			}
+			else if (isAdminUser) {
+				navigator('/admin-home')
+			}
+            
 
             window.location.reload(false)
         }).catch(error => {
