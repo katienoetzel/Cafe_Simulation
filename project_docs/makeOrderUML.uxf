@@ -1,0 +1,309 @@
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLPackage</id><coordinates><x>96</x><y>104</y><w>872</w><h>328</h></coordinates><panel_attributes>edu.ncsu.csc326.coffee_maker.entity
+--
+bg=red</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>104</x><y>272</y><w>208</w><h>136</h></coordinates><panel_attributes>Inventory
+--
+-id: Long
+-inventoryMap: HashMap&lt;String, Integer&gt;
+--
+Inventory()
+Inventory(id:Long, ingredients:
+Map&lt;String, Ingredient&gt;)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>304</x><y>448</y><w>848</w><h>160</h></coordinates><panel_attributes>edu.ncsu.csc326.coffee_maker.repository
+--
+bg=orange</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>408</x><y>488</y><w>200</w><h>64</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+InventoryRepository
+--
+--
++findById(id:Long): Optional&lt;Inventory&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>64</x><y>616</y><w>1616</w><h>400</h></coordinates><panel_attributes>edu.ncsu.csc326.coffee_maker.services
+--
+bg=yellow</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>72</x><y>712</y><w>264</w><h>96</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+InventoryService
+--
+--
+/+createInventory(inventoryDto:InventoryDto):InventoryDto/
+/+getInventory():InventoryDto/
+/+updateInventory(inventoryDto:InventoryDto):InventoryDto/
+/+updateInventory(ingredientDto:IngredientDto):IngredientDto/
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>336</x><y>736</y><w>280</w><h>120</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+RecipeService
+--
+--
+/+createRecipe(recipeDto:RecipeDto):RecipeDto/
+/+getRecipeById(recipeId:Long):RecipeDto/
+/+getRecipeByName(recipeName:String):RecipeDto/
+/+isDuplicateName(recipeName:String):boolean/
+/+getAllRecipes():List&lt;RecipeDto&gt;/
+/+updateRecipe(recipeId:Long, recipeDto:RecipeDto):RecipeDto/
+/+deleteRecipe(recipeId:Long):void/
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>744</y><w>208</w><h>80</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+MakeRecipeService
+--
+--
+/+makeRecipe(inventoryDto:InventoryDto, /
+/recipeDto:RecipeDto):boolean/
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>64</x><y>856</y><w>1608</w><h>160</h></coordinates><panel_attributes>edu.ncsu.csc326.coffee_maker.services.impl
+--
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>112</x><y>904</y><w>280</w><h>104</h></coordinates><panel_attributes>InventoryServiceImpl
+--
+
+--
++createInventory(inventoryDto:InventoryDto):InventoryDto
++getInventory():InventoryDto
++updateInventory(inventoryDto:InventoryDto):InventoryDto
++updateInventory(ingredientDto:IngredientDto):IngredientDto
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>400</x><y>888</y><w>296</w><h>120</h></coordinates><panel_attributes>RecipeService
+--
+
+--
++createRecipe(recipeDto:RecipeDto):RecipeDto
++getRecipeById(recipeId:Long):RecipeDto
++getRecipeByName(recipeName:String):RecipeDto
++isDuplicateName(recipeName:String):boolean
++getAllRecipes():List&lt;RecipeDto&gt;
++updateRecipe(recipeId:Long, recipeDto:RecipeDto):RecipeDto
++deleteRecipe(recipeId:Long):void
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>968</x><y>904</y><w>192</w><h>96</h></coordinates><panel_attributes>MakeRecipeService
+--
+
+--
++makeRecipe(inventoryDto:
+InventoryDto, recipeDto:RecipeDto):boolean
+-enoughIngredients(inventoryDto:InventoryDto,
+ recipeDto:RecipeDto):boolean
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>280</x><y>800</y><w>56</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;50;130</additional_attributes></element><element><id>Relation</id><coordinates><x>464</x><y>848</y><w>24</w><h>56</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>1048</x><y>816</y><w>24</w><h>104</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>0</x><y>504</y><w>424</w><h>304</h></coordinates><panel_attributes>lt=&lt;-
+inventoryRepository</panel_attributes><additional_attributes>510;20;20;20;20;360;80;360</additional_attributes></element><element><id>Relation</id><coordinates><x>624</x><y>536</y><w>392</w><h>368</h></coordinates><panel_attributes>lt=&lt;-
+sellableRepository</panel_attributes><additional_attributes>470;10;470;50;10;50;10;440</additional_attributes></element><element><id>Relation</id><coordinates><x>472</x><y>544</y><w>552</w><h>376</h></coordinates><panel_attributes>lt=&lt;-
+inventoryRepository</panel_attributes><additional_attributes>10;10;10;200;570;200;570;400;670;400;670;450</additional_attributes></element><element><id>UMLPackage</id><coordinates><x>968</x><y>0</y><w>432</w><h>464</h></coordinates><panel_attributes>edu.ncsu.csc326.coffee_maker.dto
+--
+bg=#800080</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>96</x><y>1096</y><w>1464</w><h>152</h></coordinates><panel_attributes>edu.ncsu.csc326.coffee_maker.controllers
+--
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>112</x><y>1128</y><w>240</w><h>80</h></coordinates><panel_attributes>InventoryController
+--
+
+--
++getInventory():ResponseEntity&lt;InventoryDto&gt;
++updateInventory(inventoryDto:InventoryDto):
+              ResponseEntity&lt;InventoryDto&gt;
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>368</x><y>1136</y><w>304</w><h>88</h></coordinates><panel_attributes>RecipeController
+--
+
+--
++getRecipes():List&lt;RecipeDto&gt;
++getRecipe(name:String):ResponseEntity&lt;RecipeDto&gt;
++createRecipe(recipeDto:RecipeDto):ResponseEntity&lt;RecipeDto&gt;
++deleteRecipe(recipeId:Long):ResponseEntity&lt;String&gt;
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>224</x><y>1000</y><w>96</w><h>144</h></coordinates><panel_attributes>lt=&lt;-
+inventoryService</panel_attributes><additional_attributes>10;10;10;160</additional_attributes></element><element><id>Relation</id><coordinates><x>416</x><y>1000</y><w>88</w><h>152</h></coordinates><panel_attributes>lt=&lt;-
+recipeService</panel_attributes><additional_attributes>20;10;10;170</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>1000</y><w>440</w><h>144</h></coordinates><panel_attributes>lt=&lt;-
+inventoryService</panel_attributes><additional_attributes>10;10;10;90;530;90;530;160</additional_attributes></element><element><id>Relation</id><coordinates><x>608</x><y>1000</y><w>240</w><h>144</h></coordinates><panel_attributes>lt=&lt;-
+recipeService</panel_attributes><additional_attributes>10;10;10;80;280;80;280;160</additional_attributes></element><element><id>Relation</id><coordinates><x>872</x><y>992</y><w>160</w><h>152</h></coordinates><panel_attributes>lt=&lt;-
+makeRecipeService</panel_attributes><additional_attributes>160;10;160;140;10;140;10;170</additional_attributes></element><element><id>UMLClass</id><coordinates><x>536</x><y>256</y><w>160</w><h>168</h></coordinates><panel_attributes>Ingredient
+--
+-id: Long
+-name: String
+-amount: Integer
+--
+Ingredient()
+Ingredient(id:Long, name:String,
+ amount: Integer)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>656</x><y>488</y><w>240</w><h>56</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+IngredientRepository
+--
+--
++findByName(name:String): Optional&lt;Ingredient&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1152</x><y>712</y><w>256</w><h>120</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+IngredientService
+--
+--
+/+addIngredient(ingredientDto:IngredientDto):IngredientDto/
+/+getIngredientById(ingredientId:Long):IngredientDto/
+/+getIngredientByName(recipeName:String):IngredientDto/
+/+isDuplicateName(ingredientName:String):boolean/
+/+getAllIngredients():List&lt;IngredientDto&gt;/
+/+deleteIngredient(ingredientId:Long):void/</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1168</x><y>896</y><w>216</w><h>120</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+IngredientService
+--
+--
++addIngredient(ingredientDto:IngredientDto):IngredientDto
++getIngredientById(ingredientId:Long):IngredientDto
++getIngredientByName(recipeName:String):IngredientDto
++isDuplicateName(ingredientName:String):boolean
++getAllIngredients():List&lt;IngredientDto&gt;
++deleteIngredient(ingredientId:Long):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1256</x><y>824</y><w>24</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>832</x><y>536</y><w>328</w><h>384</h></coordinates><panel_attributes>lt=&lt;-
+ingredientRepository</panel_attributes><additional_attributes>10;10;10;150;390;150;390;460</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1184</x><y>1128</y><w>288</w><h>112</h></coordinates><panel_attributes>IngredientController
+--
+
+--
++getIngredients():List&lt;IngredientDto&gt;
++getIngredient(name:String):
+ResponseEntity&lt;IngredientDto&gt;
++createIngredient(ingredientDto:IngredientDto):
+ResponseEntity&lt;IngredientDto&gt;
++deleteIngredient(ingredientId:Long):ResponseEntity&lt;String&gt;
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1208</x><y>1008</y><w>104</w><h>136</h></coordinates><panel_attributes>lt=&lt;-
+ingredientService</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>UMLClass</id><coordinates><x>720</x><y>1128</y><w>200</w><h>104</h></coordinates><panel_attributes>MakeOrderController
+--
+
+--
++makeRecipe(name:String, 
+amtPaid:Integer):ResponseEntity&lt;Integer&gt;
+-makeRecipe(toPurchase:
+RecipeDto, amtPaid:int):int
++makeOrder(order:RecipeDtp
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>360</x><y>1000</y><w>1008</w><h>144</h></coordinates><panel_attributes>lt=&lt;-
+inventoryService</panel_attributes><additional_attributes>10;10;10;60;1240;60;1240;160</additional_attributes></element><element><id>UMLClass</id><coordinates><x>320</x><y>248</y><w>208</w><h>168</h></coordinates><panel_attributes>Recipe
+--
+-id: Long
+-name: String
+-price: Integer
+-ingredients:HashMap&lt;String, Integer&gt;
+--
+Recipe()
+Recipe(id:Long, name:String, 
+price:Integer,
+ ingredients:HashMap&lt;String, Integer&gt;)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>976</x><y>312</y><w>200</w><h>136</h></coordinates><panel_attributes>InventoryDto
+--
+-id: Long
+-inventoryMap: HashMap&lt;String, Integer&gt;
+--
+Inventory()
+Inventory(id:Long, ingredients:
+Map&lt;String, Ingredient&gt;)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1184</x><y>352</y><w>168</w><h>112</h></coordinates><panel_attributes>IngredientDto
+--
+-id: Long
+-name: String
+-amount: Integer
+--
+Ingredient()
+Ingredient(id:Long, name:String, 
+amount: Integer)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>976</x><y>136</y><w>208</w><h>168</h></coordinates><panel_attributes>RecipeDto
+--
+-id: Long
+-name: String
+-price: Integer
+-ingredients:HashMap&lt;String, Integer&gt;
+--
+Recipe()
+Recipe(id:Long, name:String, 
+price:Integer,
+ ingredients:HashMap&lt;String, Integer&gt;)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>720</x><y>264</y><w>208</w><h>168</h></coordinates><panel_attributes>Item
+--
+-id: Long
+-name: String
+-price: Integer
+-amount: Integer
+--
+Item()
+Item(id:Long, name:String, 
+price:Integer)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1192</x><y>208</y><w>136</w><h>144</h></coordinates><panel_attributes>ItemDto
+--
+-id: Long
+-name: String
+-price: Integer
+--
+Item()
+Item(id:Long, name:String, 
+price:Integer)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>664</x><y>720</y><w>256</w><h>128</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+ItemService
+--
+--
+/+createItem(itemDto:ItemDto):ItemDto/
+/+getItemById(itemId:Long):ItemDto/
+/+getItemByName(itemName:String):ItemDto/
+/+isDuplicateName(itemName:String):boolean/
+/+getAllItems():List&lt;ItemDto&gt;/
+/+updateItem(itemId:Long, itemDto:ItemDto):ItemDto/
+/+deleteItem(itemId:Long):void/
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>704</x><y>888</y><w>256</w><h>128</h></coordinates><panel_attributes>ItemService
+--
+--
++createItem(itemDto:ItemDto):ItemDto
++getItemById(itemId:Long):ItemDto
++getItemByName(itemName:String):ItemDto
++isDuplicateName(itemName:String):boolean
++getAllItems():List&lt;ItemDto&gt;
++updateItem(itemId:Long, itemDto:ItemDto):ItemDto
++deleteItem(itemId:Long):void
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>888</x><y>840</y><w>24</w><h>48</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>UMLClass</id><coordinates><x>928</x><y>1128</y><w>240</w><h>96</h></coordinates><panel_attributes>ItemController
+--
+
+--
++getItems():List&lt;ItemDto&gt;
++getItem(name:String):ResponseEntity&lt;ItemDto&gt;
++createItem(itemDto:ItemDto):ResponseEntity&lt;ItemDto&gt;
++deleteItem(itemId:Long):ResponseEntity&lt;String&gt;
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>840</x><y>1008</y><w>72</w><h>136</h></coordinates><panel_attributes>lt=&lt;-
+itemService</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>UMLClass</id><coordinates><x>112</x><y>136</y><w>208</w><h>128</h></coordinates><panel_attributes>Order
+--
+-id: Long
+-name: String
+-price: Integer
+-items:HashMap&lt;Sellable, Integer&gt;
+--
+Order()
+Order(id:Long, name:String, 
+price:Integer,
+ items:HashMap&lt;Sellable, Integer&gt;)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>400</x><y>136</y><w>208</w><h>80</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+Sellable
+--
+--
+/+getPrice()/
+/+setPrice()/
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>440</x><y>208</y><w>48</w><h>56</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;40;50</additional_attributes></element><element><id>Relation</id><coordinates><x>584</x><y>208</y><w>240</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;280;70</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1192</x><y>72</y><w>208</w><h>128</h></coordinates><panel_attributes>OrderDto
+--
+-id: Long
+-name: String
+-price: Integer
+-items:HashMap&lt;String, Integer&gt;
+--
+Order()
+Order(id:Long, name:String, 
+price:Integer,
+ items:HashMap&lt;Sellable, Integer&gt;)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>688</x><y>136</y><w>208</w><h>80</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+Storeable
+--
+--
+/+setAmount()/
+/+getAmount()/
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>776</x><y>208</y><w>144</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;160;70</additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>208</y><w>112</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>120;10;10;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1448</x><y>704</y><w>208</w><h>80</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+MakeOrderService
+--
+--
+/+makeOrder(inventoryDto:InventoryDto, /
+/orderDto:OrderDto):boolean/
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1432</x><y>912</y><w>208</w><h>80</h></coordinates><panel_attributes>MakeOrderService
+--
+--
++makeOrder(inventoryDto:InventoryDto,
+orderDto:OrderDto):boolean
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1528</x><y>776</y><w>32</w><h>152</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>20;10;10;170</additional_attributes></element><element><id>UMLClass</id><coordinates><x>920</x><y>488</y><w>216</w><h>56</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+SellableRepository
+--
+--
++findByName(name:String): Optional&lt;Item&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>920</x><y>1008</y><w>192</w><h>136</h></coordinates><panel_attributes>lt=&lt;-
+itemService</panel_attributes><additional_attributes>10;10;10;70;220;70;220;150</additional_attributes></element><element><id>Relation</id><coordinates><x>920</x><y>536</y><w>200</w><h>368</h></coordinates><panel_attributes>lt=&lt;-
+sellableRepository</panel_attributes><additional_attributes>230;10;230;80;10;80;10;440</additional_attributes></element><element><id>Relation</id><coordinates><x>448</x><y>544</y><w>1088</w><h>384</h></coordinates><panel_attributes>lt=&lt;-
+inventoryRepository</panel_attributes><additional_attributes>10;10;10;160;1210;170;1210;380;1340;380;1340;460</additional_attributes></element><element><id>Relation</id><coordinates><x>1128</x><y>512</y><w>592</w><h>456</h></coordinates><panel_attributes>lt=&lt;-
+sellableRepository</panel_attributes><additional_attributes>10;20;720;20;720;550;640;550</additional_attributes></element></diagram>
