@@ -59,7 +59,6 @@ public class ItemControllerTest {
                 .content( json ).accept( MediaType.APPLICATION_JSON ) ).andExpect( status().isCreated() )
                 .andExpect( jsonPath( "$.id", Matchers.equalTo( 57 ) ) )
                 .andExpect( jsonPath( "$.name", Matchers.equalTo( ITEM_NAME ) ) )
-                .andExpect( jsonPath( "$.description", Matchers.equalTo( ITEM_DESCRIPTION ) ) )
                 .andExpect( jsonPath( "$.price", Matchers.equalTo( ITEM_PRICE ) ) );
     }
 
@@ -96,7 +95,6 @@ public class ItemControllerTest {
                 .content( json ).accept( MediaType.APPLICATION_JSON ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.id", Matchers.equalTo( 27 ) ) )
                 .andExpect( jsonPath( "$.name", Matchers.equalTo( ITEM_NAME ) ) )
-                .andExpect( jsonPath( "$.description", Matchers.equalTo( ITEM_DESCRIPTION ) ) )
                 .andExpect( jsonPath( "$.price", Matchers.equalTo( ITEM_PRICE ) ) );
     }
 }

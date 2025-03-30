@@ -1,6 +1,6 @@
 package edu.ncsu.csc326.wolfcafe.services;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -64,10 +64,14 @@ class MakeOrderServiceTest {
         final Map<String, Integer> latteIng = new HashMap<String, Integer>();
         latteIng.put( "Milk", 4 );
         latteIng.put( "Coffee", 4 );
-        final RecipeDto latteRecipe = new RecipeDto( 1L, "Mocha", 100, latteIng );
+        final RecipeDto latteRecipe = new RecipeDto( 1L, "Latte", 100, latteIng );
 
-        final ItemDto cokeItem = new ItemDto( 0L, "Coke", 50 );
-        final ItemDto waterBottleItem = new ItemDto( 1L, "Water bottle", 40 );
+        final ItemDto cokeItem = new ItemDto();
+        cokeItem.setName( "Coke" );
+        cokeItem.setPrice( 50 );
+        final ItemDto waterBottleItem = new ItemDto();
+        waterBottleItem.setName( "Water bottle" );
+        waterBottleItem.setPrice( 40 );
 
         mocha = recipeService.createRecipe( mochaRecipe );
         latte = recipeService.createRecipe( latteRecipe );
@@ -88,7 +92,7 @@ class MakeOrderServiceTest {
         inventoryItems.put( "Water bottle", 2 );
         inventoryItems.put( "Coke", 4 );
 
-        final InventoryDto inventoryDto = new InventoryDto( 1L, inventoryItems );
+        InventoryDto inventoryDto = new InventoryDto( 1L, inventoryItems );
 
         // create the Order object
         final Map<String, Integer> items = new HashMap<String, Integer>();
@@ -99,8 +103,9 @@ class MakeOrderServiceTest {
         recipes.put( "Latte", 1 );
 
         order = new OrderDto( 1L, items, recipes, 1000 );
+        inventoryDto = inventoryService.createInventory( inventoryDto );
 
-        assertTrue( makeOrderService.fulfillOrder( inventoryDto, order ) > 0 );
+        assertEquals( 510, makeOrderService.fulfillOrder( inventoryDto, order ) );
     }
 
     @Test

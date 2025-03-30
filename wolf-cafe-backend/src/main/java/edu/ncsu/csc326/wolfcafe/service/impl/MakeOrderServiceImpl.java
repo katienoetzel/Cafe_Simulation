@@ -47,9 +47,11 @@ public class MakeOrderServiceImpl implements MakeOrderService {
      */
     @Override
     public int fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
+
         final Inventory inventory = InventoryMapper.mapToInventory( inventoryDto );
         final Order order = OrderMapper.mapToOrder( orderDto );
         int amtPaid = order.getPayment();
+
         // check through recipes
         final Map<String, Integer> recipes = order.getRecipes();
         for ( final Map.Entry<String, Integer> entry : recipes.entrySet() ) {
@@ -83,7 +85,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
             if ( !enoughIngredients( inventory, item, entry.getValue() ) ) {
                 return -1;
             }
-            amtPaid -= item.getPrice();
+            amtPaid -= item.getPrice() * entry.getValue();
             inventory.setAmount( entry.getKey(), inventory.getAmount( entry.getKey() ) - entry.getValue() );
         }
         if ( amtPaid >= 0 ) {
@@ -92,6 +94,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         }
 
         return -1;
+
     }
 
     /**
