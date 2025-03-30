@@ -46,7 +46,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
      * @return updated inventory
      */
     @Override
-    public boolean makeOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
+    public int fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto, int amtPaid ) {
         final Inventory inventory = InventoryMapper.mapToInventory( inventoryDto );
         final Order order = OrderMapper.mapToOrder( orderDto );
 
@@ -55,11 +55,11 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         for ( final Map.Entry<String, Integer> entry : recipes.entrySet() ) {
             final Optional<Recipe> r = recipeRepository.findByName( entry.getKey() );
             if ( !r.isPresent() ) {
-                return false;
+                return -1;
             }
             final Recipe recipe = r.get();
             if ( !enoughIngredients( inventory, recipe, entry.getValue() ) ) {
-                return false;
+                return -1;
             }
             // decrement ingredient values
             for ( final Map.Entry<String, Integer> e : recipe.getIngredients().entrySet() ) {
@@ -67,6 +67,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
                 final int needed = e.getValue() * entry.getValue();
                 inventory.setAmount( e.getKey(), currentAmount - needed );
             }
+            amtPaid -= recipe.getPrice();
         }
 
         // check through items
@@ -75,19 +76,22 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         for ( final Map.Entry<String, Integer> entry : items.entrySet() ) {
             final Optional<Item> i = itemRepository.findByName( entry.getKey() );
             if ( !i.isPresent() ) {
-                return false;
+                return -1;
             }
             final Item item = i.get();
 
             if ( !enoughIngredients( inventory, item, entry.getValue() ) ) {
-                return false;
+                return -1;
             }
+            amtPaid -= item.getPrice();
             inventory.setAmount( entry.getKey(), inventory.getAmount( entry.getKey() ) - entry.getValue() );
         }
+        if ( amtPaid >= 0 ) {
+            inventoryRepository.save( inventory );
+            return amtPaid;
+        }
 
-        inventoryRepository.save( inventory );
-
-        return true;
+        return -1;
     }
 
     /**

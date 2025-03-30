@@ -3,13 +3,21 @@ package edu.ncsu.csc326.wolfcafe.entity;
 import java.util.HashMap;
 import java.util.Map;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 /**
  * Used to transfer order data between the client and server. This class will
  * serve as the response in the REST API.
  */
+@Entity
 public class Order {
 
     /** order Id */
+    @Id
+    @GeneratedValue ( strategy = GenerationType.IDENTITY )
     private Long                       id;
 
     private boolean                    completed = false;
