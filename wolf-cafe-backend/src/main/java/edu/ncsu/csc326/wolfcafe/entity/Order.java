@@ -22,11 +22,6 @@ public class Order {
 
     private boolean                    completed = false;
 
-    /** Order payment */
-    private Integer                    payment;
-
-    private Integer                    change;
-
     private final Map<String, Integer> recipes;
     /** order items */
     private final Map<String, Integer> items;
@@ -52,11 +47,9 @@ public class Order {
      * @param items
      *            order's items
      */
-    public Order ( final Long id, final Integer payment, final Map<String, Integer> items,
-            final Map<String, Integer> recipes ) {
+    public Order ( final Long id, final Map<String, Integer> items, final Map<String, Integer> recipes ) {
         super();
         this.id = id;
-        this.payment = payment;
         this.items = items;
         this.recipes = recipes;
     }
@@ -78,33 +71,6 @@ public class Order {
      */
     public void setId ( final Long id ) {
         this.id = id;
-    }
-
-    /**
-     * Gets the order's price
-     *
-     * @return the price
-     */
-    public Integer getPayment () {
-        return payment;
-    }
-
-    /**
-     * Prices value to set.
-     *
-     * @param price
-     *            the price to set
-     */
-    public void setPayment ( final Integer payment ) {
-        this.payment = payment;
-    }
-
-    public Integer getChange () {
-        return change;
-    }
-
-    public void setChange ( final Integer change ) {
-        this.change = change;
     }
 
     public boolean getCompleted () {

@@ -1,0 +1,110 @@
+package edu.ncsu.csc326.wolfcafe.services;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
+import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
+import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
+import edu.ncsu.csc326.wolfcafe.service.InventoryService;
+import edu.ncsu.csc326.wolfcafe.service.ItemService;
+import edu.ncsu.csc326.wolfcafe.service.MakeOrderService;
+import edu.ncsu.csc326.wolfcafe.service.RecipeService;
+
+class MakeOrderServiceTest {
+
+    private OrderDto            order;
+
+    private RecipeDto           mocha;
+
+    private ItemDto             waterBottle;
+
+    private ItemDto             coke;
+
+    private RecipeDto           latte;
+
+    @Autowired
+    private MakeOrderService    makeOrderService;
+
+    @Autowired
+    private RecipeService       recipeService;
+
+    @Autowired
+    private ItemService         itemService;
+
+    @Autowired
+    private InventoryRepository invenRepo;
+
+    @Autowired
+    private InventoryService    inventoryService;
+
+    @BeforeEach
+    void setUp () throws Exception {
+
+        invenRepo.deleteAll();
+
+        final Map<String, Integer> mochaIng = new HashMap<String, Integer>();
+        mochaIng.put( "Spice", 2 );
+        mochaIng.put( "Coffee", 3 );
+        final RecipeDto mochaRecipe = new RecipeDto( 0L, "Mocha", 200, mochaIng );
+
+        final Map<String, Integer> latteIng = new HashMap<String, Integer>();
+        latteIng.put( "Milk", 4 );
+        latteIng.put( "Coffee", 4 );
+        final RecipeDto latteRecipe = new RecipeDto( 1L, "Mocha", 100, latteIng );
+
+        final ItemDto cokeItem = new ItemDto( 0L, "Coke", 50 );
+        final ItemDto waterBottleItem = new ItemDto( 1L, "Water bottle", 40 );
+
+        mocha = recipeService.createRecipe( mochaRecipe );
+        latte = recipeService.createRecipe( latteRecipe );
+        coke = itemService.addItem( cokeItem );
+        waterBottle = itemService.addItem( waterBottle );
+
+    }
+
+    @Test
+    void makeOrderValid () {
+        // set up the inventory
+
+        final Map<String, Integer> inventoryItems = new HashMap<String, Integer>();
+        inventoryItems.put( "Milk", 4 );
+        inventoryItems.put( "Coffee", 7 );
+        inventoryItems.put( "Spice", 2 );
+        inventoryItems.put( "Water bottle", 2 );
+        inventoryItems.put( "Coke", 4 );
+
+        final InventoryDto inventoryDto = new InventoryDto( 1L, inventoryItems );
+
+        // create the Order object
+        final Map<String, Integer> items = new HashMap<String, Integer>();
+        items.put( "Water bottle", 1 );
+        items.put( "Coke", 3 );
+        final Map<String, Integer> recipes = new HashMap<String, Integer>();
+        recipes.put( "Mocha", 1 );
+        recipes.put( "Latte", 1 );
+
+        order = new OrderDto( 1L, items, recipes );
+
+        assertTrue( makeOrderService.fulfillOrder( inventoryDto, order, 1000 ) );
+    }
+
+    @Test
+    void makeOrderNotEnoughInventory () {
+
+    }
+
+    @Test
+    void makeOrderNotEnoughPayment () {
+
+    }
+
+}
