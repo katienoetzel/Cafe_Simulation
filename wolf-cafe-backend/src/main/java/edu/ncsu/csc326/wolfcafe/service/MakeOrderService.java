@@ -18,6 +18,6 @@ public interface MakeOrderService {
      *            order to make
      * @return updated inventory
      */
-    int fulfillOrder ( InventoryDto inventoryDto, OrderDto orderDto, int amtPaid );
+    int fulfillOrder ( InventoryDto inventoryDto, OrderDto orderDto );
 
 }

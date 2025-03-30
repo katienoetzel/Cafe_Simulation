@@ -20,6 +20,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
      *            Name of the recipe
      * @return Found recipe, null if none.
      */
-    Optional<Order> findbyId ( Long id );
+    @Override
+    Optional<Order> findById ( Long id );
 
 }

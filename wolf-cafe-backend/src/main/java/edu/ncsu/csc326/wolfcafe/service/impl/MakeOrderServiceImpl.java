@@ -46,10 +46,10 @@ public class MakeOrderServiceImpl implements MakeOrderService {
      * @return updated inventory
      */
     @Override
-    public int fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto, int amtPaid ) {
+    public int fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
         final Inventory inventory = InventoryMapper.mapToInventory( inventoryDto );
         final Order order = OrderMapper.mapToOrder( orderDto );
-
+        int amtPaid = order.getPayment();
         // check through recipes
         final Map<String, Integer> recipes = order.getRecipes();
         for ( final Map.Entry<String, Integer> entry : recipes.entrySet() ) {

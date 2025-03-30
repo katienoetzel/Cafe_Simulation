@@ -14,6 +14,11 @@ public class OrderDto {
 
     private boolean                    completed = false;
 
+    /** Order payment */
+    private Integer                    payment;
+
+    // private Integer change;
+
     private final Map<String, Integer> recipes;
     /** order items */
     private final Map<String, Integer> items;
@@ -39,11 +44,13 @@ public class OrderDto {
      * @param items
      *            order's items
      */
-    public OrderDto ( final Long id, final Map<String, Integer> items, final Map<String, Integer> recipes ) {
+    public OrderDto ( final Long id, final Map<String, Integer> items, final Map<String, Integer> recipes,
+            final int payment ) {
         super();
         this.id = id;
         this.items = items;
         this.recipes = recipes;
+        this.payment = payment;
     }
 
     /**
@@ -86,5 +93,21 @@ public class OrderDto {
     public Map<String, Integer> getItems () {
         return items;
     }
+
+    public Integer getPayment () {
+        return payment;
+    }
+
+    public void setPayment ( final Integer payment ) {
+        this.payment = payment;
+    }
+
+    // public Integer getChange () {
+    // return change;
+    // }
+    //
+    // public void setChange ( final Integer change ) {
+    // this.change = change;
+    // }
 
 }

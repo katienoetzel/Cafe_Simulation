@@ -8,6 +8,7 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
@@ -18,7 +19,9 @@ import edu.ncsu.csc326.wolfcafe.service.InventoryService;
 import edu.ncsu.csc326.wolfcafe.service.ItemService;
 import edu.ncsu.csc326.wolfcafe.service.MakeOrderService;
 import edu.ncsu.csc326.wolfcafe.service.RecipeService;
+import jakarta.transaction.Transactional;
 
+@SpringBootTest
 class MakeOrderServiceTest {
 
     private OrderDto            order;
@@ -48,8 +51,10 @@ class MakeOrderServiceTest {
 
     @BeforeEach
     void setUp () throws Exception {
+        if ( invenRepo != null ) {
 
-        invenRepo.deleteAll();
+            invenRepo.deleteAll();
+        }
 
         final Map<String, Integer> mochaIng = new HashMap<String, Integer>();
         mochaIng.put( "Spice", 2 );
@@ -67,11 +72,12 @@ class MakeOrderServiceTest {
         mocha = recipeService.createRecipe( mochaRecipe );
         latte = recipeService.createRecipe( latteRecipe );
         coke = itemService.addItem( cokeItem );
-        waterBottle = itemService.addItem( waterBottle );
+        waterBottle = itemService.addItem( waterBottleItem );
 
     }
 
     @Test
+    @Transactional
     void makeOrderValid () {
         // set up the inventory
 
@@ -92,17 +98,19 @@ class MakeOrderServiceTest {
         recipes.put( "Mocha", 1 );
         recipes.put( "Latte", 1 );
 
-        order = new OrderDto( 1L, items, recipes );
+        order = new OrderDto( 1L, items, recipes, 1000 );
 
-        assertTrue( makeOrderService.fulfillOrder( inventoryDto, order, 1000 ) );
+        assertTrue( makeOrderService.fulfillOrder( inventoryDto, order ) > 0 );
     }
 
     @Test
+    @Transactional
     void makeOrderNotEnoughInventory () {
 
     }
 
     @Test
+    @Transactional
     void makeOrderNotEnoughPayment () {
 
     }

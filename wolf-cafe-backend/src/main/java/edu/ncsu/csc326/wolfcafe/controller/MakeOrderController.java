@@ -59,24 +59,23 @@ public class MakeOrderController {
      */
     @PreAuthorize ( "hasRole('STAFF')" )
     @PostMapping ( "{id}" )
-    public ResponseEntity<Integer> fulfillOrder ( @PathVariable ( "id" ) final Long id,
-            @RequestBody final Integer amtPaid ) {
+    public ResponseEntity<Integer> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
         if ( !o.isPresent() ) {
-            return new ResponseEntity<>( amtPaid, HttpStatus.BAD_REQUEST );
+            return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
         final OrderDto order = OrderMapper.mapToOrderDto( o.get() );
         if ( order.getCompleted() ) { // order is already complete
-            return new ResponseEntity<>( amtPaid, HttpStatus.BAD_REQUEST );
+            return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
-        final int change = fulfillOrder( order, amtPaid );
-        if ( change == amtPaid ) {
+        final int change = fulfillOrder( order );
+        if ( change == order.getPayment() ) {
             /*
              * if ( amtPaid < orderPrice) { return new ResponseEntity<>(
              * amtPaid, HttpStatus.CONFLICT ); } else { return new
              * ResponseEntity<>( amtPaid, HttpStatus.BAD_REQUEST ); }
              */
-            return new ResponseEntity<>( amtPaid, HttpStatus.BAD_REQUEST );
+            return new ResponseEntity<>( order.getPayment(), HttpStatus.BAD_REQUEST );
         }
         order.setCompleted( true );
         orderRepo.save( OrderMapper.mapToOrder( order ) );
@@ -93,11 +92,11 @@ public class MakeOrderController {
      * @return change if there was enough money to make the coffee, throws
      *         exceptions if not
      */
-    private int fulfillOrder ( final OrderDto order, final int amtPaid ) {
+    private int fulfillOrder ( final OrderDto order ) {
 
         final InventoryDto inventoryDto = inventoryService.getInventory();
-        final int change = makeOrderService.fulfillOrder( inventoryDto, order, amtPaid );
-        return change >= 0 ? change : amtPaid;
+        final int change = makeOrderService.fulfillOrder( inventoryDto, order );
+        return change >= 0 ? change : order.getPayment();
 
     }
 

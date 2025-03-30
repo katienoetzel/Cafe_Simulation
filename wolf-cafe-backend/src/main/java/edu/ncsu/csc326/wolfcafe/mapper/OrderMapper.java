@@ -15,8 +15,8 @@ public class OrderMapper {
      *            Order to convert
      * @return OrderDto object
      */
-    public static OrderDto mapToOrderDto ( final Order Order ) {
-        final OrderDto r = new OrderDto( Order.getId(), Order.getPayment(), Order.getItems(), Order.getRecipes() );
+    public static OrderDto mapToOrderDto ( final Order order ) {
+        final OrderDto r = new OrderDto( order.getId(), order.getItems(), order.getRecipes(), order.getPayment() );
 
         return r;
     }
@@ -28,9 +28,9 @@ public class OrderMapper {
      *            OrderDto to convert
      * @return Order entity
      */
-    public static Order mapToOrder ( final OrderDto OrderDto ) {
-        final Order r = new Order( OrderDto.getId(), OrderDto.getPayment(), OrderDto.getItems(),
-                OrderDto.getRecipes() );
+    public static Order mapToOrder ( final OrderDto orderDto ) {
+        final Order r = new Order( orderDto.getId(), orderDto.getItems(), orderDto.getRecipes(),
+                orderDto.getPayment() );
 
         return r;
     }
