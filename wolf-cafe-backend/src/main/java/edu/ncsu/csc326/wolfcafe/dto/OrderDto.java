@@ -12,12 +12,12 @@ public class OrderDto {
     /** order Id */
     private Long                       id;
 
-    private boolean                    completed = false;
+    private boolean                    completed      = false;
 
     /** Order payment */
     private Integer                    payment;
-
-    // private Integer change;
+    /** Order change */
+    private Integer                    returnedChange = null;
 
     private final Map<String, Integer> recipes;
     /** order items */
@@ -102,12 +102,12 @@ public class OrderDto {
         this.payment = payment;
     }
 
-    // public Integer getChange () {
-    // return change;
-    // }
-    //
-    // public void setChange ( final Integer change ) {
-    // this.change = change;
-    // }
+    public Integer getChange () {
+        return returnedChange;
+    }
+
+    public void setChange ( final Integer change ) {
+        this.returnedChange = change;
+    }
 
 }

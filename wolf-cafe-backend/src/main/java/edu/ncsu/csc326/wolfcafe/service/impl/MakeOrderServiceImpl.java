@@ -16,6 +16,7 @@ import edu.ncsu.csc326.wolfcafe.mapper.InventoryMapper;
 import edu.ncsu.csc326.wolfcafe.mapper.OrderMapper;
 import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
 import edu.ncsu.csc326.wolfcafe.repository.ItemRepository;
+import edu.ncsu.csc326.wolfcafe.repository.OrderRepository;
 import edu.ncsu.csc326.wolfcafe.repository.RecipeRepository;
 import edu.ncsu.csc326.wolfcafe.service.MakeOrderService;
 
@@ -34,6 +35,28 @@ public class MakeOrderServiceImpl implements MakeOrderService {
 
     @Autowired
     private ItemRepository      itemRepository;
+
+    @Autowired
+    private OrderRepository     orderRepository;
+
+    /**
+     * Customer can pick up their order.
+     *
+     * @param orderId
+     *            id of order
+     * @return the order to pickup
+     * @throws IllegalArgumentException
+     *             if order with id does not exist
+     */
+    @Override
+    public OrderDto pickupOrder ( final Long orderId ) {
+        final Optional<Order> o = orderRepository.findById( orderId );
+        if ( !o.isPresent() ) {
+            throw new IllegalArgumentException( "The order with the id does not exist." );
+
+        }
+        return OrderMapper.mapToOrderDto( o.get() );
+    }
 
     /**
      * Removes the ingredients used to make the specified recipe. Assumes that

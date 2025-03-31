@@ -7,8 +7,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -58,7 +60,7 @@ public class MakeOrderController {
      * @return The change the customer is due if successful
      */
     @PreAuthorize ( "hasRole('STAFF')" )
-    @PostMapping ( "{id}" )
+    @PutMapping ( "{id}" )
     public ResponseEntity<Integer> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
         if ( !o.isPresent() ) {
@@ -69,15 +71,18 @@ public class MakeOrderController {
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
         final int change = fulfillOrder( order );
+        order.setCompleted( true );
         if ( change == order.getPayment() ) {
             /*
              * if ( amtPaid < orderPrice) { return new ResponseEntity<>(
              * amtPaid, HttpStatus.CONFLICT ); } else { return new
              * ResponseEntity<>( amtPaid, HttpStatus.BAD_REQUEST ); }
              */
+            order.setChange( -1 ); // order failed
             return new ResponseEntity<>( order.getPayment(), HttpStatus.BAD_REQUEST );
         }
-        order.setCompleted( true );
+
+        order.setChange( change );
         orderRepo.save( OrderMapper.mapToOrder( order ) );
         return ResponseEntity.ok( change );
     }
@@ -101,10 +106,32 @@ public class MakeOrderController {
     }
 
     @PreAuthorize ( "hasRole('CUSTOMER')" )
-    @PostMapping ( "/submit" )
+    @PostMapping ( "/" )
     public ResponseEntity<OrderDto> submitOrder ( @RequestBody final Order order ) {
         final Order savedOrder = orderRepo.save( order );
         return ResponseEntity.ok( OrderMapper.mapToOrderDto( savedOrder ) );
+    }
+
+    @PreAuthorize ( "hasRole('CUSTOMER')" )
+    @GetMapping ( "/{id}" )
+    public ResponseEntity<String> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
+        try {
+            final OrderDto orderDto = makeOrderService.pickupOrder( id );
+            if ( !orderDto.getCompleted() ) {
+                return new ResponseEntity( "Your order has not yet been completed.", HttpStatus.BAD_REQUEST );
+            }
+            else if ( orderDto.getChange() < 0 ) {
+                return new ResponseEntity(
+                        "Your order was not successful because of insufficient payment or inventory.",
+                        HttpStatus.BAD_REQUEST );
+            }
+            // TODO: remove the order from the OrderRepository?
+            return ResponseEntity.ok( "Your order was completed! Your change: " + orderDto.getChange() );
+        }
+        catch ( final IllegalArgumentException e ) { // order with this id
+                                                     // doesn't exist
+            return new ResponseEntity<>( "The order with the request id does not exist.", HttpStatus.NOT_FOUND );
+        }
     }
 
 }

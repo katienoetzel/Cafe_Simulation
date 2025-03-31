@@ -20,4 +20,15 @@ public interface MakeOrderService {
      */
     int fulfillOrder ( InventoryDto inventoryDto, OrderDto orderDto );
 
+    /**
+     * Customer can pick up their order.
+     *
+     * @param orderId
+     *            id of order
+     * @return the order to pickup
+     * @throws IllegalArgumentException
+     *             if order with id does not exist
+     */
+    OrderDto pickupOrder ( Long orderId );
+
 }
