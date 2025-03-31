@@ -107,6 +107,16 @@ class MakeOrderServiceTest {
         inventoryDto = inventoryService.createInventory( inventoryDto );
 
         assertEquals( 510, makeOrderService.fulfillOrder( inventoryDto, order ) );
+
+        final InventoryDto actualInventory = inventoryService.getInventory();
+
+        final Map<String, Integer> expectedInventory = new HashMap<String, Integer>();
+        expectedInventory.put( "Milk", 0 );
+        expectedInventory.put( "Coffee", 0 );
+        expectedInventory.put( "Spice", 0 );
+        expectedInventory.put( "Water bottle", 1 );
+        expectedInventory.put( "Coke", 1 );
+        assertEquals( expectedInventory, actualInventory.getIngredients() );
     }
 
     @Test
@@ -165,6 +175,16 @@ class MakeOrderServiceTest {
         final Exception e = assertThrows( IllegalArgumentException.class,
                 () -> makeOrderService.fulfillOrder( savedInventory, order ) );
         assertEquals( "Insufficient inventory.", e.getMessage() );
+
+        final InventoryDto actualInventory = inventoryService.getInventory();
+
+        final Map<String, Integer> expectedInventory = new HashMap<String, Integer>();
+        expectedInventory.put( "Milk", 3 );
+        expectedInventory.put( "Coffee", 7 );
+        expectedInventory.put( "Spice", 2 );
+        expectedInventory.put( "Water bottle", 2 );
+        expectedInventory.put( "Coke", 4 );
+        assertEquals( expectedInventory, actualInventory.getIngredients() );
     }
 
     @Test
@@ -195,6 +215,16 @@ class MakeOrderServiceTest {
         final Exception e = assertThrows( IllegalArgumentException.class,
                 () -> makeOrderService.fulfillOrder( savedInventory, order ) );
         assertEquals( "Insufficient inventory.", e.getMessage() );
+
+        final InventoryDto actualInventory = inventoryService.getInventory();
+
+        final Map<String, Integer> expectedInventory = new HashMap<String, Integer>();
+        expectedInventory.put( "Milk", 4 );
+        expectedInventory.put( "Coffee", 7 );
+        expectedInventory.put( "Spice", 2 );
+        expectedInventory.put( "Water bottle", 2 );
+        expectedInventory.put( "Coke", 2 );
+        assertEquals( expectedInventory, actualInventory.getIngredients() );
     }
 
     @Test
@@ -225,6 +255,16 @@ class MakeOrderServiceTest {
         final Exception e = assertThrows( IllegalArgumentException.class,
                 () -> makeOrderService.fulfillOrder( savedInventory, order ) );
         assertEquals( "Insufficient payment.", e.getMessage() );
+
+        final InventoryDto actualInventory = inventoryService.getInventory();
+
+        final Map<String, Integer> expectedInventory = new HashMap<String, Integer>();
+        expectedInventory.put( "Milk", 4 );
+        expectedInventory.put( "Coffee", 7 );
+        expectedInventory.put( "Spice", 2 );
+        expectedInventory.put( "Water bottle", 2 );
+        expectedInventory.put( "Coke", 4 );
+        assertEquals( expectedInventory, actualInventory.getIngredients() );
 
     }
 

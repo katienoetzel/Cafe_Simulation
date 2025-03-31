@@ -103,6 +103,14 @@ public class MakeOrderController {
 
     }
 
+    /**
+     * Submits an order, adds it to the order repository so a staff member can
+     * retrieve it.
+     *
+     * @param order
+     *            order to be submitted
+     * @return the order that was created and submitted.
+     */
     @PreAuthorize ( "hasRole('CUSTOMER')" )
     @PostMapping ( "/" )
     public ResponseEntity<OrderDto> submitOrder ( @RequestBody final Order order ) {
@@ -110,6 +118,14 @@ public class MakeOrderController {
         return ResponseEntity.ok( OrderMapper.mapToOrderDto( savedOrder ) );
     }
 
+    /**
+     * Pickup an order
+     *
+     * @param id
+     *            order to pickup
+     * @return Message of the order's change, or error message if order not
+     *         complete/doesn't exist.
+     */
     @PreAuthorize ( "hasRole('CUSTOMER')" )
     @GetMapping ( "/{id}" )
     public ResponseEntity<String> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
