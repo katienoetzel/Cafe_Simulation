@@ -1,6 +1,7 @@
 package edu.ncsu.csc326.wolfcafe.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -82,7 +83,7 @@ class MakeOrderServiceTest {
 
     @Test
     @Transactional
-    void makeOrderValid () {
+    void makeOrderValidWithChange () {
         // set up the inventory
 
         final Map<String, Integer> inventoryItems = new HashMap<String, Integer>();
@@ -110,13 +111,120 @@ class MakeOrderServiceTest {
 
     @Test
     @Transactional
-    void makeOrderNotEnoughInventory () {
+    void makeOrderValidNoChange () {
+        // set up the inventory
 
+        final Map<String, Integer> inventoryItems = new HashMap<String, Integer>();
+        inventoryItems.put( "Milk", 4 );
+        inventoryItems.put( "Coffee", 7 );
+        inventoryItems.put( "Spice", 2 );
+        inventoryItems.put( "Water bottle", 2 );
+        inventoryItems.put( "Coke", 4 );
+
+        InventoryDto inventoryDto = new InventoryDto( 1L, inventoryItems );
+
+        // create the Order object
+        final Map<String, Integer> items = new HashMap<String, Integer>();
+        items.put( "Water bottle", 1 );
+        items.put( "Coke", 3 );
+        final Map<String, Integer> recipes = new HashMap<String, Integer>();
+        recipes.put( "Mocha", 1 );
+        recipes.put( "Latte", 1 );
+
+        order = new OrderDto( 1L, items, recipes, 490 );
+        inventoryDto = inventoryService.createInventory( inventoryDto );
+
+        assertEquals( 0, makeOrderService.fulfillOrder( inventoryDto, order ) );
+    }
+
+    @Test
+    @Transactional
+    void makeOrderNotEnoughRecipeInventory () {
+        // set up the inventory
+
+        final Map<String, Integer> inventoryItems = new HashMap<String, Integer>();
+        inventoryItems.put( "Milk", 3 );
+        inventoryItems.put( "Coffee", 7 );
+        inventoryItems.put( "Spice", 2 );
+        inventoryItems.put( "Water bottle", 2 );
+        inventoryItems.put( "Coke", 4 );
+
+        final InventoryDto inventoryDto = new InventoryDto( 1L, inventoryItems );
+
+        // create the Order object
+        final Map<String, Integer> items = new HashMap<String, Integer>();
+        items.put( "Water bottle", 1 );
+        items.put( "Coke", 3 );
+        final Map<String, Integer> recipes = new HashMap<String, Integer>();
+        recipes.put( "Mocha", 1 );
+        recipes.put( "Latte", 1 );
+
+        order = new OrderDto( 1L, items, recipes, 490 );
+        final InventoryDto savedInventory = inventoryService.createInventory( inventoryDto );
+
+        final Exception e = assertThrows( IllegalArgumentException.class,
+                () -> makeOrderService.fulfillOrder( savedInventory, order ) );
+        assertEquals( "Insufficient inventory.", e.getMessage() );
+    }
+
+    @Test
+    @Transactional
+    void makeOrderNotEnoughItemInventory () {
+        // set up the inventory
+
+        final Map<String, Integer> inventoryItems = new HashMap<String, Integer>();
+        inventoryItems.put( "Milk", 4 );
+        inventoryItems.put( "Coffee", 7 );
+        inventoryItems.put( "Spice", 2 );
+        inventoryItems.put( "Water bottle", 2 );
+        inventoryItems.put( "Coke", 2 );
+
+        final InventoryDto inventoryDto = new InventoryDto( 1L, inventoryItems );
+
+        // create the Order object
+        final Map<String, Integer> items = new HashMap<String, Integer>();
+        items.put( "Water bottle", 1 );
+        items.put( "Coke", 3 );
+        final Map<String, Integer> recipes = new HashMap<String, Integer>();
+        recipes.put( "Mocha", 1 );
+        recipes.put( "Latte", 1 );
+
+        order = new OrderDto( 1L, items, recipes, 490 );
+        final InventoryDto savedInventory = inventoryService.createInventory( inventoryDto );
+
+        final Exception e = assertThrows( IllegalArgumentException.class,
+                () -> makeOrderService.fulfillOrder( savedInventory, order ) );
+        assertEquals( "Insufficient inventory.", e.getMessage() );
     }
 
     @Test
     @Transactional
     void makeOrderNotEnoughPayment () {
+        // set up the inventory
+
+        final Map<String, Integer> inventoryItems = new HashMap<String, Integer>();
+        inventoryItems.put( "Milk", 4 );
+        inventoryItems.put( "Coffee", 7 );
+        inventoryItems.put( "Spice", 2 );
+        inventoryItems.put( "Water bottle", 2 );
+        inventoryItems.put( "Coke", 4 );
+
+        final InventoryDto inventoryDto = new InventoryDto( 1L, inventoryItems );
+
+        // create the Order object
+        final Map<String, Integer> items = new HashMap<String, Integer>();
+        items.put( "Water bottle", 1 );
+        items.put( "Coke", 3 );
+        final Map<String, Integer> recipes = new HashMap<String, Integer>();
+        recipes.put( "Mocha", 1 );
+        recipes.put( "Latte", 1 );
+
+        order = new OrderDto( 1L, items, recipes, 489 );
+        final InventoryDto savedInventory = inventoryService.createInventory( inventoryDto );
+
+        final Exception e = assertThrows( IllegalArgumentException.class,
+                () -> makeOrderService.fulfillOrder( savedInventory, order ) );
+        assertEquals( "Insufficient payment.", e.getMessage() );
 
     }
 

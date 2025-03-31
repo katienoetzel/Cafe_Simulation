@@ -67,6 +67,9 @@ public class MakeOrderServiceImpl implements MakeOrderService {
      * @param recipeDto
      *            recipe to make
      * @return updated inventory
+     * @throws IllegalArgumentException
+     *             if payment is insufficient, order is invalid, or inventory
+     *             insufficient.
      */
     @Override
     public int fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
@@ -80,11 +83,11 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         for ( final Map.Entry<String, Integer> entry : recipes.entrySet() ) {
             final Optional<Recipe> r = recipeRepository.findByName( entry.getKey() );
             if ( !r.isPresent() ) {
-                return -1;
+                throw new IllegalArgumentException( "Order has recipe that cannot be found." );
             }
             final Recipe recipe = r.get();
             if ( !enoughIngredients( inventory, recipe, entry.getValue() ) ) {
-                return -1;
+                throw new IllegalArgumentException( "Insufficient inventory." );
             }
             // decrement ingredient values
             for ( final Map.Entry<String, Integer> e : recipe.getIngredients().entrySet() ) {
@@ -101,12 +104,12 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         for ( final Map.Entry<String, Integer> entry : items.entrySet() ) {
             final Optional<Item> i = itemRepository.findByName( entry.getKey() );
             if ( !i.isPresent() ) {
-                return -1;
+                throw new IllegalArgumentException( "Order has item that cannot be found." );
             }
             final Item item = i.get();
 
             if ( !enoughIngredients( inventory, item, entry.getValue() ) ) {
-                return -1;
+                throw new IllegalArgumentException( "Insufficient inventory." );
             }
             amtPaid -= item.getPrice() * entry.getValue();
             inventory.setAmount( entry.getKey(), inventory.getAmount( entry.getKey() ) - entry.getValue() );
@@ -116,7 +119,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
             return amtPaid;
         }
 
-        return -1;
+        throw new IllegalArgumentException( "Insufficient payment." );
 
     }
 

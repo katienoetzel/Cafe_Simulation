@@ -27,12 +27,12 @@ public class Order {
     @GeneratedValue ( strategy = GenerationType.IDENTITY )
     private Long                       id;
 
-    private boolean                    completed = false;
+    private boolean                    completed      = false;
 
     /** Order payment */
     private Integer                    payment;
-
-    // private Integer change;
+    /** Order change */
+    private Integer                    returnedChange = null;
     @ElementCollection
     @CollectionTable ( name = "order_recipes", joinColumns = @JoinColumn ( name = "order_id" ) )
     @MapKeyColumn ( name = "recipe_name" ) // Key column for the map
@@ -113,13 +113,13 @@ public class Order {
         this.payment = payment;
     }
 
-    // public Integer getChange () {
-    // return change;
-    // }
-    //
-    // public void setChange ( final Integer change ) {
-    // this.change = change;
-    // }
+    public Integer getChange () {
+        return returnedChange;
+    }
+
+    public void setChange ( final Integer change ) {
+        this.returnedChange = change;
+    }
 
     public boolean getCompleted () {
         return completed;
