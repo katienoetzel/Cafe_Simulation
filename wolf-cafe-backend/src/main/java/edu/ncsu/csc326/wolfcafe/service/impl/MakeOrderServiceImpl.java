@@ -1,5 +1,6 @@
 package edu.ncsu.csc326.wolfcafe.service.impl;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -73,8 +74,9 @@ public class MakeOrderServiceImpl implements MakeOrderService {
      */
     @Override
     public int fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
-
-        final Inventory inventory = InventoryMapper.mapToInventory( inventoryDto );
+        final Inventory realInventory = InventoryMapper.mapToInventory( inventoryDto );
+        final Inventory tempInventory = new Inventory( realInventory.getId(),
+                new HashMap<>( realInventory.getIngredients() ) );
         final Order order = OrderMapper.mapToOrder( orderDto );
         int amtPaid = order.getPayment();
 
@@ -86,14 +88,14 @@ public class MakeOrderServiceImpl implements MakeOrderService {
                 throw new IllegalArgumentException( "Order has recipe that cannot be found." );
             }
             final Recipe recipe = r.get();
-            if ( !enoughIngredients( inventory, recipe, entry.getValue() ) ) {
+            if ( !enoughIngredients( tempInventory, recipe, entry.getValue() ) ) {
                 throw new IllegalArgumentException( "Insufficient inventory." );
             }
             // decrement ingredient values
             for ( final Map.Entry<String, Integer> e : recipe.getIngredients().entrySet() ) {
-                final int currentAmount = inventory.getAmount( e.getKey() );
+                final int currentAmount = tempInventory.getAmount( e.getKey() );
                 final int needed = e.getValue() * entry.getValue();
-                inventory.setAmount( e.getKey(), currentAmount - needed );
+                tempInventory.setAmount( e.getKey(), currentAmount - needed );
             }
             amtPaid -= recipe.getPrice();
         }
@@ -108,14 +110,14 @@ public class MakeOrderServiceImpl implements MakeOrderService {
             }
             final Item item = i.get();
 
-            if ( !enoughIngredients( inventory, item, entry.getValue() ) ) {
+            if ( !enoughIngredients( tempInventory, item, entry.getValue() ) ) {
                 throw new IllegalArgumentException( "Insufficient inventory." );
             }
             amtPaid -= item.getPrice() * entry.getValue();
-            inventory.setAmount( entry.getKey(), inventory.getAmount( entry.getKey() ) - entry.getValue() );
+            tempInventory.setAmount( entry.getKey(), tempInventory.getAmount( entry.getKey() ) - entry.getValue() );
         }
         if ( amtPaid >= 0 ) {
-            inventoryRepository.save( inventory );
+            inventoryRepository.save( tempInventory );
             return amtPaid;
         }
 
