@@ -64,10 +64,12 @@ public class MakeOrderController {
     public ResponseEntity<Integer> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
         if ( !o.isPresent() ) {
+            System.out.println( "No order exists with id: " + id );
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
         final OrderDto order = OrderMapper.mapToOrderDto( o.get() );
         if ( order.getCompleted() ) { // order is already complete
+            System.out.println( "The requested order is already complete." );
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
         int change;
@@ -77,6 +79,7 @@ public class MakeOrderController {
         catch ( final IllegalArgumentException e ) {
             order.setCompleted( true );
             order.setChange( -1 );
+            System.out.println( "Insufficient inventory or payment." );
             return new ResponseEntity<>( order.getPayment(), HttpStatus.BAD_REQUEST );
         }
         order.setCompleted( true );
@@ -112,7 +115,7 @@ public class MakeOrderController {
      * @return the order that was created and submitted.
      */
     @PreAuthorize ( "hasRole('CUSTOMER')" )
-    @PostMapping ( "/" )
+    @PostMapping
     public ResponseEntity<OrderDto> submitOrder ( @RequestBody final Order order ) {
         final Order savedOrder = orderRepo.save( order );
         return ResponseEntity.ok( OrderMapper.mapToOrderDto( savedOrder ) );
@@ -127,7 +130,7 @@ public class MakeOrderController {
      *         complete/doesn't exist.
      */
     @PreAuthorize ( "hasRole('CUSTOMER')" )
-    @GetMapping ( "/{id}" )
+    @GetMapping ( "{id}" )
     public ResponseEntity<String> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
         final OrderDto orderDto;
         try {

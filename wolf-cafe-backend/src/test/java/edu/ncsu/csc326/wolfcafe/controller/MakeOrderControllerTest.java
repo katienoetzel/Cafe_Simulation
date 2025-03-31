@@ -1,19 +1,227 @@
 package edu.ncsu.csc326.wolfcafe.controller;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MockMvc;
 
+import edu.ncsu.csc326.wolfcafe.TestUtils;
+import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
+import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
+import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
+
+@SpringBootTest
+@AutoConfigureMockMvc
 class MakeOrderControllerTest {
 
+    @Autowired
+    private MockMvc       mvc;
+
+    @Autowired
+    private EntityManager entityManager;
+
+    private RecipeDto     mochaRecipe;
+
+    private RecipeDto     latteRecipe;
+
+    private ItemDto       cokeItem;
+
+    private ItemDto       waterBottleItem;
+
     @BeforeEach
+    @WithMockUser ( username = "staff", roles = "STAFF" )
     void setUp () throws Exception {
+        entityManager.createNativeQuery( "SET FOREIGN_KEY_CHECKS = 0" ).executeUpdate();
+        entityManager.createNativeQuery( "TRUNCATE TABLE inventory" ).executeUpdate();
+        entityManager.createNativeQuery( "TRUNCATE TABLE orders" ).executeUpdate();
+        entityManager.createNativeQuery( "TRUNCATE TABLE order_items" ).executeUpdate();
+        entityManager.createNativeQuery( "TRUNCATE TABLE order_recipes" ).executeUpdate();
+        entityManager.createNativeQuery( "SET FOREIGN_KEY_CHECKS = 1" ).executeUpdate();
+
+        final Map<String, Integer> mochaIng = new HashMap<String, Integer>();
+        mochaIng.put( "Creamer", 2 );
+        mochaIng.put( "Coffee", 3 );
+        mochaRecipe = new RecipeDto( 0L, "Mocha", 200, mochaIng );
+
+        final Map<String, Integer> latteIng = new HashMap<String, Integer>();
+        latteIng.put( "Milk", 4 );
+        latteIng.put( "Coffee", 4 );
+        latteRecipe = new RecipeDto( 1L, "Latte", 100, latteIng );
+
+        cokeItem = new ItemDto();
+        cokeItem.setName( "Coke" );
+        cokeItem.setPrice( 50 );
+        waterBottleItem = new ItemDto();
+        waterBottleItem.setName( "Water bottle" );
+        waterBottleItem.setPrice( 40 );
     }
 
     @Test
-    void test () {
-        fail( "Not yet implemented" );
+    @Transactional
+    @WithMockUser ( username = "customer", roles = { "STAFF", "CUSTOMER" } )
+    void testSubmitAndFulfillValidOrder () throws Exception {
+        mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( mochaRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
+                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+        mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( latteRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Latte" ) )
+                .andExpect( jsonPath( "$.price" ).value( "100" ) );
+        // create items --------------------------------------------
+
+        mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( cokeItem ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Coke" ) )
+                .andExpect( jsonPath( "$.price" ).value( "50" ) );
+        mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( waterBottleItem ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Water bottle" ) )
+                .andExpect( jsonPath( "$.price" ).value( "40" ) );
+
+        // fill inventory ----------------------------
+        final InventoryDto expectedInventory = new InventoryDto( 1L, null );
+
+        mvc.perform( get( "/api/inventory" ) )
+                .andExpect( content().string( TestUtils.asJsonString( expectedInventory ) ) )
+                .andExpect( status().isOk() );
+
+        final Map<String, Integer> ingredients = new HashMap<String, Integer>();
+        ingredients.put( "Coffee", 17 );
+        ingredients.put( "Milk", 10 );
+        ingredients.put( "Sugar", 15 );
+        ingredients.put( "Creamer", 6 );
+        ingredients.put( "Coke", 2 );
+        ingredients.put( "Water bottle", 1 );
+        final InventoryDto updatedInventory = new InventoryDto( 1L, ingredients );
+
+        mvc.perform( put( "/api/inventory" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( updatedInventory ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.ingredients.Coffee" ).value( "17" ) )
+                .andExpect( jsonPath( "$.ingredients.Milk" ).value( "10" ) )
+                .andExpect( jsonPath( "$.ingredients.Sugar" ).value( "15" ) )
+                .andExpect( jsonPath( "$.ingredients.Creamer" ).value( "6" ) );
+        // create order ------------
+
+        final HashMap<String, Integer> recipes = new HashMap<>();
+        recipes.put( "Mocha", 3 );
+        recipes.put( "Latte", 2 );
+        final HashMap<String, Integer> items = new HashMap<>();
+        items.put( "Coke", 1 );
+        items.put( "Water bottle", 1 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890 );
+
+        mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.payment" ).value( "890" ) )
+                .andExpect( jsonPath( "$.id" ).value( "1" ) );
+
+        // try to pickup order before complete
+
+        String response = mvc
+                .perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isBadRequest() ).andReturn().getResponse().getContentAsString();
+
+        assertEquals( "Your order has not yet been completed.", response );
+
+        // now fulfill the order
+        response = mvc
+                .perform( put( "/api/makeOrder/{id}", order.getId() ).contentType( MediaType.APPLICATION_JSON )
+                        .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
+        assertEquals( "0", response );
+
+        // now pickup order
+        response = mvc.perform( put( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
+        assertEquals( "Your order was completed! Your change: 110", response );
+
+        // check that inventory is correct
+
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( username = "staff", roles = "STAFF" )
+    void testSubmitAndFulfillInvalidOrder () throws Exception {
+        mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( mochaRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
+                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+        mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( latteRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Latte" ) )
+                .andExpect( jsonPath( "$.price" ).value( "100" ) );
+        // create items --------------------------------------------
+
+        mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( cokeItem ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Coke" ) )
+                .andExpect( jsonPath( "$.price" ).value( "50" ) );
+        mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( waterBottleItem ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Water bottle" ) )
+                .andExpect( jsonPath( "$.price" ).value( "40" ) );
+
+        // fill inventory ----------------------------
+        final InventoryDto expectedInventory = new InventoryDto( 1L, null );
+
+        mvc.perform( get( "/api/inventory" ) )
+                .andExpect( content().string( TestUtils.asJsonString( expectedInventory ) ) )
+                .andExpect( status().isOk() );
+
+        final Map<String, Integer> ingredients = new HashMap<String, Integer>();
+        ingredients.put( "Coffee", 12 );
+        ingredients.put( "Milk", 10 );
+        ingredients.put( "Sugar", 15 );
+        ingredients.put( "Creamer", 20 );
+        ingredients.put( "Coke", 2 );
+        ingredients.put( "Water bottle", 1 );
+        final InventoryDto updatedInventory = new InventoryDto( 1L, ingredients );
+
+        mvc.perform( put( "/api/inventory" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( updatedInventory ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.ingredients.Coffee" ).value( "12" ) )
+                .andExpect( jsonPath( "$.ingredients.Milk" ).value( "10" ) )
+                .andExpect( jsonPath( "$.ingredients.Sugar" ).value( "15" ) )
+                .andExpect( jsonPath( "$.ingredients.Creamer" ).value( "20" ) );
+
+    }
+
+    @Test
+    @Transactional
+    void testPickupCompleteOrder () {
+
+    }
+
+    @Test
+    @Transactional
+    void testPickupIncompleteOrder () {
+
+    }
+
+    @Test
+    @Transactional
+    void testPickupFailedORder () {
+
     }
 
 }
