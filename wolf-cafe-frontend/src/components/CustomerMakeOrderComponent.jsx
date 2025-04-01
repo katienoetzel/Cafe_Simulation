@@ -93,7 +93,7 @@ const CustomerMakeOrderComponent = () => {
         return valid;
     }
 
-    async function submitCustomerOrder() {
+     function submitCustomerOrder() {
         if (!validateForm()) return;
         if (orderItems.length === 0) {
             setErrors({ general: "Please add items to your order" });
@@ -108,10 +108,10 @@ const CustomerMakeOrderComponent = () => {
                     productType: item.product.type,
                     quantity: item.quantity
                 })),
-                amountPaid: amtPaid
+                payment: amtPaid
             };
 
-            const response = await submitOrder(order);
+            const response = submitOrder(order);
             setChange(response.data.change);
             setOrderItems([]);
             setOrderTotal(0);
