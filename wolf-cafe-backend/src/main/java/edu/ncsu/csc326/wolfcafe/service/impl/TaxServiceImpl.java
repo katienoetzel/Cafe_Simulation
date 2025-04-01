@@ -50,6 +50,8 @@ public class TaxServiceImpl implements TaxService {
 		final Tax taxRate = taxRepository.findById( 1L ).orElseThrow(
                 () -> new ResourceNotFoundException( "Tax rate does not exist with id of " + taxDto.getId() ) );
 
+		taxRate.setRate( taxDto.getRate() );
+		
         final Tax savedTaxRate = taxRepository.save( taxRate );
 
         return TaxMapper.mapToTaxDto( savedTaxRate );
