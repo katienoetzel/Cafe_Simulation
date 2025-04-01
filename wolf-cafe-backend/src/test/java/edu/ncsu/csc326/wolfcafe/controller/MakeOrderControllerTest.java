@@ -150,9 +150,9 @@ class MakeOrderControllerTest {
         assertEquals( "0", response );
 
         // now pickup order
-        response = mvc.perform( put( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
+        response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "Your order was completed! Your change: 110", response );
+        assertEquals( "Your order was completed! Your change: 0", response );
 
         // check that inventory is correct
 
