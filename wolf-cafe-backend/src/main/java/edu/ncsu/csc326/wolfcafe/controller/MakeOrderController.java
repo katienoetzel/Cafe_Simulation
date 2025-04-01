@@ -111,9 +111,10 @@ public class MakeOrderController {
      *            order to be submitted
      * @return the order that was created and submitted.
      */
-    @PreAuthorize ( "hasRole('CUSTOMER')" )
-    @PostMapping ( "/" )
+//    @PreAuthorize ( "hasRole('CUSTOMER')" )
+      @PostMapping
     public ResponseEntity<OrderDto> submitOrder ( @RequestBody final Order order ) {
+    	System.out.println("Saving order");
         final Order savedOrder = orderRepo.save( order );
         return ResponseEntity.ok( OrderMapper.mapToOrderDto( savedOrder ) );
     }
