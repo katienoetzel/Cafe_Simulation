@@ -42,12 +42,12 @@ function App() {
 		<Route path='/add-item' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/update-item/:id' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		
-		<Route path='/recipes' element = { <ListRecipesComponent /> }></Route>
-		<Route path='/add-recipe' element = { <RecipeComponent /> }></Route>
-	 	<Route path='/inventory' element = { <InventoryComponent /> }></Route>
-        <Route path='/make-recipe' element = { <MakeRecipeComponent /> }></Route>
-		<Route path='/ingredients' element = { <IngredientsComponent /> }></Route>
-		<Route path='/edit-recipe/:incomingName' element = { <EditRecipeComponent /> }></Route>
+		<Route path='/recipes' element = { <AuthenticatedRoute><ListRecipesComponent /></AuthenticatedRoute> }></Route>
+		<Route path='/add-recipe' element = { <AuthenticatedRoute><RecipeComponent /></AuthenticatedRoute> }></Route>
+	 	<Route path='/inventory' element = { <AuthenticatedRoute><InventoryComponent /> </AuthenticatedRoute>}></Route>
+        <Route path='/make-recipe' element = { <AuthenticatedRoute><MakeRecipeComponent /></AuthenticatedRoute> }></Route>
+		<Route path='/ingredients' element = { <AuthenticatedRoute><IngredientsComponent /> </AuthenticatedRoute>}></Route>
+		<Route path='/edit-recipe/:incomingName' element = { <AuthenticatedRoute><EditRecipeComponent /></AuthenticatedRoute> }></Route>
 	  </Routes>
 	  <FooterComponent />
 	  </BrowserRouter>

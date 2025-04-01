@@ -8,6 +8,9 @@ const LoginComponent = () => {
     const [password, setPassword] = useState('')
 
     const navigator = useNavigate()
+	const isCustomer = isCustomerUser()
+	const isStaff = isStaffUser()
+	const isAdmin = isAdminUser()
 
     async function handleLoginForm(e) {
         e.preventDefault()
@@ -26,13 +29,14 @@ const LoginComponent = () => {
 
             storeToken(token)
             saveLoggedInUser(usernameOrEmail, role)
-			if (isCustomerUser) {
+			if (isCustomer) {
 				navigator('/items')
+				
 			}
-			else if (isStaffUser) {
+			else if (isStaff) {
 				navigator('/staff-home')
 			}
-			else if (isAdminUser) {
+			else if (isAdmin) {
 				navigator('/admin-home')
 			}
             
