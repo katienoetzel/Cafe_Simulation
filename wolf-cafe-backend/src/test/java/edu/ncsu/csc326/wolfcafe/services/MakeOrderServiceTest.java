@@ -88,8 +88,8 @@ class MakeOrderServiceTest {
 
         final Map<String, Integer> inventoryItems = new HashMap<String, Integer>();
         inventoryItems.put( "Milk", 4 );
-        inventoryItems.put( "Coffee", 7 );
-        inventoryItems.put( "Spice", 2 );
+        inventoryItems.put( "Coffee", 10 );
+        inventoryItems.put( "Spice", 4 );
         inventoryItems.put( "Water bottle", 2 );
         inventoryItems.put( "Coke", 4 );
 
@@ -100,13 +100,13 @@ class MakeOrderServiceTest {
         items.put( "Water bottle", 1 );
         items.put( "Coke", 3 );
         final Map<String, Integer> recipes = new HashMap<String, Integer>();
-        recipes.put( "Mocha", 1 );
+        recipes.put( "Mocha", 2 );
         recipes.put( "Latte", 1 );
 
         order = new OrderDto( 1L, items, recipes, 1000 );
         inventoryDto = inventoryService.createInventory( inventoryDto );
 
-        assertEquals( 510, makeOrderService.fulfillOrder( inventoryDto, order ) );
+        assertEquals( 310, makeOrderService.fulfillOrder( inventoryDto, order ) );
 
         final InventoryDto actualInventory = inventoryService.getInventory();
 
