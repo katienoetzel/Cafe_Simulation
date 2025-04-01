@@ -26,7 +26,6 @@ const LoginComponent = () => {
 
             storeToken(token)
             saveLoggedInUser(usernameOrEmail, role)
-			
 			if (isCustomerUser) {
 				navigator('/items')
 			}
