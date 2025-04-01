@@ -30,7 +30,24 @@ const HeaderComponent = () => {
 						<li className='nav-item'>
 							<NavLink to='/items' className='nav-link'>Items</NavLink>
 						</li>
+						
 					}
+					{
+						isAuth &&
+						<li className='nav-item'>
+							<NavLink to='/makeorder' className='nav-link'>Order</NavLink>
+						</li>
+					}
+					
+					<li className="nav-item">
+					  <NavLink className="nav-link" to="/inventory">Inventory</NavLink>
+					</li>
+					<li className="nav-item">
+					  <NavLink className="nav-link" to="/recipes">Recipes</NavLink>
+					</li>
+					<li className="nav-item"> {/*adding an add ingredient page */}
+						<NavLink className="nav-link" to="/add-ingredient">Add Ingredient</NavLink>
+					</li>
 					</ul>
 				</div>
 				<ul className='navbar-nav'>
@@ -51,7 +68,8 @@ const HeaderComponent = () => {
                         <li className='nav-item'>
                             <NavLink to='/login' className='nav-link' onClick={handleLogout}>Logout</NavLink>
                         </li>
-                    }   
+                    }
+					
                 </ul>
             </nav>
         </header>
