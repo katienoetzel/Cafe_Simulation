@@ -33,8 +33,28 @@ public class Tax {
      * @param rate
      *            the tax rate
      */
-    public Tax ( final double rate ) {
-        this.rate = rate;
+    public Tax ( final Long id, final double rate ) {
+        setId( id );
+        setRate( rate );
+    }
+
+    /**
+     * Gets the Tax id.
+     *
+     * @return the id
+     */
+    public Long getId () {
+        return id;
+    }
+
+    /**
+     * Tax id to set.
+     *
+     * @param id
+     *            the id to set
+     */
+    public void setId ( final Long id ) {
+        this.id = id;
     }
 
     /**

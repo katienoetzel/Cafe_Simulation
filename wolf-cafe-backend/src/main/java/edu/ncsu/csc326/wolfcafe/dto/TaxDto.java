@@ -5,6 +5,9 @@ package edu.ncsu.csc326.wolfcafe.dto;
  * serve as the response in the REST API.
  */
 public class TaxDto {
+    /** Id of Dto */
+    private Long   id;
+
     /** The tax rate of the system */
     private double rate;
 
@@ -21,8 +24,28 @@ public class TaxDto {
      * @param rate
      *            the tax rate
      */
-    public TaxDto ( final double rate ) {
-        this.rate = rate;
+    public TaxDto ( final Long id, final double rate ) {
+        setId( id );
+        setRate( rate );
+    }
+
+    /**
+     * Gets the TaxDto id.
+     *
+     * @return the id
+     */
+    public Long getId () {
+        return id;
+    }
+
+    /**
+     * TaxDto id to set.
+     *
+     * @param id
+     *            the id to set
+     */
+    public void setId ( final Long id ) {
+        this.id = id;
     }
 
     /**
