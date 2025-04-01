@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { listRecipes } from '../services/RecipesService';
 import { submitOrder } from '../services/MakeOrderService';
 import { getAllItems } from '../services/ItemService';
+import { useNavigate } from 'react-router-dom';
 
 const CustomerMakeOrderComponent = () => {
+	const navigate = useNavigate();
     const [products, setProducts] = useState([]); 
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [quantity, setQuantity] = useState(1);
@@ -137,16 +139,7 @@ const CustomerMakeOrderComponent = () => {
 	        };
 
 	        const response = await submitOrder(order);
-	        setChange(response.data.change / 100); // Convert back to dollars
-	        setOrderItems([]);
-	        setOrderTotal(0);
-	        setAmtPaid(0);
-	        setErrors({ general: "" });
-	        setTipPercentage(15);
-	        setCustomTip('');
-	        setIsCustomTip(false);
-	        
-	        alert(`Order submitted successfully! Your change: $${(change).toFixed(2)}`);
+			navigate(`/makeorder/${response.data.id}`);
 	    } catch (error) {
 	        console.error(error);
 	        const errorsCopy = { ...errors };
