@@ -3,15 +3,11 @@ package edu.ncsu.csc326.wolfcafe.entity;
 import java.util.HashMap;
 import java.util.Map;
 
-import jakarta.persistence.CollectionTable;
-import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.MapKeyColumn;
 
 /**
  * Inventory for the coffee maker. Inventory is a Data Access Object (DAO) is
@@ -84,7 +80,7 @@ public class Inventory {
      *            the name of the ingredient
      * @return amount of the ingredient
      */
-    public Integer getIngredient ( final String ingredientName ) {
+    public Integer getAmount ( final String ingredientName ) {
         final Integer amount = ingredients.get( ingredientName );
         if ( amount != null ) {
             return amount;
@@ -101,7 +97,7 @@ public class Inventory {
      * @param amount
      *            amount of the ingredient
      */
-    public void setIngredient ( final String ingredientName, final int amount ) {
+    public void setAmount ( final String ingredientName, final int amount ) {
         if ( amount >= 0 ) {
             ingredients.put( ingredientName, amount );
         }

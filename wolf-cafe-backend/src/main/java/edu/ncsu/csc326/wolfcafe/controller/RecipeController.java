@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -69,6 +70,7 @@ public class RecipeController {
      *         the inventory, or an error if it could not be
      */
     @PostMapping
+    @PreAuthorize ( "hasRole('STAFF')" )
     public ResponseEntity<RecipeDto> createRecipe ( @RequestBody final RecipeDto recipeDto ) {
         if ( recipeService.getAllRecipes().size() >= 3 ) {
             return new ResponseEntity<>( recipeDto, HttpStatus.INSUFFICIENT_STORAGE );
@@ -92,6 +94,7 @@ public class RecipeController {
      *         or an error if it could not be
      */
     @PutMapping ( "{name}" )
+    @PreAuthorize ( "hasRole('STAFF')" )
     public ResponseEntity<RecipeDto> editRecipe ( @PathVariable ( "name" ) final String name,
             @RequestBody final RecipeDto recipeDto ) {
         if ( ! ( recipeService.isDuplicateName( recipeDto.getName() ) ) ) {
@@ -121,6 +124,7 @@ public class RecipeController {
      *         does not exist
      */
     @DeleteMapping ( "{id}" )
+    @PreAuthorize ( "hasRole('STAFF')" )
     public ResponseEntity<String> deleteRecipe ( @PathVariable ( "id" ) final Long recipeId ) {
         recipeService.deleteRecipe( recipeId );
         return ResponseEntity.ok( "Recipe deleted successfully." );

@@ -23,65 +23,65 @@ import edu.ncsu.csc326.wolfcafe.service.InventoryService;
  */
 @Service
 public class IngredientServiceImpl implements IngredientService {
-	
-	/**
-	 * ingredient repository
-	 */
-	@Autowired
-	private IngredientRepository ingredientRepository;
-	
-	@Autowired
-	private InventoryRepository inventoryRepository;
-	
-	/**
-	 * Connection to inventory service for manipulating the Inventory model.
-	 */
-	@Autowired
-	private InventoryService inventoryService;
 
-	@Override
-	public IngredientDto createIngredient(IngredientDto ingredientDto) {
-		Ingredient ingredient = IngredientMapper.mapToIngredient(ingredientDto);
-		Ingredient savedIngredient = ingredientRepository.save( ingredient );
-		final List<Inventory> inventory = inventoryRepository.findAll();
-		if (inventory.size() > 0) {
-			Inventory inventoryRetreived = inventory.get(0);
-			inventoryRetreived.setIngredient(ingredientDto.getName(), ingredientDto.getAmount());
-			inventoryService.updateInventory(InventoryMapper.mapToInventoryDto(inventoryRetreived));
-		}
-        
-		return IngredientMapper.mapToIngredientDto(savedIngredient);
-	}
+    /**
+     * ingredient repository
+     */
+    @Autowired
+    private IngredientRepository ingredientRepository;
 
-	@Override
-	public IngredientDto getIngredientById(Long ingredientId) {
-		final Ingredient ingredient = ingredientRepository.findById(ingredientId)
-                .orElseThrow( () -> new ResourceNotFoundException( "Ingredient does not exist with id " + ingredientId ) );
-		return IngredientMapper.mapToIngredientDto(ingredient);
-	}
+    @Autowired
+    private InventoryRepository  inventoryRepository;
 
-	@Override
-	public List<IngredientDto> getAllIngredients() {
-		final List<Ingredient> ingredients = ingredientRepository.findAll();
-		return ingredients.stream().map( ( ingredient ) -> IngredientMapper.mapToIngredientDto(ingredient))
-				.collect( Collectors.toList());
-	}
+    /**
+     * Connection to inventory service for manipulating the Inventory model.
+     */
+    @Autowired
+    private InventoryService     inventoryService;
 
-	@Override
-	public void deleteIngredient(Long ingredientId) {
-		final Ingredient ingredient = ingredientRepository.findById(ingredientId)
-                .orElseThrow( () -> new ResourceNotFoundException( "Ingredient does not exist with id " + ingredientId ) );
-		ingredientRepository.delete(ingredient);
+    @Override
+    public IngredientDto createIngredient ( final IngredientDto ingredientDto ) {
+        final Ingredient ingredient = IngredientMapper.mapToIngredient( ingredientDto );
+        final Ingredient savedIngredient = ingredientRepository.save( ingredient );
+        final List<Inventory> inventory = inventoryRepository.findAll();
+        if ( inventory.size() > 0 ) {
+            final Inventory inventoryRetreived = inventory.get( 0 );
+            inventoryRetreived.setAmount( ingredientDto.getName(), ingredientDto.getAmount() );
+            inventoryService.updateInventory( InventoryMapper.mapToInventoryDto( inventoryRetreived ) );
+        }
 
-	}
+        return IngredientMapper.mapToIngredientDto( savedIngredient );
+    }
 
-	@Override
-	public void deleteAllIngredients() {
-		ingredientRepository.deleteAll();
+    @Override
+    public IngredientDto getIngredientById ( final Long ingredientId ) {
+        final Ingredient ingredient = ingredientRepository.findById( ingredientId ).orElseThrow(
+                () -> new ResourceNotFoundException( "Ingredient does not exist with id " + ingredientId ) );
+        return IngredientMapper.mapToIngredientDto( ingredient );
+    }
 
-	}
-	
-	/**
+    @Override
+    public List<IngredientDto> getAllIngredients () {
+        final List<Ingredient> ingredients = ingredientRepository.findAll();
+        return ingredients.stream().map( ( ingredient ) -> IngredientMapper.mapToIngredientDto( ingredient ) )
+                .collect( Collectors.toList() );
+    }
+
+    @Override
+    public void deleteIngredient ( final Long ingredientId ) {
+        final Ingredient ingredient = ingredientRepository.findById( ingredientId ).orElseThrow(
+                () -> new ResourceNotFoundException( "Ingredient does not exist with id " + ingredientId ) );
+        ingredientRepository.delete( ingredient );
+
+    }
+
+    @Override
+    public void deleteAllIngredients () {
+        ingredientRepository.deleteAll();
+
+    }
+
+    /**
      * Returns the ingredient with the given name
      *
      * @param ingredientName
@@ -92,12 +92,12 @@ public class IngredientServiceImpl implements IngredientService {
      */
     @Override
     public IngredientDto getIngredientByName ( final String ingredientName ) {
-        final Ingredient ingredient = ingredientRepository.findByName( ingredientName )
-                .orElseThrow( () -> new ResourceNotFoundException( "Ingredient does not exist with name " + ingredientName ) );
+        final Ingredient ingredient = ingredientRepository.findByName( ingredientName ).orElseThrow(
+                () -> new ResourceNotFoundException( "Ingredient does not exist with name " + ingredientName ) );
         return IngredientMapper.mapToIngredientDto( ingredient );
     }
-	
-	/**
+
+    /**
      * Returns true if the recipe already exists in the database.
      *
      * @param ingredientName

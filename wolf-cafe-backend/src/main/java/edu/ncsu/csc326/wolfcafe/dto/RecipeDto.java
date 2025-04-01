@@ -12,22 +12,22 @@ import edu.ncsu.csc326.wolfcafe.entity.Ingredient;
 public class RecipeDto {
 
     /** Recipe Id */
-    private Long    id;
+    private Long                       id;
 
     /** Recipe name */
-    private String  name;
+    private String                     name;
 
     /** Recipe price */
-    private Integer price;
-    
+    private Integer                    price;
+
     /** Recipe ingredients */
-    private Map<String, Integer> ingredients;
+    private final Map<String, Integer> ingredients;
 
     /**
      * Default constructor for Recipe.
      */
     public RecipeDto () {
-    	this.ingredients = new HashMap<String, Integer>();
+        this.ingredients = new HashMap<String, Integer>();
 
     }
 
@@ -41,9 +41,9 @@ public class RecipeDto {
      * @param price
      *            recipe's price
      * @param ingredients
-     * 			  recipe's ingredients
-     */			  
-    public RecipeDto ( final Long id, final String name, final Integer price, final Map<String, Integer> ingredients) {
+     *            recipe's ingredients
+     */
+    public RecipeDto ( final Long id, final String name, final Integer price, final Map<String, Integer> ingredients ) {
         super();
         this.id = id;
         this.name = name;
@@ -107,36 +107,48 @@ public class RecipeDto {
     public void setPrice ( final Integer price ) {
         this.price = price;
     }
-    
-    /** 
+
+    /**
      * Adds an ingredient to the recipe
+     *
      * @param ingredient
-     * 			The ingredient to add
+     *            The ingredient to add
      */
-    public void addIngredient(final Ingredient ingredient) {
-    	ingredients.put(ingredient.getName(), ingredient.getAmount());
-    	
+    public void addIngredient ( final Ingredient ingredient ) {
+        ingredients.put( ingredient.getName(), ingredient.getAmount() );
+
     }
-    
-    /** 
+
+    /**
      * Removes an ingredient from the recipe
+     *
      * @param ingredient
-     * 			The ingredient to remove
+     *            The ingredient to remove
      */
-    public void removeIngredient(final Ingredient ingredient) {
-    	ingredients.remove(ingredient.getName(), ingredient.getAmount());
-    	
+    public void removeIngredient ( final Ingredient ingredient ) {
+        ingredients.remove( ingredient.getName(), ingredient.getAmount() );
+
     }
-    
-    
+
     /**
      * Gets list of recipe ingredients
-     * 
+     *
      * @return Returns list of ingredients
-     * 
+     *
      */
-    public Map<String, Integer> getIngredients() {
-    	return ingredients;
+    public Map<String, Integer> getIngredients () {
+        return ingredients;
+    }
+
+    /**
+     * Gets amount of a specified ingredient
+     *
+     * @param name
+     *            name of ingredient
+     * @return amount of ingredient
+     */
+    public int getAmount ( final String name ) {
+        return ingredients.get( name );
     }
 
 }

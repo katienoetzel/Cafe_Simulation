@@ -65,6 +65,7 @@ public class SetupDataLoader implements ApplicationListener<ContextRefreshedEven
 		
 		createUserIfNotFound("Admin User", "admin", "admin@admin.edu", new ArrayList<>(Arrays.asList(adminRole)));
 		
+		
 		alreadySetup = true;
 	}
 	
