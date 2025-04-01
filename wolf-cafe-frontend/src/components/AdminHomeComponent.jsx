@@ -20,23 +20,28 @@ const AdminHomeComponent = () => {
 		}
   	};
 
-  return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Welcome to Wolfcafe!</h1>
-      <div style={styles.buttonGrid}>
-        <button style={styles.button} onClick={() => handleButtonClick(1)}>
-          Modify Staff
-        </button>
-        <button style={styles.button} onClick={() => handleButtonClick(2)}>
-          Modify Customers
-        </button>
-        <button style={styles.button} onClick={() => handleButtonClick(3)}>
-          Set Tax Rate
-        </button>
-      </div>
-    </div>
-  );
-};
+	return (
+	    <div style={styles.container}>
+	      <h1 style={styles.title}>Welcome to Wolfcafe!</h1>
+	      <div style={styles.buttonGrid}>
+	        {/* First row with 2 buttons */}
+	        <div style={styles.buttonRow}>
+				<button style={styles.button} onClick={() => handleButtonClick(1)}>
+			          Modify Staff
+			    </button>
+			    <button style={styles.button} onClick={() => handleButtonClick(2)}>
+			          Modify Customers
+			    </button>
+			</div>
+			<div style={styles.buttonRow}>
+			    <button style={styles.button} onClick={() => handleButtonClick(3)}>
+			          Set Tax Rate
+			    </button>
+	        </div>
+	      </div>
+	    </div>
+	  );
+	};
 
 const styles = {
   container: {
@@ -54,11 +59,17 @@ const styles = {
   },
   buttonGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(2, 1fr)',
+    flexDirection: 'column',
     gap: '20px',
     maxWidth: '600px',
     width: '100%',
     padding: '0 20px',
+  },
+  buttonRow: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '20px',
+    width: '100%',
   },
   button: {
     padding: '15px 25px',
