@@ -139,7 +139,7 @@ const CustomerMakeOrderComponent = () => {
 	        };
 
 	        const response = await submitOrder(order);
-			navigate(`/makeorder/${response.data.id}`);
+			navigate(`/makeorder/${response.id}`);
 	    } catch (error) {
 	        console.error(error);
 	        const errorsCopy = { ...errors };

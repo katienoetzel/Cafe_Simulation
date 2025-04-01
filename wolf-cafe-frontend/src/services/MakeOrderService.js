@@ -18,15 +18,6 @@ export const submitOrder = (orderData) => {
   });
 };
 
-export const fulfillOrder = (id) => {
-  return axios.put(`${REST_API_BASE_URL}/${id}`, {}, {
-    headers: getAuthHeaders()
-  })
-  .then(response => response.data)
-  .catch(error => {
-    throw error;
-  });
-};
 
 export const pickupOrder = (id) => {
   return axios.get(`${REST_API_BASE_URL}/${id}`, {
