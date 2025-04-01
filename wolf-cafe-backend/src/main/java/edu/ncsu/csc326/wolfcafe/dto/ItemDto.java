@@ -13,9 +13,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ItemDto {
-    private Long id;
-    private String name;
-    private String description;
-    private double price;
+    private Long    id;
+    private String  name;
+    private Integer price;
 
 }
