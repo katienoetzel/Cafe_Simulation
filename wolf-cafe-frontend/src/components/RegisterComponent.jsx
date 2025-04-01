@@ -11,7 +11,7 @@ const RegisterComponent = () => {
     function handleRegistrationForm(e) {
         e.preventDefault();
 
-        const register = {name, username, email, password}
+        const register = {name, username, email, password, role:"ROLE_CUSTOMER"}
 
         console.log(register)
 
