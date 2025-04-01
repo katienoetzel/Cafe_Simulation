@@ -97,7 +97,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
                 final int needed = e.getValue() * entry.getValue();
                 tempInventory.setAmount( e.getKey(), currentAmount - needed );
             }
-            amtPaid -= recipe.getPrice();
+            amtPaid -= recipe.getPrice() * entry.getValue();
         }
 
         // check through items

@@ -38,7 +38,7 @@ public class ItemControllerTest {
     private static final String       ENCODING         = "utf-8";
     private static final String       ITEM_NAME        = "Coffee";
     private static final String       ITEM_DESCRIPTION = "Coffee is life";
-    private static final double       ITEM_PRICE       = 3.25;
+    private static final Integer      ITEM_PRICE       = 3;
 
     @Test
     @WithMockUser ( username = "staff", roles = "STAFF" )

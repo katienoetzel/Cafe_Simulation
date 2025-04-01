@@ -67,19 +67,22 @@ public class MakeOrderController {
             System.out.println( "No order exists with id: " + id );
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
+
         final OrderDto order = OrderMapper.mapToOrderDto( o.get() );
         if ( order.getCompleted() ) { // order is already complete
             System.out.println( "The requested order is already complete." );
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
+
         int change;
         try {
             change = fulfillOrder( order );
         }
         catch ( final IllegalArgumentException e ) {
+            order.setChange( order.getPayment() );
             order.setCompleted( true );
-            order.setChange( -1 );
             System.out.println( "Insufficient inventory or payment." );
+            orderRepo.save( OrderMapper.mapToOrder( order ) );
             return new ResponseEntity<>( order.getPayment(), HttpStatus.BAD_REQUEST );
         }
         order.setCompleted( true );
@@ -141,14 +144,14 @@ public class MakeOrderController {
                                                      // doesn't exist
             return new ResponseEntity<>( "The order with the request id does not exist.", HttpStatus.NOT_FOUND );
         }
-
         if ( !orderDto.getCompleted() ) {
             return new ResponseEntity( "Your order has not yet been completed.", HttpStatus.BAD_REQUEST );
         }
-        else if ( orderDto.getChange() < 0 ) {
+        else if ( orderDto.getChange().equals( orderDto.getPayment() ) ) {
             return new ResponseEntity( "Your order was not successful because of insufficient payment or inventory.",
                     HttpStatus.BAD_REQUEST );
         }
+
         // TODO: remove the order from the OrderRepository?
         return ResponseEntity.ok( "Your order was completed! Your change: " + orderDto.getChange() );
     }
