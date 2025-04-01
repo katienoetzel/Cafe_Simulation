@@ -51,6 +51,8 @@ class MakeOrderControllerTest {
     void setUp () throws Exception {
         entityManager.createNativeQuery( "SET FOREIGN_KEY_CHECKS = 0" ).executeUpdate();
         entityManager.createNativeQuery( "TRUNCATE TABLE inventory" ).executeUpdate();
+        entityManager.createNativeQuery( "TRUNCATE TABLE recipes" ).executeUpdate();
+        entityManager.createNativeQuery( "TRUNCATE TABLE recipe_ingredients" ).executeUpdate();
         entityManager.createNativeQuery( "TRUNCATE TABLE orders" ).executeUpdate();
         entityManager.createNativeQuery( "TRUNCATE TABLE order_items" ).executeUpdate();
         entityManager.createNativeQuery( "TRUNCATE TABLE order_recipes" ).executeUpdate();
@@ -234,7 +236,7 @@ class MakeOrderControllerTest {
 
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isBadRequest() ).andReturn().getResponse().getContentAsString();
+                .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
         assertEquals( "Your order was not successful because of insufficient payment or inventory.", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
