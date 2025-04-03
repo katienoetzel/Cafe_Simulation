@@ -9,7 +9,7 @@ const getAuthHeaders = () => ({
 });
 
 export const submitOrder = (orderData) => {
-  return axios.put(REST_API_BASE_URL, orderData, {
+  return axios.post(REST_API_BASE_URL, orderData, {
     headers: getAuthHeaders()
   })
   .then(response => response.data)
