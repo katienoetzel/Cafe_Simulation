@@ -29,14 +29,14 @@ const LoginComponent = () => {
 
             storeToken(token)
             saveLoggedInUser(usernameOrEmail, role)
-			if (isCustomer) {
+			if (role == "ROLE_CUSTOMER") {
 				navigator('/items')
 				
 			}
-			else if (isStaff) {
+			else if (role == "ROLE_STAFF") {
 				navigator('/staff-home')
 			}
-			else if (isAdmin) {
+			else if (role == "ROLE_ADMIN") {
 				navigator('/admin-home')
 			}
             
