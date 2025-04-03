@@ -23,7 +23,7 @@ const StaffHomeComponent = () => {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>Welcome to Wolfcafe!</h1>
+      <h1> Welcome to Wolfcafe!</h1>
       <div style={styles.buttonGrid}>
         <button style={styles.button} onClick={() => handleButtonClick(1)}>
           Modify Recipes
@@ -47,14 +47,11 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    justifyContent: 'center',
+	paddingTop: '20px',
+	gap: '40px',
     height: '100vh',
     width: '100vw',
     backgroundColor: '#f5f5f5',
-  },
-  title: {
-    marginBottom: '2rem',
-    color: '#333',
   },
   buttonGrid: {
     display: 'grid',
