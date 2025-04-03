@@ -28,8 +28,11 @@ class TaxRepositoryTest {
     public void setUp () throws Exception {
         taxRepository.deleteAll();
 
-        final Tax tax1 = new Tax( 1L, 2.0 );
-        final Tax tax2 = new Tax( 2L, 5.33 );
+        final Tax tax1 = new Tax(  );
+        tax1.setRate(2.0);
+        
+        final Tax tax2 = new Tax(  );
+        tax2.setRate(5.33);
 
         tax1Id = taxRepository.save( tax1 ).getId();
         tax2Id = taxRepository.save( tax2 ).getId();
