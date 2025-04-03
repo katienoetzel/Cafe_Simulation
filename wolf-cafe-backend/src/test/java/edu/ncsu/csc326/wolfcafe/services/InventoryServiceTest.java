@@ -66,10 +66,10 @@ public class InventoryServiceTest {
         final InventoryDto createdInventoryDto = inventoryService.createInventory( inventoryDto );
         // Check contents of returned InventoryDto
         assertAll( "InventoryDto contents", () -> assertEquals( 1L, createdInventoryDto.getId() ),
-                () -> assertEquals( 5, createdInventoryDto.getIngredient( "Coffee" ) ),
-                () -> assertEquals( 9, createdInventoryDto.getIngredient( "Orange" ) ),
-                () -> assertEquals( 14, createdInventoryDto.getIngredient( "Sugar" ) ),
-                () -> assertEquals( 23, createdInventoryDto.getIngredient( "Chocolate" ) ) );
+                () -> assertEquals( 5, createdInventoryDto.getAmount( "Coffee" ) ),
+                () -> assertEquals( 9, createdInventoryDto.getAmount( "Orange" ) ),
+                () -> assertEquals( 14, createdInventoryDto.getAmount( "Sugar" ) ),
+                () -> assertEquals( 23, createdInventoryDto.getAmount( "Chocolate" ) ) );
     }
 
     /**
@@ -80,16 +80,16 @@ public class InventoryServiceTest {
     public void testUpdateInventory () {
         final InventoryDto inventoryDto = inventoryService.getInventory();
 
-        inventoryDto.setIngredient( "Coffee", 35 );
-        inventoryDto.setIngredient( "Milk", 17 );
-        inventoryDto.setIngredient( "Sugar", 12 );
-        inventoryDto.setIngredient( "Chocolate", 14 );
+        inventoryDto.setAmount( "Coffee", 35 );
+        inventoryDto.setAmount( "Milk", 17 );
+        inventoryDto.setAmount( "Sugar", 12 );
+        inventoryDto.setAmount( "Chocolate", 14 );
 
         final InventoryDto updatedInventoryDto = inventoryService.updateInventory( inventoryDto );
         assertAll( "InventoryDto contents", () -> assertEquals( 1L, updatedInventoryDto.getId() ),
-                () -> assertEquals( 35, updatedInventoryDto.getIngredient( "Coffee" ) ),
-                () -> assertEquals( 17, updatedInventoryDto.getIngredient( "Milk" ) ),
-                () -> assertEquals( 12, updatedInventoryDto.getIngredient( "Sugar" ) ),
-                () -> assertEquals( 14, updatedInventoryDto.getIngredient( "Chocolate" ) ) );
+                () -> assertEquals( 35, updatedInventoryDto.getAmount( "Coffee" ) ),
+                () -> assertEquals( 17, updatedInventoryDto.getAmount( "Milk" ) ),
+                () -> assertEquals( 12, updatedInventoryDto.getAmount( "Sugar" ) ),
+                () -> assertEquals( 14, updatedInventoryDto.getAmount( "Chocolate" ) ) );
     }
 }

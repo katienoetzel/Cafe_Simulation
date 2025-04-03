@@ -6,7 +6,23 @@ import ListItemsComponent from './components/ListItemsComponent'
 import ItemComponent from './components/ItemComponent'
 import RegisterComponent from './components/RegisterComponent'
 import LoginComponent from './components/LoginComponent'
+
+import StaffHomeComponent from './components/StaffHomeComponent'
+import AdminHomeComponent from './components/AdminHomeComponent'
+import AddStaffComponent from './components/AddStaffComponent' 
+import ModifyCustomersComponent from './components/ModifyCustomersComponent'
+import ModifyStaffComponent from './components/ModifyStaffComponent'
+import TaxRateComponent from './components/TaxRateComponent'
+
+import CustomerMakeOrderComponent from './components/CustomerMakeOrderComponent'
+
 import { isUserLoggedIn } from './services/AuthService'
+import ListRecipesComponent from './components/ListRecipesComponent'
+import EditRecipeComponent from './components/EditRecipeComponent'
+import RecipeComponent from './components/RecipeComponent'
+import InventoryComponent from './components/InventoryComponent' // Make sure this component exists
+import AddIngredientComponent from './components/IngredientsComponent' // Make sure this component exists
+import CustomerWaitingPage from './components/CustomerWaitPage';
 
 function App() {
 
@@ -25,10 +41,28 @@ function App() {
 	  <Routes>
 	  	<Route path='/' element={<LoginComponent />}></Route>
 		<Route path='/register' element={<RegisterComponent />}></Route>
+		
 		<Route path='/login' element={<LoginComponent />}></Route>
 		<Route path='/items' element={<AuthenticatedRoute><ListItemsComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/staff-home' element={<AuthenticatedRoute><StaffHomeComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/admin-home' element={<AuthenticatedRoute><AdminHomeComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/add-item' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/update-item/:id' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
+		
+		<Route path='/modify-customers' element={<AuthenticatedRoute><ModifyCustomersComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/add-staff' element={<AuthenticatedRoute><AddStaffComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/modify-staff' element={<AuthenticatedRoute><ModifyStaffComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/tax' element={<AuthenticatedRoute><TaxRateComponent /></AuthenticatedRoute>}></Route>
+
+		
+		<Route path='/makeOrder/:id' element={<CustomerWaitingPage />}></Route>
+		<Route path='/makeOrder' element={<AuthenticatedRoute><CustomerMakeOrderComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/recipes' element = { <ListRecipesComponent /> }></Route>
+		<Route path='/add-recipe' element = { <RecipeComponent /> }></Route>
+		<Route path='/inventory' element = { <InventoryComponent /> }></Route>
+		<Route path='/add-ingredient' element = { <AddIngredientComponent />}></Route>
+		<Route path='/edit-recipe/:incomingName' element = { <EditRecipeComponent /> }></Route>
+
 	  </Routes>
 	  <FooterComponent />
 	  </BrowserRouter>

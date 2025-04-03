@@ -65,10 +65,10 @@ public class InventoryRepositoryTest {
     public void testSaveAndGetInventory () {
         final Inventory fetchedInventory = inventoryRepository.findById( 1L ).get();
         assertAll( "Inventory contents", () -> assertEquals( 1L, fetchedInventory.getId() ),
-                () -> assertEquals( 20, fetchedInventory.getIngredient( "Coffee" ) ),
-                () -> assertEquals( 10, fetchedInventory.getIngredient( "Chocolate" ) ),
-                () -> assertEquals( 32, fetchedInventory.getIngredient( "Sugar" ) ),
-                () -> assertEquals( 14, fetchedInventory.getIngredient( "Orange" ) ) );
+                () -> assertEquals( 20, fetchedInventory.getAmount( "Coffee" ) ),
+                () -> assertEquals( 10, fetchedInventory.getAmount( "Chocolate" ) ),
+                () -> assertEquals( 32, fetchedInventory.getAmount( "Sugar" ) ),
+                () -> assertEquals( 14, fetchedInventory.getAmount( "Orange" ) ) );
     }
 
     /**
@@ -77,17 +77,17 @@ public class InventoryRepositoryTest {
     @Test
     public void testUpdateInventory () {
         final Inventory fetchedInventory = inventoryRepository.findById( 1L ).get();
-        fetchedInventory.setIngredient( "Coffee", 13 );
-        fetchedInventory.setIngredient( "Milk", 14 );
-        fetchedInventory.setIngredient( "Sugar", 27 );
-        fetchedInventory.setIngredient( "Chocolate", 23 );
+        fetchedInventory.setAmount( "Coffee", 13 );
+        fetchedInventory.setAmount( "Milk", 14 );
+        fetchedInventory.setAmount( "Sugar", 27 );
+        fetchedInventory.setAmount( "Chocolate", 23 );
 
         final Inventory updatedInventory = inventoryRepository.save( fetchedInventory );
         assertAll( "Inventory contents", () -> assertEquals( 1L, updatedInventory.getId() ),
-                () -> assertEquals( 13, fetchedInventory.getIngredient( "Coffee" ) ),
-                () -> assertEquals( 23, fetchedInventory.getIngredient( "Chocolate" ) ),
-                () -> assertEquals( 27, fetchedInventory.getIngredient( "Sugar" ) ),
-                () -> assertEquals( 14, fetchedInventory.getIngredient( "Orange" ) ),
-                () -> assertEquals( 14, fetchedInventory.getIngredient( "Milk" ) ) );
+                () -> assertEquals( 13, fetchedInventory.getAmount( "Coffee" ) ),
+                () -> assertEquals( 23, fetchedInventory.getAmount( "Chocolate" ) ),
+                () -> assertEquals( 27, fetchedInventory.getAmount( "Sugar" ) ),
+                () -> assertEquals( 14, fetchedInventory.getAmount( "Orange" ) ),
+                () -> assertEquals( 14, fetchedInventory.getAmount( "Milk" ) ) );
     }
 }

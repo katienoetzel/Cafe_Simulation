@@ -39,7 +39,7 @@ public class ItemController {
      * @param id item id
      * @return item with the id 
      */
-    @PreAuthorize("hasAnyRole('STAFF', 'CUSTOMER')")
+//    @PreAuthorize("hasAnyRole('STAFF', 'CUSTOMER')")
     @GetMapping("{id}")
     public ResponseEntity<ItemDto> getItem(@PathVariable("id") Long id) {
         ItemDto item = itemService.getItem(id);
@@ -50,7 +50,7 @@ public class ItemController {
      * Returns all items.  Requires the STAFF or CUSTOMER role.
      * @return a list of all items
      */
-    @PreAuthorize("hasAnyRole('STAFF', 'CUSTOMER')")
+//    @PreAuthorize("hasAnyRole('STAFF', 'CUSTOMER')")
     @GetMapping
     public ResponseEntity<List<ItemDto>> getAllItems() {
         List<ItemDto> items = itemService.getAllItems();

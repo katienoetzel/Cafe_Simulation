@@ -3,15 +3,11 @@ package edu.ncsu.csc326.wolfcafe.entity;
 import java.util.HashMap;
 import java.util.Map;
 
-import jakarta.persistence.CollectionTable;
-import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.MapKeyColumn;
 import jakarta.persistence.Table;
 
 /**
@@ -26,16 +22,16 @@ public class Recipe {
     /** Recipe id */
     @Id
     @GeneratedValue ( strategy = GenerationType.IDENTITY )
-    private Long                       id;
+    private Long                 id;
 
     /** Recipe name */
-    private String                     name;
+    private String               name;
 
     /** Recipe price */
-    private Integer                    price;
+    private Integer              price;
 
     /** Recipe's ingredients */
-   @ElementCollection
+    @ElementCollection
     private Map<String, Integer> ingredients;
 
     /**
@@ -46,13 +42,17 @@ public class Recipe {
         this.ingredients = new HashMap<String, Integer>();
     }
 
-
     /**
      * Creates a recipe with all the fields
-     * @param id 	the id of the recipe
-     * @param name 	the name of the recipe
-     * @param price	the price of the recipe
-     * @param ingredients	the ingredients of the recipe
+     *
+     * @param id
+     *            the id of the recipe
+     * @param name
+     *            the name of the recipe
+     * @param price
+     *            the price of the recipe
+     * @param ingredients
+     *            the ingredients of the recipe
      */
     public Recipe ( final Long id, final String name, final Integer price, final Map<String, Integer> ingredients ) {
         this.id = id;
@@ -139,7 +139,7 @@ public class Recipe {
     public Map<String, Integer> getIngredients () {
         return ingredients;
     }
-    
+
     /**
      * Sets the map of recipe ingredients
      *
@@ -148,6 +148,17 @@ public class Recipe {
      */
     public void setIngredients ( final Map<String, Integer> ingredients ) {
         this.ingredients = ingredients;
+    }
+
+    /**
+     * Gets amount of a specified ingredient
+     *
+     * @param name
+     *            name of ingredient
+     * @return amount of ingredient
+     */
+    public int getAmount ( final String name ) {
+        return ingredients.get( name );
     }
 
 }
