@@ -8,7 +8,7 @@ function TaxRateComponent() {
   
   useEffect(() => {
     getTax().then((response) => {
-      const rate = response.data.rate || 0; // Ensure we have a number
+      const rate = response.rate || 0; // Ensure we have a number
       setTax(rate);
       setNewTaxRate(rate);
     }).catch(error => {
