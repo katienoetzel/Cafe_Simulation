@@ -3,32 +3,29 @@ package edu.ncsu.csc326.wolfcafe.controller;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import org.springframework.security.test.context.support.WithMockUser;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentMatchers;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import edu.ncsu.csc326.wolfcafe.TestUtils;
 import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
 import edu.ncsu.csc326.wolfcafe.repository.RecipeRepository;
 import edu.ncsu.csc326.wolfcafe.service.RecipeService;
-import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 
 /**
@@ -51,8 +48,6 @@ public class RecipeControllerTest {
     @Autowired
     private RecipeRepository recipeRepository;
 
-
-
     /**
      * Sets up the test case.
      *
@@ -71,7 +66,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser(username = "staff", roles = "STAFF")
+    @WithMockUser ( username = "staff", roles = "STAFF" )
     public void testGetRecipe () throws Exception {
         final String recipe = mvc.perform( get( "/api/recipes" ) ).andDo( print() ).andExpect( status().isOk() )
                 .andReturn().getResponse().getContentAsString();
@@ -81,11 +76,12 @@ public class RecipeControllerTest {
         ingredients.put( "green tea", 3 );
         final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
-                .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) ).andDo( print() ).andExpect( status().isOk() );
-        final String result = mvc.perform( get( "/api/recipes/{name}", "Mocha" ) ).andDo( print() ).andExpect( status().isOk() )
-        .andReturn().getResponse().getContentAsString();
-        assertTrue(result.contains("Mocha"));
-        
+                .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) ).andDo( print() )
+                .andExpect( status().isOk() );
+        final String result = mvc.perform( get( "/api/recipes/{name}", "Mocha" ) ).andDo( print() )
+                .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
+        assertTrue( result.contains( "Mocha" ) );
+
     }
 
     /**
@@ -94,13 +90,12 @@ public class RecipeControllerTest {
      * @throws Exception
      */
     @Test
-    @WithMockUser(username = "staff", roles = "STAFF")
+    @WithMockUser ( username = "staff", roles = "STAFF" )
     public void testCreateRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
         final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
-        
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -110,7 +105,7 @@ public class RecipeControllerTest {
                 .andReturn().getResponse().getContentAsString();
         assertTrue( recipe.contains( "Mocha" ) );
     }
-    
+
     /**
      * tests the createRecipe method for not allowing duplicate names
      *
@@ -118,7 +113,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser(username = "staff", roles = "STAFF")
+    @WithMockUser ( username = "staff", roles = "STAFF" )
     public void testCreateRecipeDupeName () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
@@ -129,13 +124,13 @@ public class RecipeControllerTest {
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
                 .andExpect( jsonPath( "$.price" ).value( "200" ) );
-        
+
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status() .isConflict()).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andReturn().getResponse().getContentAsString();
+                .andExpect( status().isConflict() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) ).andReturn()
+                .getResponse().getContentAsString();
     }
-    
+
     /**
      * tests the editRecipe method
      *
@@ -143,29 +138,33 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser(username = "staff", roles = "STAFF")
+    @WithMockUser ( username = "staff", roles = "STAFF" )
     public void testEditRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
         final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
 
-        final String response = mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
-                .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
+        final String response = mvc
+                .perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
+                        .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
                 .andExpect( jsonPath( "$.price" ).value( "200" ) ).andReturn().getResponse().getContentAsString();
-        int index = response.indexOf("id\":");
-        String id = response.substring(index + 4, response.indexOf(",", index));
-        ingredients.remove("green tea");
-        ingredients.put("red tea", 4);
-        final RecipeDto recipeDtoEdit = new RecipeDto( Long.valueOf(Integer.parseInt(id)), "Mocha", 200, ingredients );
-        
-        final String recipe = mvc.perform( put( "/api/recipes/{name}", recipeDtoEdit.getName() ).contentType( MediaType.APPLICATION_JSON )
-                .content( TestUtils.asJsonString( recipeDtoEdit ) ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andReturn().getResponse().getContentAsString();
-        assertTrue(recipe.contains("red tea"));
-}
+        final int index = response.indexOf( "id\":" );
+        final String id = response.substring( index + 4, response.indexOf( ",", index ) );
+        ingredients.remove( "green tea" );
+        ingredients.put( "red tea", 4 );
+        final RecipeDto recipeDtoEdit = new RecipeDto( Long.valueOf( Integer.parseInt( id ) ), "Mocha", 200,
+                ingredients );
+
+        final String recipe = mvc
+                .perform( put( "/api/recipes/{name}", recipeDtoEdit.getName() )
+                        .contentType( MediaType.APPLICATION_JSON ).content( TestUtils.asJsonString( recipeDtoEdit ) )
+                        .accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) ).andReturn()
+                .getResponse().getContentAsString();
+        assertTrue( recipe.contains( "red tea" ) );
+    }
 
     /**
      * Tests the deleteRecipe method
@@ -174,7 +173,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser(username = "staff", roles = "STAFF")
+    @WithMockUser ( username = "staff", roles = "STAFF" )
     public void testDeleteRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
@@ -189,4 +188,3 @@ public class RecipeControllerTest {
 
     }
 }
-
