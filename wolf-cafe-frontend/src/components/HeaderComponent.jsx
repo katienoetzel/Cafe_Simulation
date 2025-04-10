@@ -38,6 +38,11 @@ const HeaderComponent = () => {
 							<NavLink to='/makeorder' className='nav-link'>Order</NavLink>
 						</li>
 					}
+					{
+												<li className='nav-item'>
+													<NavLink to='/fulfillOrder' className='nav-link'>Fulfill</NavLink>
+												</li>
+					}
 					
 					<li className="nav-item">
 					  <NavLink className="nav-link" to="/inventory">Inventory</NavLink>
