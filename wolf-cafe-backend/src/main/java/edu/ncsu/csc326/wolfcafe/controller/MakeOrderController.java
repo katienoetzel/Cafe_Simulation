@@ -81,7 +81,7 @@ public class MakeOrderController {
         catch ( final IllegalArgumentException e ) {
             order.setChange( order.getPayment() );
             order.setCompleted( true );
-            System.out.println( "Insufficient inventory or payment." );
+            System.out.println( e.getMessage() );
             orderRepo.save( OrderMapper.mapToOrder( order ) );
             return new ResponseEntity<>( order.getPayment(), HttpStatus.BAD_REQUEST );
         }
@@ -146,14 +146,14 @@ public class MakeOrderController {
             return new ResponseEntity<>( "The order with the request id does not exist.", HttpStatus.NOT_FOUND );
         }
         if ( !orderDto.getCompleted() ) {
-            return new ResponseEntity( "Your order has not yet been completed.", HttpStatus.BAD_REQUEST );
+            return new ResponseEntity<>( "Your order has not yet been completed.", HttpStatus.BAD_REQUEST );
         }
         else if ( orderDto.getChange().equals( orderDto.getPayment() ) ) {
-            return new ResponseEntity( "Your order was not successful because of insufficient payment or inventory.",
-                    HttpStatus.BAD_REQUEST );
+            orderRepo.deleteById( id );
+            return ResponseEntity.ok( "Your order was not successful because of insufficient payment or inventory." );
         }
 
-        // TODO: remove the order from the OrderRepository?
+        orderRepo.deleteById( id );
         return ResponseEntity.ok( "Your order was completed! Your change: " + orderDto.getChange() );
     }
 

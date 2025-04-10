@@ -60,7 +60,7 @@ class MakeOrderServiceTest {
         final Map<String, Integer> mochaIng = new HashMap<String, Integer>();
         mochaIng.put( "Spice", 2 );
         mochaIng.put( "Coffee", 3 );
-        final RecipeDto mochaRecipe = new RecipeDto( 0L, "Mocha", 200, mochaIng );
+        final RecipeDto mochaRecipe = new RecipeDto( 0L, "MochaCoffee", 200, mochaIng );
 
         final Map<String, Integer> latteIng = new HashMap<String, Integer>();
         latteIng.put( "Milk", 4 );
@@ -100,7 +100,7 @@ class MakeOrderServiceTest {
         items.put( "Water bottle", 1 );
         items.put( "Coke", 3 );
         final Map<String, Integer> recipes = new HashMap<String, Integer>();
-        recipes.put( "Mocha", 2 );
+        recipes.put( "MochaCoffee", 2 );
         recipes.put( "Latte", 1 );
 
         order = new OrderDto( 1L, items, recipes, 1000 );
@@ -138,7 +138,7 @@ class MakeOrderServiceTest {
         items.put( "Water bottle", 1 );
         items.put( "Coke", 3 );
         final Map<String, Integer> recipes = new HashMap<String, Integer>();
-        recipes.put( "Mocha", 1 );
+        recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
         order = new OrderDto( 1L, items, recipes, 490 );
@@ -166,7 +166,7 @@ class MakeOrderServiceTest {
         items.put( "Water bottle", 1 );
         items.put( "Coke", 3 );
         final Map<String, Integer> recipes = new HashMap<String, Integer>();
-        recipes.put( "Mocha", 1 );
+        recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
         order = new OrderDto( 1L, items, recipes, 490 );
@@ -206,7 +206,7 @@ class MakeOrderServiceTest {
         items.put( "Water bottle", 1 );
         items.put( "Coke", 3 );
         final Map<String, Integer> recipes = new HashMap<String, Integer>();
-        recipes.put( "Mocha", 1 );
+        recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
         order = new OrderDto( 1L, items, recipes, 490 );
@@ -246,7 +246,7 @@ class MakeOrderServiceTest {
         items.put( "Water bottle", 1 );
         items.put( "Coke", 3 );
         final Map<String, Integer> recipes = new HashMap<String, Integer>();
-        recipes.put( "Mocha", 1 );
+        recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
         order = new OrderDto( 1L, items, recipes, 489 );
