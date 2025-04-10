@@ -51,6 +51,7 @@ public class TaxController {
 	@PreAuthorize("hasRole('ADMIN')")
 	@PutMapping
 	public ResponseEntity<TaxDto> updateTax(@RequestBody TaxDto taxDto) {
+		
 		TaxDto savedTaxDto = taxService.updateTax(taxDto);
 		return ResponseEntity.ok(savedTaxDto);
 	}
