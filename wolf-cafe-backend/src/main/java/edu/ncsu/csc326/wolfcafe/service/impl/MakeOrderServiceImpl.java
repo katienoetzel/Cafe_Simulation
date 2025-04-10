@@ -85,7 +85,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         for ( final Map.Entry<String, Integer> entry : recipes.entrySet() ) {
             final Optional<Recipe> r = recipeRepository.findByName( entry.getKey() );
             if ( !r.isPresent() ) {
-                throw new IllegalArgumentException( "Order has recipe that cannot be found." );
+                throw new IllegalArgumentException( "Order has recipe (" + entry.getKey() + ") that cannot be found." );
             }
             final Recipe recipe = r.get();
             if ( !enoughIngredients( tempInventory, recipe, entry.getValue() ) ) {
@@ -106,7 +106,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         for ( final Map.Entry<String, Integer> entry : items.entrySet() ) {
             final Optional<Item> i = itemRepository.findByName( entry.getKey() );
             if ( !i.isPresent() ) {
-                throw new IllegalArgumentException( "Order has item that cannot be found." );
+                throw new IllegalArgumentException( "Order has item (" + entry.getKey() + ") that cannot be found." );
             }
             final Item item = i.get();
 
