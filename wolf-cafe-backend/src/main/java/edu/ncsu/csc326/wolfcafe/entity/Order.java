@@ -30,9 +30,11 @@ public class Order {
     private boolean                    completed      = false;
 
     /** Order payment */
-    private Integer                    payment;
+    private Double                     payment;
     /** Order change */
-    private Integer                    returnedChange = null;
+    private Double                     returnedChange = null;
+    /** Tip rate */
+    private Double                     tipRate;
     @ElementCollection
     @CollectionTable ( name = "order_recipes", joinColumns = @JoinColumn ( name = "order_id" ) )
     @MapKeyColumn ( name = "recipe_name" ) // Key column for the map
@@ -67,12 +69,13 @@ public class Order {
      *            order's items
      */
     public Order ( final Long id, final Map<String, Integer> items, final Map<String, Integer> recipes,
-            final Integer payment ) {
+            final double payment, final double tipRate ) {
         super();
         this.id = id;
         this.payment = payment;
         this.items = items;
         this.recipes = recipes;
+        this.tipRate = tipRate;
     }
 
     /**
@@ -99,7 +102,7 @@ public class Order {
      *
      * @return the price
      */
-    public Integer getPayment () {
+    public Double getPayment () {
         return payment;
     }
 
@@ -109,15 +112,15 @@ public class Order {
      * @param price
      *            the price to set
      */
-    public void setPayment ( final Integer payment ) {
+    public void setPayment ( final Double payment ) {
         this.payment = payment;
     }
 
-    public Integer getChange () {
+    public Double getChange () {
         return returnedChange;
     }
 
-    public void setChange ( final Integer change ) {
+    public void setChange ( final Double change ) {
         this.returnedChange = change;
     }
 
@@ -141,6 +144,14 @@ public class Order {
      */
     public Map<String, Integer> getItems () {
         return items;
+    }
+
+    public Double getTipRate () {
+        return tipRate;
+    }
+
+    public void setTipRate ( final Double tipRate ) {
+        this.tipRate = tipRate;
     }
 
 }
