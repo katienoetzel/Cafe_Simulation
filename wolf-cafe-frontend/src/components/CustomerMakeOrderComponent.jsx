@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { listRecipes } from '../services/RecipesService';
-import { submitOrder, pickupOrder } from '../services/MakeOrderService';
+import { submitOrder } from '../services/MakeOrderService';
 import { getAllItems } from '../services/ItemService';
+import { useNavigate } from 'react-router-dom';
 
 const CustomerMakeOrderComponent = () => {
-    const [products, setProducts] = useState([]); // Combined items and recipes
+	const navigate = useNavigate();
+    const [products, setProducts] = useState([]); 
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [quantity, setQuantity] = useState(1);
     const [orderItems, setOrderItems] = useState([]);
@@ -12,10 +14,17 @@ const CustomerMakeOrderComponent = () => {
     const [change, setChange] = useState(0);
     const [errors, setErrors] = useState({ general: "" });
     const [orderTotal, setOrderTotal] = useState(0);
+    const [tipPercentage, setTipPercentage] = useState(15);
+    const [customTip, setCustomTip] = useState('');
+    const [isCustomTip, setIsCustomTip] = useState(false);
 
     useEffect(() => {
         fetchProducts();
     }, []);
+
+    useEffect(() => {
+        updateOrderTotal();
+    }, [orderItems, tipPercentage, customTip]);
 
     async function fetchProducts() {
         try {
@@ -24,10 +33,15 @@ const CustomerMakeOrderComponent = () => {
                 getAllItems()
             ]);
             
-            // Combine recipes and items into a single products array
             const combinedProducts = [
-                ...recipesResponse.data.map(r => ({ ...r, type: 'recipe' })),
-                ...itemsResponse.data.map(i => ({ ...i, type: 'item' }))
+                ...recipesResponse.data.map(r => ({ 
+                    ...r, 
+                    type: 'recipe'
+                })),
+                ...itemsResponse.data.map(i => ({ 
+                    ...i, 
+                    type: 'item'
+                }))
             ];
             
             setProducts(combinedProducts);
@@ -45,36 +59,36 @@ const CustomerMakeOrderComponent = () => {
         );
 
         if (existingItemIndex >= 0) {
-            // Update quantity if product already in order
             const updatedItems = [...orderItems];
             updatedItems[existingItemIndex].quantity += quantity;
             setOrderItems(updatedItems);
         } else {
-            // Add new product to order
             setOrderItems([...orderItems, {
                 product: selectedProduct,
                 quantity: quantity
             }]);
         }
 
-        // Reset selection
         setSelectedProduct(null);
         setQuantity(1);
-        updateOrderTotal();
     }
 
     function removeFromOrder(index) {
         const updatedItems = [...orderItems];
         updatedItems.splice(index, 1);
         setOrderItems(updatedItems);
-        updateOrderTotal();
     }
 
     function updateOrderTotal() {
-        const total = orderItems.reduce((sum, item) => {
+        const subtotal = orderItems.reduce((sum, item) => {
             return sum + (item.product.price * item.quantity);
         }, 0);
-        setOrderTotal(total);
+
+        const tipAmount = isCustomTip 
+            ? parseFloat(customTip) || 0
+            : subtotal * (tipPercentage / 100);
+
+        setOrderTotal(subtotal + tipAmount);
     }
 
     function validateForm() {
@@ -82,7 +96,7 @@ const CustomerMakeOrderComponent = () => {
         const errorsCopy = { ...errors };
 
         if (amtPaid < orderTotal) {
-            errorsCopy.general = "Amount paid must be at least the order total.";
+            errorsCopy.general = `Amount paid must be at least $${orderTotal.toFixed(2)}.`;
             valid = false;
         } else if (amtPaid < 0) {
             errorsCopy.general = "Amount paid must be a positive number.";
@@ -93,58 +107,67 @@ const CustomerMakeOrderComponent = () => {
         return valid;
     }
 
-     function submitCustomerOrder() {
-        if (!validateForm()) return;
-        if (orderItems.length === 0) {
-            setErrors({ general: "Please add items to your order" });
-            return;
-        }
+	async function submitCustomerOrder() {
+	    if (!validateForm()) return;
+	    if (orderItems.length === 0) {
+	        setErrors({ general: "Please add items to your order" });
+	        return;
+	    }
 
-        try {
-            // Prepare order object
-            const order = {
-                orderItems: orderItems.map(item => ({
-                    productId: item.product.id,
-                    productType: item.product.type,
-                    quantity: item.quantity
-                })),
-                payment: amtPaid
-            };
+	    try {
+	        const tipAmount = isCustomTip 
+	            ? parseFloat(customTip) || 0
+	            : orderItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0) * (tipPercentage / 100);
+	        const totalAmount = orderItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0) + tipAmount;
 
-            const response = submitOrder(order);
-            setChange(response.data.change);
-            setOrderItems([]);
-            setOrderTotal(0);
-            setAmtPaid(0);
-            setErrors({ general: "" });
-            
-            // Optionally show success message
-            alert("Order submitted successfully!");
-        } catch (error) {
-            console.error(error);
-            const errorsCopy = { ...errors };
-            if (error.response?.status === 409) {
-                errorsCopy.general = "Insufficient funds to pay.";
-            } else if (error.response?.status === 400) {
-                errorsCopy.general = "Insufficient inventory.";
-            } else {
-                errorsCopy.general = "Failed to submit order. Please try again.";
-            }
-            setErrors(errorsCopy);
-        }
-    }
+	        // Separate recipes and items
+	        const recipes = {};
+	        const items = {};
 
-    function getGeneralErrors() {
-        if (errors.general) {
-            return <div className="p-3 mb-2 bg-danger text-white">{errors.general}</div>;
+	        orderItems.forEach(item => {
+	            if (item.product.type === 'recipe') {
+	                recipes[item.product.name] = item.quantity;
+	            } else {
+	                items[item.product.name] = item.quantity;
+	            }
+	        });
+
+	        const order = {
+	            items: items,
+	            recipes: recipes,
+	            payment: Math.round(totalAmount * 100) // Convert to cents as integer
+	        };
+
+	        const response = await submitOrder(order);
+			navigate(`/makeorder/${response.id}`);
+	    } catch (error) {
+	        console.error(error);
+	        const errorsCopy = { ...errors };
+	        if (error.response?.status === 409) {
+	            errorsCopy.general = "Insufficient funds to pay.";
+	        } else if (error.response?.status === 400) {
+	            errorsCopy.general = "Insufficient inventory.";
+	        } else {
+	            errorsCopy.general = "Failed to submit order. Please try again.";
+	        }
+	        setErrors(errorsCopy);
+	    }
+	}
+    function handleTipChange(e) {
+        if (e.target.value === 'custom') {
+            setIsCustomTip(true);
+        } else {
+            setIsCustomTip(false);
+            setTipPercentage(parseInt(e.target.value));
         }
-        return null;
     }
 
     return (
         <div className="container">
             <h2 className="text-center">Create Your Order</h2>
-            {getGeneralErrors()}
+            {errors.general && (
+                <div className="alert alert-danger">{errors.general}</div>
+            )}
             
             {/* Current Order Summary */}
             <div className="card mb-4">
@@ -183,13 +206,6 @@ const CustomerMakeOrderComponent = () => {
                                     </tr>
                                 ))}
                             </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th colSpan="3">Total</th>
-                                    <th>${orderTotal.toFixed(2)}</th>
-                                    <th></th>
-                                </tr>
-                            </tfoot>
                         </table>
                     )}
                 </div>
@@ -254,9 +270,48 @@ const CustomerMakeOrderComponent = () => {
                     <h4>Payment</h4>
                 </div>
                 <div className="card-body">
-                    <div className="row">
+                    <div className="row mb-3">
                         <div className="col-md-6">
-                            <div className="form-group mb-2">
+                            <div className="form-group">
+                                <label className="form-label">Subtotal</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    value={`$${orderItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0).toFixed(2)}`}
+                                    readOnly
+                                />
+                            </div>
+                        </div>
+                        <div className="col-md-6">
+                            <div className="form-group">
+                                <label className="form-label">Tip</label>
+                                <select
+                                    className="form-control"
+                                    value={isCustomTip ? 'custom' : tipPercentage}
+                                    onChange={handleTipChange}
+                                >
+                                    <option value="15">15%</option>
+                                    <option value="20">20%</option>
+                                    <option value="25">25%</option>
+                                    <option value="custom">Custom Amount</option>
+                                </select>
+                                {isCustomTip && (
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        step="0.01"
+                                        className="form-control mt-2"
+                                        placeholder="Enter tip amount"
+                                        value={customTip}
+                                        onChange={(e) => setCustomTip(e.target.value)}
+                                    />
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="row mb-3">
+                        <div className="col-md-6">
+                            <div className="form-group">
                                 <label className="form-label">Order Total</label>
                                 <input
                                     type="text"
@@ -267,11 +322,11 @@ const CustomerMakeOrderComponent = () => {
                             </div>
                         </div>
                         <div className="col-md-6">
-                            <div className="form-group mb-2">
+                            <div className="form-group">
                                 <label className="form-label">Amount Paid</label>
                                 <input
                                     type="number"
-                                    min="0"
+                                    min={orderTotal}
                                     step="0.01"
                                     className={`form-control ${errors.general ? "is-invalid" : ""}`}
                                     value={amtPaid}
@@ -281,20 +336,9 @@ const CustomerMakeOrderComponent = () => {
                         </div>
                     </div>
                     <div className="row">
-                        <div className="col-md-6">
-                            <div className="form-group mb-2">
-                                <label className="form-label">Change Due</label>
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    value={`$${change.toFixed(2)}`}
-                                    readOnly
-                                />
-                            </div>
-                        </div>
-                        <div className="col-md-6 d-flex align-items-end">
+                        <div className="col-md-12">
                             <button
-                                className="btn btn-success"
+                                className="btn btn-success btn-block"
                                 onClick={submitCustomerOrder}
                                 disabled={orderItems.length === 0}
                             >
