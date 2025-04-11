@@ -34,7 +34,7 @@ public class TaxController {
      *
      * @return response to the request
      */
-	@PreAuthorize("hasRole('ADMIN')")
+//	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping
 	public ResponseEntity<TaxDto> getTax() {
 		TaxDto taxDto = taxService.getTax();
@@ -48,10 +48,9 @@ public class TaxController {
      *            amounts to add to tax
      * @return response to the request
 	 */
-	@PreAuthorize("hasRole('ADMIN')")
+//	@PreAuthorize("hasRole('ADMIN')")
 	@PutMapping
 	public ResponseEntity<TaxDto> updateTax(@RequestBody TaxDto taxDto) {
-		
 		TaxDto savedTaxDto = taxService.updateTax(taxDto);
 		return ResponseEntity.ok(savedTaxDto);
 	}

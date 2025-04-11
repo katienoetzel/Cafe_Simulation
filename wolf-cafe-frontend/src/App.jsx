@@ -18,6 +18,7 @@ import CustomerMakeOrderComponent from './components/CustomerMakeOrderComponent'
 
 import { isUserLoggedIn } from './services/AuthService'
 import ListRecipesComponent from './components/ListRecipesComponent'
+import ListOrderComponent from './components/ListOrderComponent'
 import EditRecipeComponent from './components/EditRecipeComponent'
 import RecipeComponent from './components/RecipeComponent'
 import InventoryComponent from './components/InventoryComponent' // Make sure this component exists
@@ -54,7 +55,7 @@ function App() {
 		<Route path='/modify-staff' element={<AuthenticatedRoute><ModifyStaffComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/tax' element={<AuthenticatedRoute><TaxRateComponent /></AuthenticatedRoute>}></Route>
 
-		
+		<Route path='/fulfillOrder' element={<ListOrderComponent />}></Route>
 		<Route path='/makeOrder/:id' element={<CustomerWaitingPage />}></Route>
 		<Route path='/makeOrder' element={<AuthenticatedRoute><CustomerMakeOrderComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/recipes' element = { <ListRecipesComponent /> }></Route>
