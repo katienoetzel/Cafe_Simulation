@@ -19,9 +19,8 @@ export const getTax = () => {
   });
 };
 
-export const submitTax = (rate) => {
-	const taxDto = { rate: rate, id: 1 };
-  return axios.put(REST_API_BASE_URL, taxDto, {
+export const submitTax = (taxrate) => {
+  return axios.put(REST_API_BASE_URL, taxrate, {
     headers: getAuthHeaders()
   })
   .then(response => response.data)
