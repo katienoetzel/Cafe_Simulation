@@ -15,11 +15,13 @@ import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
 import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.dto.TaxDto;
 import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
 import edu.ncsu.csc326.wolfcafe.service.InventoryService;
 import edu.ncsu.csc326.wolfcafe.service.ItemService;
 import edu.ncsu.csc326.wolfcafe.service.MakeOrderService;
 import edu.ncsu.csc326.wolfcafe.service.RecipeService;
+import edu.ncsu.csc326.wolfcafe.service.TaxService;
 import jakarta.transaction.Transactional;
 
 @SpringBootTest
@@ -50,6 +52,9 @@ class MakeOrderServiceTest {
     @Autowired
     private InventoryService    inventoryService;
 
+    @Autowired
+    private TaxService          taxService;
+
     @BeforeEach
     void setUp () throws Exception {
         if ( invenRepo != null ) {
@@ -78,6 +83,10 @@ class MakeOrderServiceTest {
         latte = recipeService.createRecipe( latteRecipe );
         coke = itemService.addItem( cokeItem );
         waterBottle = itemService.addItem( waterBottleItem );
+
+        final TaxDto initialTax = new TaxDto();
+        initialTax.setRate( 0 );
+        taxService.createTax( initialTax );
 
     }
 
