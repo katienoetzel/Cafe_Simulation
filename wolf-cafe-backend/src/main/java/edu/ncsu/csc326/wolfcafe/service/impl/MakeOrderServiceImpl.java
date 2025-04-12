@@ -90,7 +90,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
                 new HashMap<>( realInventory.getIngredients() ) );
 
         final Order order = OrderMapper.mapToOrder( orderDto );
-        final double orderCost = 0;
+        double orderCost = 0;
         final double tipRate = order.getTipRate();
         final double flatTip = order.getFlatTip();
 

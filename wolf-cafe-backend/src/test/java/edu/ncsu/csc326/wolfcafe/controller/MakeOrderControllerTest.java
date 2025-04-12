@@ -138,7 +138,7 @@ class MakeOrderControllerTest {
         final HashMap<String, Integer> items = new HashMap<>();
         items.put( "Coke", 1 );
         items.put( "Water bottle", 1 );
-        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 290 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 0, 0 );
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -245,7 +245,7 @@ class MakeOrderControllerTest {
         final HashMap<String, Integer> items = new HashMap<>();
         items.put( "Coke", 2 );
         items.put( "Water bottle", 1 );
-        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 400 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 0, 0 );
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
