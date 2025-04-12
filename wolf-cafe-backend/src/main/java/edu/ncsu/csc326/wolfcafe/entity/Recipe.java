@@ -28,7 +28,7 @@ public class Recipe {
     private String               name;
 
     /** Recipe price */
-    private Integer              price;
+    private Double               price;
 
     /** Recipe's ingredients */
     @ElementCollection
@@ -54,7 +54,7 @@ public class Recipe {
      * @param ingredients
      *            the ingredients of the recipe
      */
-    public Recipe ( final Long id, final String name, final Integer price, final Map<String, Integer> ingredients ) {
+    public Recipe ( final Long id, final String name, final Double price, final Map<String, Integer> ingredients ) {
         this.id = id;
         this.name = name;
         this.price = price;
@@ -105,7 +105,7 @@ public class Recipe {
      *
      * @return Returns the price.
      */
-    public Integer getPrice () {
+    public Double getPrice () {
         return price;
     }
 
@@ -115,7 +115,7 @@ public class Recipe {
      * @param price
      *            The price to set.
      */
-    public void setPrice ( final Integer price ) {
+    public void setPrice ( final Double price ) {
         this.price = price;
     }
 

@@ -18,7 +18,7 @@ public interface MakeOrderService {
      *            order to make
      * @return updated inventory
      */
-    int fulfillOrder ( InventoryDto inventoryDto, OrderDto orderDto );
+    double fulfillOrder ( InventoryDto inventoryDto, OrderDto orderDto );
 
     /**
      * Customer can pick up their order.

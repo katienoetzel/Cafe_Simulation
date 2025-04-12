@@ -22,6 +22,8 @@ public class OrderDto {
     /** Order tip rate */
     private Double                     tipRate;
 
+    private Double                     flatTip;
+
     private final Map<String, Integer> recipes;
     /** order items */
     private final Map<String, Integer> items;
@@ -48,13 +50,13 @@ public class OrderDto {
      *            order's items
      */
     public OrderDto ( final Long id, final Map<String, Integer> items, final Map<String, Integer> recipes,
-            final double payment, final double tipRate ) {
+            final double payment, final double tipRate, final double flatTip ) {
         super();
         this.id = id;
+        this.payment = payment;
         this.items = items;
         this.recipes = recipes;
-        this.payment = payment;
-        this.tipRate = tipRate;
+        this.tipRate = flatTip;
     }
 
     /**
@@ -120,6 +122,14 @@ public class OrderDto {
 
     public void setTipRate ( final Double tipRate ) {
         this.tipRate = tipRate;
+    }
+
+    public Double getFlatTip () {
+        return flatTip;
+    }
+
+    public void setFlatTip ( final Double flatTip ) {
+        this.flatTip = flatTip;
     }
 
 }

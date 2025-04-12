@@ -74,7 +74,7 @@ public class RecipeControllerTest {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200.0, ingredients );
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) ).andDo( print() )
                 .andExpect( status().isOk() );
@@ -95,7 +95,7 @@ public class RecipeControllerTest {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200.0, ingredients );
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )

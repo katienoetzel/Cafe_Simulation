@@ -31,10 +31,13 @@ public class Order {
 
     /** Order payment */
     private Double                     payment;
+
     /** Order change */
     private Double                     returnedChange = null;
     /** Tip rate */
     private Double                     tipRate;
+
+    private Double                     flatTip;
     @ElementCollection
     @CollectionTable ( name = "order_recipes", joinColumns = @JoinColumn ( name = "order_id" ) )
     @MapKeyColumn ( name = "recipe_name" ) // Key column for the map
@@ -69,13 +72,13 @@ public class Order {
      *            order's items
      */
     public Order ( final Long id, final Map<String, Integer> items, final Map<String, Integer> recipes,
-            final double payment, final double tipRate ) {
+            final double payment, final double tipRate, final double flatTip ) {
         super();
         this.id = id;
         this.payment = payment;
         this.items = items;
         this.recipes = recipes;
-        this.tipRate = tipRate;
+        this.tipRate = flatTip;
     }
 
     /**
@@ -152,6 +155,14 @@ public class Order {
 
     public void setTipRate ( final Double tipRate ) {
         this.tipRate = tipRate;
+    }
+
+    public Double getFlatTip () {
+        return flatTip;
+    }
+
+    public void setFlatTip ( final Double flatTip ) {
+        this.flatTip = flatTip;
     }
 
 }

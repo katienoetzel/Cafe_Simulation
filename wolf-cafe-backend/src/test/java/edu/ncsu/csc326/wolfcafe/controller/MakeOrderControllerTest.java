@@ -63,19 +63,19 @@ class MakeOrderControllerTest {
         final Map<String, Integer> mochaIng = new HashMap<String, Integer>();
         mochaIng.put( "Creamer", 2 );
         mochaIng.put( "Coffee", 3 );
-        mochaRecipe = new RecipeDto( 0L, "MochaDrink", 200, mochaIng );
+        mochaRecipe = new RecipeDto( 0L, "MochaDrink", 200.0, mochaIng );
 
         final Map<String, Integer> latteIng = new HashMap<String, Integer>();
         latteIng.put( "Milk", 4 );
         latteIng.put( "Coffee", 4 );
-        latteRecipe = new RecipeDto( 1L, "Latte", 100, latteIng );
+        latteRecipe = new RecipeDto( 1L, "Latte", 100.0, latteIng );
 
         cokeItem = new ItemDto();
         cokeItem.setName( "Coke" );
-        cokeItem.setPrice( 50 );
+        cokeItem.setPrice( 50.0 );
         waterBottleItem = new ItemDto();
         waterBottleItem.setName( "Water bottle" );
-        waterBottleItem.setPrice( 40 );
+        waterBottleItem.setPrice( 40.0 );
     }
 
     @Test
@@ -138,7 +138,7 @@ class MakeOrderControllerTest {
         final HashMap<String, Integer> items = new HashMap<>();
         items.put( "Coke", 1 );
         items.put( "Water bottle", 1 );
-        final OrderDto order = new OrderDto( 1L, items, recipes, 890 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 290 );
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -245,7 +245,7 @@ class MakeOrderControllerTest {
         final HashMap<String, Integer> items = new HashMap<>();
         items.put( "Coke", 2 );
         items.put( "Water bottle", 1 );
-        final OrderDto order = new OrderDto( 1L, items, recipes, 890 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 400 );
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
