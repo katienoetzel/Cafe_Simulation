@@ -92,7 +92,7 @@ class MakeOrderControllerTest {
     }
 
     @Test
-    @WithMockUser ( username = "customer", roles = { "STAFF", "CUSTOMER" } )
+    @WithMockUser ( username = "customer", roles = { "STAFF", "CUSTOMER", "ADMIN" } )
     @Transactional
     void testSubmitAndFulfillValidOrder () throws Exception {
         setUpTax();
@@ -191,7 +191,7 @@ class MakeOrderControllerTest {
 
     @Test
     @Transactional
-    @WithMockUser ( username = "staff", roles = { "CUSTOMER", "STAFF" } )
+    @WithMockUser ( username = "staff", roles = { "CUSTOMER", "STAFF", "ADMIN" } )
     void testSubmitAndFulfillInvalidOrderInventory () throws Exception {
         // final String result = mvc.perform( get( "/api/recipes" ) ).andExpect(
         // status().isOk() ).andReturn()
