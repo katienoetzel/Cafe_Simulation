@@ -50,7 +50,7 @@ class MakeOrderControllerTest {
     private ItemDto       waterBottleItem;
 
     @BeforeEach
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = { "STAFF", "ADMIN" } )
     void setUp () throws Exception {
         entityManager.createNativeQuery( "SET FOREIGN_KEY_CHECKS = 0" ).executeUpdate();
         entityManager.createNativeQuery( "TRUNCATE TABLE inventory" ).executeUpdate();

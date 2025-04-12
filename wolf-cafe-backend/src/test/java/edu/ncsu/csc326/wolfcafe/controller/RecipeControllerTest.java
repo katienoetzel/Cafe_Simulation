@@ -100,7 +100,7 @@ public class RecipeControllerTest {
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) );
         final String recipe = mvc.perform( get( "/api/recipes" ) ).andDo( print() ).andExpect( status().isOk() )
                 .andReturn().getResponse().getContentAsString();
         assertTrue( recipe.contains( "Mocha" ) );
@@ -123,7 +123,7 @@ public class RecipeControllerTest {
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) );
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -149,7 +149,7 @@ public class RecipeControllerTest {
                 .perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                         .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) ).andReturn().getResponse().getContentAsString();
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) ).andReturn().getResponse().getContentAsString();
         final int index = response.indexOf( "id\":" );
         final String id = response.substring( index + 4, response.indexOf( ",", index ) );
         ingredients.remove( "green tea" );

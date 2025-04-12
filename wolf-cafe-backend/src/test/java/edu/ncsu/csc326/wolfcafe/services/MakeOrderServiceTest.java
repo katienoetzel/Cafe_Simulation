@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
@@ -56,6 +57,7 @@ class MakeOrderServiceTest {
     private TaxService          taxService;
 
     @BeforeEach
+    @WithMockUser ( username = "admin", roles = "ADMIN" )
     void setUp () throws Exception {
         if ( invenRepo != null ) {
 
