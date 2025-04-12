@@ -2,13 +2,6 @@ package edu.ncsu.csc326.wolfcafe.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -56,7 +49,7 @@ class MakeOrderControllerTest {
 
         mvc.perform( put( "/api/tax" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( tax ) ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( "10" ) );
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( "10.0" ) );
         mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 10.0 ) );
     }
 
