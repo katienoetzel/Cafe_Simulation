@@ -69,10 +69,10 @@ class MakeOrderServiceTest {
 
         final ItemDto cokeItem = new ItemDto();
         cokeItem.setName( "Coke" );
-        cokeItem.setPrice( 50 );
+        cokeItem.setPrice( 50.0 );
         final ItemDto waterBottleItem = new ItemDto();
         waterBottleItem.setName( "Water bottle" );
-        waterBottleItem.setPrice( 40 );
+        waterBottleItem.setPrice( 40.0 );
 
         mocha = recipeService.createRecipe( mochaRecipe );
         latte = recipeService.createRecipe( latteRecipe );
