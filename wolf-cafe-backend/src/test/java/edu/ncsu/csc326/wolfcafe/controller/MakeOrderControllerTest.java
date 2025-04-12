@@ -49,6 +49,17 @@ class MakeOrderControllerTest {
 
     private ItemDto       waterBottleItem;
 
+    void setUpTax () throws Exception {
+        final TaxDto tax = new TaxDto();
+        tax.setRate( 10 );
+        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 0 ) );
+
+        mvc.perform( put( "/api/tax" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( tax ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( "10" ) );
+        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 10 ) );
+    }
+
     @BeforeEach
     @WithMockUser ( username = "staff", roles = { "STAFF", "ADMIN" } )
     void setUp () throws Exception {
@@ -78,22 +89,13 @@ class MakeOrderControllerTest {
         waterBottleItem.setName( "Water bottle" );
         waterBottleItem.setPrice( 40.0 );
 
-        final TaxDto tax = new TaxDto();
-        tax.setRate( 10 );
-        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 0 ) );
-
-        mvc.perform( put( "/api/tax" ).contentType( MediaType.APPLICATION_JSON )
-                .content( TestUtils.asJsonString( tax ) ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( "10" ) );
-        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 10 ) );
-
     }
 
     @Test
     @WithMockUser ( username = "customer", roles = { "STAFF", "CUSTOMER" } )
     @Transactional
     void testSubmitAndFulfillValidOrder () throws Exception {
-
+        setUpTax();
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( mochaRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "MochaDrink" ) )
@@ -204,6 +206,7 @@ class MakeOrderControllerTest {
         // catch ( final ResourceNotFoundException e ) {
         // }
         // }
+        setUpTax();
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( latteRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
