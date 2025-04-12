@@ -56,7 +56,8 @@ public class OrderDto {
         this.payment = payment;
         this.items = items;
         this.recipes = recipes;
-        this.tipRate = flatTip;
+        this.tipRate = tipRate;
+        this.flatTip = flatTip;
     }
 
     /**
