@@ -80,6 +80,7 @@ class MakeOrderControllerTest {
 
         final TaxDto tax = new TaxDto();
         tax.setRate( 10 );
+        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 0 ) );
 
         mvc.perform( put( "/api/tax" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( tax ) ).accept( MediaType.APPLICATION_JSON ) )
