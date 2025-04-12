@@ -1,6 +1,7 @@
 package edu.ncsu.csc326.wolfcafe.service.impl;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -14,6 +15,7 @@ import edu.ncsu.csc326.wolfcafe.entity.Item;
 import edu.ncsu.csc326.wolfcafe.entity.Order;
 import edu.ncsu.csc326.wolfcafe.entity.Recipe;
 import edu.ncsu.csc326.wolfcafe.entity.Tax;
+import edu.ncsu.csc326.wolfcafe.exception.ResourceNotFoundException;
 import edu.ncsu.csc326.wolfcafe.mapper.InventoryMapper;
 import edu.ncsu.csc326.wolfcafe.mapper.OrderMapper;
 import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
@@ -79,11 +81,11 @@ public class MakeOrderServiceImpl implements MakeOrderService {
      */
     @Override
     public double fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
-        final Optional<Tax> t = taxRepository.findById( 1L );
-        if ( !t.isPresent() ) {
-            throw new IllegalArgumentException( "The tax rate is not available." );
+        final List<Tax> tax = taxRepository.findAll();
+        if ( tax.size() == 0 ) {
+            throw new ResourceNotFoundException( "The tax rate has not yet been set." );
         }
-        double taxRate = t.get().getRate() / 100 + 1.0;
+        double taxRate = tax.get( 0 ).getRate() / 100 + 1.0;
 
         final Inventory realInventory = InventoryMapper.mapToInventory( inventoryDto );
         final Inventory tempInventory = new Inventory( realInventory.getId(),
