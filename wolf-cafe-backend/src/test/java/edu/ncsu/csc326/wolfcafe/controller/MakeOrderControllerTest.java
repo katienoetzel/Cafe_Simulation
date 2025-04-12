@@ -57,7 +57,7 @@ class MakeOrderControllerTest {
         mvc.perform( put( "/api/tax" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( tax ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( "10" ) );
-        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 10 ) );
+        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 10.0 ) );
     }
 
     @BeforeEach
