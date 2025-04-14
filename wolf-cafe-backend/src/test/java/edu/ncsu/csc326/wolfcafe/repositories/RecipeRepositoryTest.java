@@ -52,8 +52,8 @@ class RecipeRepositoryTest {
         ingredients2.put( "Milk", 10 );
         ingredients2.put( "Sugar", 10 );
         ingredients2.put( "Chocolate", 13 );
-        final Recipe recipe1 = new Recipe( 1L, "Coffee", 200, ingredients1 );
-        final Recipe recipe2 = new Recipe( 2L, "Latte", 100, ingredients2 );
+        final Recipe recipe1 = new Recipe( 1L, "Coffee", 200.0, ingredients1 );
+        final Recipe recipe2 = new Recipe( 2L, "Latte", 100.0, ingredients2 );
 
         recipeRepository.save( recipe1 );
         recipeRepository.save( recipe2 );
@@ -87,7 +87,7 @@ class RecipeRepositoryTest {
         ingredients1.put( "Milk", 9 );
         ingredients1.put( "Sugar", 14 );
         ingredients1.put( "Chocolate", 23 );
-        final Recipe recipe1 = new Recipe( 1L, "Coffee", 500, ingredients1 );
+        final Recipe recipe1 = new Recipe( 1L, "Coffee", 500.0, ingredients1 );
 
         final Recipe savedRecipe = recipeRepository.save( recipe1 );
         final Optional<Recipe> retrievedRecipe = recipeRepository.findById( savedRecipe.getId() );

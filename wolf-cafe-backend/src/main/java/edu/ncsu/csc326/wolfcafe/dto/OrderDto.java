@@ -15,9 +15,14 @@ public class OrderDto {
     private boolean                    completed      = false;
 
     /** Order payment */
-    private Integer                    payment;
+    private Double                     payment;
     /** Order change */
-    private Integer                    returnedChange = null;
+    private Double                     returnedChange = null;
+
+    /** Order tip rate */
+    private Double                     tipRate;
+
+    private Double                     flatTip;
 
     private final Map<String, Integer> recipes;
     /** order items */
@@ -45,12 +50,14 @@ public class OrderDto {
      *            order's items
      */
     public OrderDto ( final Long id, final Map<String, Integer> items, final Map<String, Integer> recipes,
-            final int payment ) {
+            final double payment, final double tipRate, final double flatTip ) {
         super();
         this.id = id;
+        this.payment = payment;
         this.items = items;
         this.recipes = recipes;
-        this.payment = payment;
+        this.tipRate = tipRate;
+        this.flatTip = flatTip;
     }
 
     /**
@@ -94,20 +101,36 @@ public class OrderDto {
         return items;
     }
 
-    public Integer getPayment () {
+    public Double getPayment () {
         return payment;
     }
 
-    public void setPayment ( final Integer payment ) {
+    public void setPayment ( final Double payment ) {
         this.payment = payment;
     }
 
-    public Integer getChange () {
+    public Double getChange () {
         return returnedChange;
     }
 
-    public void setChange ( final Integer change ) {
+    public void setChange ( final Double change ) {
         this.returnedChange = change;
+    }
+
+    public Double getTipRate () {
+        return tipRate;
+    }
+
+    public void setTipRate ( final Double tipRate ) {
+        this.tipRate = tipRate;
+    }
+
+    public Double getFlatTip () {
+        return flatTip;
+    }
+
+    public void setFlatTip ( final Double flatTip ) {
+        this.flatTip = flatTip;
     }
 
 }

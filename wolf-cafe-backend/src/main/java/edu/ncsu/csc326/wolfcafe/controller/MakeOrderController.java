@@ -61,7 +61,7 @@ public class MakeOrderController {
      */
     @PreAuthorize ( "hasRole('STAFF')" )
     @PutMapping ( "{id}" )
-    public ResponseEntity<Integer> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
+    public ResponseEntity<Double> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
         if ( !o.isPresent() ) {
             System.out.println( "No order exists with id: " + id );
@@ -74,7 +74,7 @@ public class MakeOrderController {
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
 
-        int change;
+        double change;
         try {
             change = fulfillOrder( order );
         }
@@ -101,10 +101,10 @@ public class MakeOrderController {
      * @return change if there was enough money to make the coffee, throws
      *         exceptions if not
      */
-    private int fulfillOrder ( final OrderDto order ) {
+    private double fulfillOrder ( final OrderDto order ) {
 
         final InventoryDto inventoryDto = inventoryService.getInventory();
-        final int change = makeOrderService.fulfillOrder( inventoryDto, order );
+        final double change = makeOrderService.fulfillOrder( inventoryDto, order );
         return change;
 
     }
@@ -120,7 +120,7 @@ public class MakeOrderController {
     @PreAuthorize ( "hasRole('CUSTOMER')" )
     @PostMapping
     public ResponseEntity<OrderDto> submitOrder ( @RequestBody final Order order ) {
-    	System.out.println("Saving order");
+        System.out.println( "Saving order" );
         final Order savedOrder = orderRepo.save( order );
         return ResponseEntity.ok( OrderMapper.mapToOrderDto( savedOrder ) );
     }

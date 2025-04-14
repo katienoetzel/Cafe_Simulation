@@ -74,7 +74,7 @@ public class RecipeControllerTest {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200.0, ingredients );
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) ).andDo( print() )
                 .andExpect( status().isOk() );
@@ -95,12 +95,12 @@ public class RecipeControllerTest {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200.0, ingredients );
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) );
         final String recipe = mvc.perform( get( "/api/recipes" ) ).andDo( print() ).andExpect( status().isOk() )
                 .andReturn().getResponse().getContentAsString();
         assertTrue( recipe.contains( "Mocha" ) );
@@ -118,12 +118,12 @@ public class RecipeControllerTest {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200.0, ingredients );
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) );
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -143,18 +143,18 @@ public class RecipeControllerTest {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200.0, ingredients );
 
         final String response = mvc
                 .perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                         .content( TestUtils.asJsonString( recipeDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Mocha" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) ).andReturn().getResponse().getContentAsString();
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) ).andReturn().getResponse().getContentAsString();
         final int index = response.indexOf( "id\":" );
         final String id = response.substring( index + 4, response.indexOf( ",", index ) );
         ingredients.remove( "green tea" );
         ingredients.put( "red tea", 4 );
-        final RecipeDto recipeDtoEdit = new RecipeDto( Long.valueOf( Integer.parseInt( id ) ), "Mocha", 200,
+        final RecipeDto recipeDtoEdit = new RecipeDto( Long.valueOf( Integer.parseInt( id ) ), "Mocha", 200.0,
                 ingredients );
 
         final String recipe = mvc
@@ -178,7 +178,7 @@ public class RecipeControllerTest {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Mocha", 200.0, ingredients );
         final RecipeDto savedRecipe1 = recipeService.createRecipe( recipeDto );
         final Long id = savedRecipe1.getId();
         final String responseTwo = mvc.perform( delete( "/api/recipes/{id}", id ) ).andExpect( status().isOk() )

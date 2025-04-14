@@ -18,7 +18,7 @@ public class RecipeDto {
     private String                     name;
 
     /** Recipe price */
-    private Integer                    price;
+    private Double                     price;
 
     /** Recipe ingredients */
     private final Map<String, Integer> ingredients;
@@ -43,7 +43,7 @@ public class RecipeDto {
      * @param ingredients
      *            recipe's ingredients
      */
-    public RecipeDto ( final Long id, final String name, final Integer price, final Map<String, Integer> ingredients ) {
+    public RecipeDto ( final Long id, final String name, final Double price, final Map<String, Integer> ingredients ) {
         super();
         this.id = id;
         this.name = name;
@@ -94,7 +94,7 @@ public class RecipeDto {
      *
      * @return the price
      */
-    public Integer getPrice () {
+    public Double getPrice () {
         return price;
     }
 
@@ -104,7 +104,7 @@ public class RecipeDto {
      * @param price
      *            the price to set
      */
-    public void setPrice ( final Integer price ) {
+    public void setPrice ( final Double price ) {
         this.price = price;
     }
 
