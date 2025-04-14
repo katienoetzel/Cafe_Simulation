@@ -8,9 +8,11 @@ function TaxRateComponent() {
   
   useEffect(() => {
     getTax().then((response) => {
-      const rate = response.data.rate || 0; // Ensure we have a number
-      setTax(rate);
-      setNewTaxRate(rate);
+      //const rate = response.data.rate || 0; // Ensure we have a number
+      setTax(response.rate);
+	  console.log(taxRate);
+      setNewTaxRate(taxRate);
+	  console.log(response);
     }).catch(error => {
       console.error(error);
       // Set defaults if API fails
@@ -25,14 +27,15 @@ function TaxRateComponent() {
   };
 
   const handleSaveClick = () => {
-    const finalTax = newTaxRate; // Use the newTaxRate value directly
+    const finalTax = {id:1, rate:newTaxRate};
     setTax(finalTax);
+	console.log(finalTax);
     submitTax(finalTax).then((response) => {
-      // Handle success if needed
     }).catch(error => {
       console.error(error);
     });
     setIsEditing(false);
+	location.reload();
   };
 
   const handleCancelClick = () => {
