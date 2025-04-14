@@ -14,14 +14,14 @@ const LoginComponent = () => {
 
     async function handleLoginForm(e) {
         e.preventDefault()
-
+		localStorage.removeItem('token'); // added by ailene
         const loginObj = {usernameOrEmail, password}
 
         console.log(loginObj)
 
         await loginAPICall(usernameOrEmail, password).then((response) => {
             console.log(response.data)
-
+	
             // const token = 'Basic ' + window.btoa(usernameOrEmail + ':' + password);
             const token = 'Bearer ' + response.data.accessToken
 
