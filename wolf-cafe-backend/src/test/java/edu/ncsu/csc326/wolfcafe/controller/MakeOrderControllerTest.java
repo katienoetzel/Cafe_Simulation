@@ -155,7 +155,7 @@ class MakeOrderControllerTest {
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andExpect( jsonPath( "$.payment" ).value( "890" ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.payment" ).value( "890.0" ) )
                 .andExpect( jsonPath( "$.id" ).value( "1" ) );
 
         // try to pickup order before complete

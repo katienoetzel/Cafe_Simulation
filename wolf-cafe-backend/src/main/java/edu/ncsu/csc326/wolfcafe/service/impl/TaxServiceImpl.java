@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package edu.ncsu.csc326.wolfcafe.service.impl;
 
@@ -25,17 +25,16 @@ public class TaxServiceImpl implements TaxService {
     @Autowired
     private TaxRepository taxRepository;
 
-
-	@Override
-	public TaxDto createTax(TaxDto taxDto) {
-		final Tax taxRate = TaxMapper.mapToTax( taxDto );
+    @Override
+    public TaxDto createTax ( final TaxDto taxDto ) {
+        final Tax taxRate = TaxMapper.mapToTax( taxDto );
         final Tax savedTaxRate = taxRepository.save( taxRate );
         return TaxMapper.mapToTaxDto( savedTaxRate );
-	}
+    }
 
-	@Override
-	public TaxDto getTax() {
-		final List<Tax> tax = taxRepository.findAll();
+    @Override
+    public TaxDto getTax () {
+        final List<Tax> tax = taxRepository.findAll();
         if ( tax.size() == 0 ) {
             final TaxDto newTaxRateDto = new TaxDto();
 
@@ -43,22 +42,26 @@ public class TaxServiceImpl implements TaxService {
             return savedTaxRateDto;
         }
         return TaxMapper.mapToTaxDto( tax.get( 0 ) );
-	}
+    }
 
-	@Override
-	public TaxDto updateTax(TaxDto taxDto) {
-		final Tax taxRate = taxRepository.findById( 1L ).orElseThrow(
-                () -> new ResourceNotFoundException( "Tax rate does not exist with id of " + taxDto.getId() ) );
+    @Override
+    public TaxDto updateTax ( final TaxDto taxDto ) {
+        final List<Tax> taxList = taxRepository.findAll();
 
-		if (taxDto.getRate() < 0) {
-			return TaxMapper.mapToTaxDto( taxRate );
-		}
-		taxRate.setRate( taxDto.getRate() );
-		
+        if ( taxList.size() == 0 ) {
+            throw new ResourceNotFoundException( "Tax rate does not exist" );
+        }
+
+        final Tax taxRate = taxList.get( 0 );
+
+        if ( taxDto.getRate() < 0 ) {
+            return TaxMapper.mapToTaxDto( taxRate );
+        }
+        taxRate.setRate( taxDto.getRate() );
+
         final Tax savedTaxRate = taxRepository.save( taxRate );
 
         return TaxMapper.mapToTaxDto( savedTaxRate );
-	}
+    }
 
 }
-
