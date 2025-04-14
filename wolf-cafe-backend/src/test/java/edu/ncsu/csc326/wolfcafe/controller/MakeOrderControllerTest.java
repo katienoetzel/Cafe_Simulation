@@ -151,7 +151,7 @@ class MakeOrderControllerTest {
         final HashMap<String, Integer> items = new HashMap<>();
         items.put( "Coke", 1 );
         items.put( "Water bottle", 1 );
-        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 0, 0 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 15, 1 );
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -172,12 +172,12 @@ class MakeOrderControllerTest {
                 .perform( put( "/api/makeOrder/{id}", order.getId() ).contentType( MediaType.APPLICATION_JSON )
                         .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "600", response );
+        assertEquals( "522.15", response );
 
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "Your order was completed! Your change: 600", response );
+        assertEquals( "Your order was completed! Your change: 522.15", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.ingredients.Coffee" ).value( "9" ) )

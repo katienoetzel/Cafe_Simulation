@@ -85,7 +85,8 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         if ( tax.size() == 0 ) {
             throw new ResourceNotFoundException( "The tax rate has not yet been set." );
         }
-        double taxRate = tax.get( 0 ).getRate() / 100 + 1.0;
+        final double taxRate = tax.get( 0 ).getRate() / 100 + 1.0;
+        System.out.printf( "The tax rate is %f\n", taxRate );
 
         final Inventory realInventory = InventoryMapper.mapToInventory( inventoryDto );
         final Inventory tempInventory = new Inventory( realInventory.getId(),
@@ -136,7 +137,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
         // add tax
         orderCost *= taxRate;
         // add tip
-        orderCost += orderCost * tipRate + flatTip;
+        orderCost += orderCost * tipRate / 100 + flatTip;
 
         if ( order.getPayment() < orderCost ) {
             throw new IllegalArgumentException( "Insufficient payment." );
