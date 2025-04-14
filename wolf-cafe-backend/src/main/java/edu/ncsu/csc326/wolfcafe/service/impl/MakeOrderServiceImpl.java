@@ -4,12 +4,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
 import edu.ncsu.csc326.wolfcafe.entity.Inventory;
 import edu.ncsu.csc326.wolfcafe.entity.Item;
 import edu.ncsu.csc326.wolfcafe.entity.Order;
@@ -18,6 +20,7 @@ import edu.ncsu.csc326.wolfcafe.entity.Tax;
 import edu.ncsu.csc326.wolfcafe.exception.ResourceNotFoundException;
 import edu.ncsu.csc326.wolfcafe.mapper.InventoryMapper;
 import edu.ncsu.csc326.wolfcafe.mapper.OrderMapper;
+import edu.ncsu.csc326.wolfcafe.mapper.RecipeMapper;
 import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
 import edu.ncsu.csc326.wolfcafe.repository.ItemRepository;
 import edu.ncsu.csc326.wolfcafe.repository.OrderRepository;
@@ -184,6 +187,18 @@ public class MakeOrderServiceImpl implements MakeOrderService {
             }
         }
         return isEnough;
+    }
+    
+    /**
+     * Returns a list of all the recipes
+     *
+     * @return all the orders
+     */
+    @Override
+    public List<OrderDto> getAllOrders () {
+        final List<Order> orders = orderRepository.findAll();
+        return orders.stream().map( ( order ) -> OrderMapper.mapToOrderDto( order) )
+                .collect( Collectors.toList() );
     }
 
 }

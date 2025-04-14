@@ -1,5 +1,6 @@
 package edu.ncsu.csc326.wolfcafe.controller;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
 import edu.ncsu.csc326.wolfcafe.entity.Order;
 import edu.ncsu.csc326.wolfcafe.mapper.OrderMapper;
 import edu.ncsu.csc326.wolfcafe.repository.OrderRepository;
@@ -47,6 +49,7 @@ public class MakeOrderController {
     /** The order repoistory */
     @Autowired
     private OrderRepository  orderRepo;
+    
 
     /**
      * REST API method to make coffee by completing a POST request with the ID
@@ -59,7 +62,7 @@ public class MakeOrderController {
      *            amount paid
      * @return The change the customer is due if successful
      */
-    @PreAuthorize ( "hasRole('STAFF')" )
+//    @PreAuthorize ( "hasRole('STAFF')" )
     @PutMapping ( "{id}" )
     public ResponseEntity<Double> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
@@ -108,6 +111,18 @@ public class MakeOrderController {
         return change;
 
     }
+    
+    /**
+     * REST API method to provide GET access to all recipes in the system
+     *
+     * @return JSON representation of all recipes
+     */
+//    @PreAuthorize ( "hasRole('STAFF')" )
+    @GetMapping
+    public List<OrderDto> getOrders () {
+        return makeOrderService.getAllOrders();
+    }
+
 
     /**
      * Submits an order, adds it to the order repository so a staff member can

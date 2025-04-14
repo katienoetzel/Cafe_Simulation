@@ -15,14 +15,14 @@ public class OrderDto {
     private boolean                    completed      = false;
 
     /** Order payment */
-    private Double                     payment;
+    private Double                     payment = 0.0;
     /** Order change */
     private Double                     returnedChange = null;
 
     /** Order tip rate */
-    private Double                     tipRate;
+    private Double                     tipRate = 0.0;
 
-    private Double                     flatTip;
+    private Double                     flatTip = 0.0;
 
     private final Map<String, Integer> recipes;
     /** order items */
@@ -34,6 +34,7 @@ public class OrderDto {
     public OrderDto () {
         recipes = new HashMap<String, Integer>();
         this.items = new HashMap<String, Integer>();
+        
 
     }
 

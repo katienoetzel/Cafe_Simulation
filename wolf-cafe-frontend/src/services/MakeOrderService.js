@@ -28,3 +28,22 @@ export const pickupOrder = (id) => {
     throw error;
   });
 };
+
+export const listOrders = () => {
+	return axios.get(REST_API_BASE_URL, {
+		headers: getAuthHeaders()
+	}).then(response => response.data)
+	  .catch(error => {
+	    throw error;
+	  });
+};
+
+export const fulfillOrder = (id) => {
+	return axios.put(`${REST_API_BASE_URL}/${id}`, id, {
+	    headers: getAuthHeaders()
+	  })
+	  .then(response => response.data)
+	  .catch(error => {
+	    throw error;
+	  });
+}
