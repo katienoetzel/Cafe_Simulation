@@ -150,7 +150,7 @@ public class MakeOrderController {
      */
     @PreAuthorize ( "hasRole('CUSTOMER')" )
     @GetMapping ( "{id}" )
-    public ResponseEntity<String> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
+    public ResponseEntity<Double> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
         final OrderDto orderDto;
         try {
             orderDto = makeOrderService.pickupOrder( id );
@@ -158,18 +158,18 @@ public class MakeOrderController {
         }
         catch ( final IllegalArgumentException e ) { // order with this id
                                                      // doesn't exist
-            return new ResponseEntity<>( "The order with the request id does not exist.", HttpStatus.NOT_FOUND );
+            return new ResponseEntity<>( -1.0 , HttpStatus.NOT_FOUND );
         }
         if ( !orderDto.getCompleted() ) {
-            return new ResponseEntity<>( "Your order has not yet been completed.", HttpStatus.BAD_REQUEST );
+            return new ResponseEntity<>( -1.0, HttpStatus.BAD_REQUEST );
         }
         else if ( orderDto.getChange().equals( orderDto.getPayment() ) ) {
-            orderRepo.deleteById( id );
-            return ResponseEntity.ok( "Your order was not successful because of insufficient payment or inventory." );
+//            orderRepo.deleteById( id );
+            return ResponseEntity.ok( 0.0 );
         }
-
-        orderRepo.deleteById( id );
-        return ResponseEntity.ok( "Your order was completed! Your change: " + orderDto.getChange() );
+//
+//        orderRepo.deleteById( id );
+        return ResponseEntity.ok( orderDto.getChange() );
     }
 
 }
