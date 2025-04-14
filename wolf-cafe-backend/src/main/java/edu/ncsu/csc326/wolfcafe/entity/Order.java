@@ -30,14 +30,14 @@ public class Order {
     private boolean                    completed      = false;
 
     /** Order payment */
-    private Double                     payment;
+    private Double                     payment =0.0;
 
     /** Order change */
     private Double                     returnedChange = null;
     /** Tip rate */
-    private Double                     tipRate;
+    private Double                     tipRate = 0.0;
 
-    private Double                     flatTip;
+    private Double                     flatTip = 0.0;
     @ElementCollection
     @CollectionTable ( name = "order_recipes", joinColumns = @JoinColumn ( name = "order_id" ) )
     @MapKeyColumn ( name = "recipe_name" ) // Key column for the map
@@ -56,6 +56,7 @@ public class Order {
     public Order () {
         recipes = new HashMap<String, Integer>();
         this.items = new HashMap<String, Integer>();
+
 
     }
 

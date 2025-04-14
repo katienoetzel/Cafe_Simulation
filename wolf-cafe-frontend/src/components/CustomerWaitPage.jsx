@@ -28,11 +28,14 @@ const CustomerWaitingPage = () => {
                 const response = await pickupOrder(id);
                 
                 // Order is ready
-                if (response.status === 200) {
+				console.log("Response dat:", response);
+				console.log(response.status);
+                if (response >= 0) {
+					console.log("valid");
                     setStatus({
                         state: 'ready',
                         message: 'Your order is ready!',
-                        change: response.data
+						change: response
                     });
                     clearInterval(interval);
                 }

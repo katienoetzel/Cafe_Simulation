@@ -34,7 +34,6 @@ public class TaxController {
      *
      * @return response to the request
      */
-	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping
 	public ResponseEntity<TaxDto> getTax() {
 		TaxDto taxDto = taxService.getTax();
