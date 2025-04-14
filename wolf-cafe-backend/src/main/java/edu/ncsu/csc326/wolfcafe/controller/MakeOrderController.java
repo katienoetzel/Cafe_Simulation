@@ -165,7 +165,7 @@ public class MakeOrderController {
         }
         else if ( orderDto.getChange().equals( orderDto.getPayment() ) ) {
 //            orderRepo.deleteById( id );
-            return ResponseEntity.ok( 0.0 );
+            return new ResponseEntity<>(orderDto.getChange(), HttpStatus.PAYMENT_REQUIRED );
         }
 //
 //        orderRepo.deleteById( id );

@@ -22,7 +22,6 @@ import RecipeComponent from './components/RecipeComponent'
 import InventoryComponent from './components/InventoryComponent' // Make sure this component exists
 import AddIngredientComponent from './components/IngredientsComponent' // Make sure this component exists
 import CustomerWaitingPage from './components/CustomerWaitPage';
-import ListOrderComponent from './components/ListOrderComponent';
 
 function App() {
 

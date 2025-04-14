@@ -57,6 +57,14 @@ const CustomerWaitingPage = () => {
                     });
                     clearInterval(interval);
                 }
+				else if (err.response?.status === 402) {
+				                    setStatus({
+				                        state: 'ready',
+				                        message: 'Order could not be completed, please try again. ',
+				                        change: err.response.data
+				                    });
+				                    clearInterval(interval);
+				                }
                 // Other errors
                 else {
                     setStatus({
