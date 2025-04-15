@@ -36,7 +36,8 @@ const CustomerMakeOrderComponent = () => {
     async function fetchTaxRate() {
         try {
             const response = await getTax();
-            setTaxRate(response.taxRate || 0);
+			
+            setTaxRate(response.rate || 0);
         } catch (error) {
             console.error("Error fetching tax rate:", error);
             setErrors({ general: "Failed to load tax rate" });
@@ -104,16 +105,16 @@ const CustomerMakeOrderComponent = () => {
     }
 
     function updateOrderTotal() {
-        const taxAmount = subtotal * (taxRate / 100);
-        
+        let taxAmount = subtotal * (taxRate / 100);
+        let sub = subtotal + taxAmount;
         let tipAmount = 0;
         if (isCustomTip) {
             tipAmount = parseFloat(customTip) || 0;
         } else {
-            tipAmount = subtotal * (tipPercentage / 100);
+            tipAmount = sub * (tipPercentage / 100);
         }
 
-        setOrderTotal(subtotal + taxAmount + tipAmount);
+        setOrderTotal(sub + tipAmount);
     }
 
     function validateForm() {
@@ -161,8 +162,8 @@ const CustomerMakeOrderComponent = () => {
             const order = {
                 items: items,
                 recipes: recipes,
-                payment: Math.round(amtPaid * 100), // Convert to cents
-                tipRate: isCustomTip ? 0 : tipPercentage / 100, // Store as decimal
+                payment: amtPaid, // Convert to cents
+                tipRate: isCustomTip ? 0 : tipPercentage, // Store as decimal
                 flatTip: isCustomTip ? parseFloat(customTip) || 0 : 0
             };
 

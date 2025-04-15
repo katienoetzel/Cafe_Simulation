@@ -73,8 +73,8 @@ const StaffOrderFulfillment = () => {
     const formatCurrency = (value) => {
         if (value === null || value === undefined) return '$0.00';
         // Convert from cents to dollars if needed
-        const dollars = value > 100 ? value / 100 : value;
-        return `$${dollars.toFixed(2)}`;
+        //const dollars = value > 100 ? value /  : value;
+        return `$${value.toFixed(2)}`;
     };
 
     return (
@@ -150,7 +150,7 @@ const StaffOrderFulfillment = () => {
                                     <td>
                                         {order.flatTip > 0 ? 
                                             formatCurrency(order.flatTip) : 
-                                            (order.tipRate ? `${(order.tipRate * 100).toFixed(0)}%` : 'None')}
+                                            (order.tipRate ? `${(order.tipRate).toFixed(0)}%` : 'None')}
                                     </td>
                                     <td>
                                         <button
