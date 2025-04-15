@@ -172,12 +172,12 @@ class MakeOrderControllerTest {
                 .perform( put( "/api/makeOrder/{id}", order.getId() ).contentType( MediaType.APPLICATION_JSON )
                         .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( 522.15, response );
+        assertEquals( "522.15", response );
 
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( 522.15, response );
+        assertEquals( "522.15", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.ingredients.Coffee" ).value( "9" ) )
