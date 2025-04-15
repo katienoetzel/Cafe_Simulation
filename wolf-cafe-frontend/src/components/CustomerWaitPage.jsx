@@ -103,7 +103,7 @@ const CustomerWaitingPage = () => {
                 <>
                     <p>{status.message}</p>
                     {status.change !== null && (
-                        <p>Your change: ${(status.change / 100).toFixed(2)}</p>
+                        <p>Your change: ${(status.change).toFixed(2)}</p>
                     )}
                 </>
             )}
