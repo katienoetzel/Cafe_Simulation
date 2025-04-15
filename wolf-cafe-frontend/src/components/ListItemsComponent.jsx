@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { isAdminUser } from '../services/AuthService'
+import { isAdminUser, isStaffUser } from '../services/AuthService'
 import { getAllItems, deleteItemById } from '../services/ItemService'
 
 
@@ -10,7 +10,7 @@ const ListItemsComponent = () => {
 
 	const navigate = useNavigate()
 
-	const isAdmin = isAdminUser()
+	const isAdmin = isAdminUser() || isStaffUser()
 	
 	useEffect(() => {
 	    listItems()
