@@ -36,7 +36,8 @@ const CustomerMakeOrderComponent = () => {
     async function fetchTaxRate() {
         try {
             const response = await getTax();
-            setTaxRate(response.taxRate || 0);
+			
+            setTaxRate(response.rate || 0);
         } catch (error) {
             console.error("Error fetching tax rate:", error);
             setErrors({ general: "Failed to load tax rate" });
