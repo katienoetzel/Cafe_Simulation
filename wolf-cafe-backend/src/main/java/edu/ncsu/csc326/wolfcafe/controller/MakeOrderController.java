@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
-import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
 import edu.ncsu.csc326.wolfcafe.entity.Order;
 import edu.ncsu.csc326.wolfcafe.mapper.OrderMapper;
 import edu.ncsu.csc326.wolfcafe.repository.OrderRepository;
@@ -49,7 +48,6 @@ public class MakeOrderController {
     /** The order repoistory */
     @Autowired
     private OrderRepository  orderRepo;
-    
 
     /**
      * REST API method to make coffee by completing a POST request with the ID
@@ -62,7 +60,7 @@ public class MakeOrderController {
      *            amount paid
      * @return The change the customer is due if successful
      */
-//    @PreAuthorize ( "hasRole('STAFF')" )
+    // @PreAuthorize ( "hasRole('STAFF')" )
     @PutMapping ( "{id}" )
     public ResponseEntity<Double> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
@@ -70,10 +68,11 @@ public class MakeOrderController {
             System.out.println( "No order exists with id: " + id );
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
-
         final OrderDto order = OrderMapper.mapToOrderDto( o.get() );
+        System.out.println( "The order payment: " + order.getPayment() );
         if ( order.getCompleted() ) { // order is already complete
             System.out.println( "The requested order is already complete." );
+
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
 
@@ -91,6 +90,9 @@ public class MakeOrderController {
         order.setCompleted( true );
         order.setChange( change );
         orderRepo.save( OrderMapper.mapToOrder( order ) );
+        System.out.println( "The order was successful change: " + order.getChange() );
+
+        System.out.println( "The order was successful payment: " + order.getPayment() );
         return ResponseEntity.ok( change );
     }
 
@@ -111,18 +113,17 @@ public class MakeOrderController {
         return change;
 
     }
-    
+
     /**
      * REST API method to provide GET access to all recipes in the system
      *
      * @return JSON representation of all recipes
      */
-//    @PreAuthorize ( "hasRole('STAFF')" )
+    // @PreAuthorize ( "hasRole('STAFF')" )
     @GetMapping
     public List<OrderDto> getOrders () {
         return makeOrderService.getAllOrders();
     }
-
 
     /**
      * Submits an order, adds it to the order repository so a staff member can
@@ -158,17 +159,17 @@ public class MakeOrderController {
         }
         catch ( final IllegalArgumentException e ) { // order with this id
                                                      // doesn't exist
-            return new ResponseEntity<>( -1.0 , HttpStatus.NOT_FOUND );
+            return new ResponseEntity<>( -1.0, HttpStatus.NOT_FOUND );
         }
         if ( !orderDto.getCompleted() ) {
             return new ResponseEntity<>( -1.0, HttpStatus.BAD_REQUEST );
         }
         else if ( orderDto.getChange().equals( orderDto.getPayment() ) ) {
-//            orderRepo.deleteById( id );
-            return new ResponseEntity<>(orderDto.getChange(), HttpStatus.PAYMENT_REQUIRED );
+            // orderRepo.deleteById( id );
+            return new ResponseEntity<>( orderDto.getChange(), HttpStatus.PAYMENT_REQUIRED );
         }
-//
-//        orderRepo.deleteById( id );
+        //
+        // orderRepo.deleteById( id );
         return ResponseEntity.ok( orderDto.getChange() );
     }
 
