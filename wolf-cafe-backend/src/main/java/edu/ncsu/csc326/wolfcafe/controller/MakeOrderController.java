@@ -1,5 +1,6 @@
 package edu.ncsu.csc326.wolfcafe.controller;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
 import edu.ncsu.csc326.wolfcafe.entity.Order;
 import edu.ncsu.csc326.wolfcafe.mapper.OrderMapper;
 import edu.ncsu.csc326.wolfcafe.repository.OrderRepository;
@@ -47,6 +49,7 @@ public class MakeOrderController {
     /** The order repoistory */
     @Autowired
     private OrderRepository  orderRepo;
+    
 
     /**
      * REST API method to make coffee by completing a POST request with the ID
@@ -59,7 +62,7 @@ public class MakeOrderController {
      *            amount paid
      * @return The change the customer is due if successful
      */
-    @PreAuthorize ( "hasRole('STAFF')" )
+//    @PreAuthorize ( "hasRole('STAFF')" )
     @PutMapping ( "{id}" )
     public ResponseEntity<Double> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
@@ -108,6 +111,18 @@ public class MakeOrderController {
         return change;
 
     }
+    
+    /**
+     * REST API method to provide GET access to all recipes in the system
+     *
+     * @return JSON representation of all recipes
+     */
+//    @PreAuthorize ( "hasRole('STAFF')" )
+    @GetMapping
+    public List<OrderDto> getOrders () {
+        return makeOrderService.getAllOrders();
+    }
+
 
     /**
      * Submits an order, adds it to the order repository so a staff member can
@@ -135,7 +150,7 @@ public class MakeOrderController {
      */
     @PreAuthorize ( "hasRole('CUSTOMER')" )
     @GetMapping ( "{id}" )
-    public ResponseEntity<String> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
+    public ResponseEntity<Double> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
         final OrderDto orderDto;
         try {
             orderDto = makeOrderService.pickupOrder( id );
@@ -143,18 +158,18 @@ public class MakeOrderController {
         }
         catch ( final IllegalArgumentException e ) { // order with this id
                                                      // doesn't exist
-            return new ResponseEntity<>( "The order with the request id does not exist.", HttpStatus.NOT_FOUND );
+            return new ResponseEntity<>( -1.0 , HttpStatus.NOT_FOUND );
         }
         if ( !orderDto.getCompleted() ) {
-            return new ResponseEntity<>( "Your order has not yet been completed.", HttpStatus.BAD_REQUEST );
+            return new ResponseEntity<>( -1.0, HttpStatus.BAD_REQUEST );
         }
         else if ( orderDto.getChange().equals( orderDto.getPayment() ) ) {
-            orderRepo.deleteById( id );
-            return ResponseEntity.ok( "Your order was not successful because of insufficient payment or inventory." );
+//            orderRepo.deleteById( id );
+            return new ResponseEntity<>(orderDto.getChange(), HttpStatus.PAYMENT_REQUIRED );
         }
-
-        orderRepo.deleteById( id );
-        return ResponseEntity.ok( "Your order was completed! Your change: " + orderDto.getChange() );
+//
+//        orderRepo.deleteById( id );
+        return ResponseEntity.ok( orderDto.getChange() );
     }
 
 }
