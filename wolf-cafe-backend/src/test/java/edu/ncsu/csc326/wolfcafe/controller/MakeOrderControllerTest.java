@@ -164,7 +164,7 @@ class MakeOrderControllerTest {
                 .perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isBadRequest() ).andReturn().getResponse().getContentAsString();
 
-        assertEquals( -1.0, response );
+        assertEquals( "-1.0", response );
 
         // now fulfill the order
 
@@ -276,7 +276,7 @@ class MakeOrderControllerTest {
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isPaymentRequired() ).andReturn().getResponse().getContentAsString();
-        assertEquals( 890.0, response );
+        assertEquals( "890.0", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.ingredients.Coffee" ).value( "12" ) )
