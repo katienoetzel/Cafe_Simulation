@@ -61,7 +61,7 @@ class MakeOrderControllerTest {
     }
 
     @BeforeEach
-    @WithMockUser ( username = "staff", roles = { "STAFF", "ADMIN" } )
+    @WithMockUser ( username = "staff", roles = { "CHEF", "ADMIN" } )
     void setUp () throws Exception {
         entityManager.createNativeQuery( "SET FOREIGN_KEY_CHECKS = 0" ).executeUpdate();
         entityManager.createNativeQuery( "TRUNCATE TABLE inventory" ).executeUpdate();
@@ -92,7 +92,7 @@ class MakeOrderControllerTest {
     }
 
     @Test
-    @WithMockUser ( username = "customer", roles = { "STAFF", "CUSTOMER", "ADMIN" } )
+    @WithMockUser ( username = "customer", roles = { "CHEF", "CUSTOMER", "MANAGER", "ADMIN" } )
     @Transactional
     void testSubmitAndFulfillValidOrder () throws Exception {
         setUpTax();
@@ -191,7 +191,7 @@ class MakeOrderControllerTest {
 
     @Test
     @Transactional
-    @WithMockUser ( username = "staff", roles = { "CUSTOMER", "STAFF", "ADMIN" } )
+    @WithMockUser ( username = "staff", roles = { "CUSTOMER", "MANAGER", "CHEF", "ADMIN" } )
     void testSubmitAndFulfillInvalidOrderInventory () throws Exception {
         // final String result = mvc.perform( get( "/api/recipes" ) ).andExpect(
         // status().isOk() ).andReturn()

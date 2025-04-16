@@ -41,7 +41,7 @@ public class ItemControllerTest {
     private static final Double       ITEM_PRICE       = 3.0;
 
     @Test
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "MANAGER" )
     public void testCreateItem () throws Exception {
         // Create ItemDto with all contents but the id
         final ItemDto itemDto = new ItemDto();
@@ -81,7 +81,7 @@ public class ItemControllerTest {
     }
 
     @Test
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "MANAGER" )
     public void testGetItemById () throws Exception {
         final ItemDto itemDto = new ItemDto();
         itemDto.setId( 27L );

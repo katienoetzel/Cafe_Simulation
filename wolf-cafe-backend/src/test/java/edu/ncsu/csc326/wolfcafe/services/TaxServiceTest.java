@@ -1,4 +1,4 @@
-package edu.ncsu.csc326.wolfcafe.service;
+package edu.ncsu.csc326.wolfcafe.services;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import edu.ncsu.csc326.wolfcafe.dto.TaxDto;
 import edu.ncsu.csc326.wolfcafe.repository.TaxRepository;
+import edu.ncsu.csc326.wolfcafe.service.TaxService;
 import jakarta.persistence.EntityManager;
 
 /**
