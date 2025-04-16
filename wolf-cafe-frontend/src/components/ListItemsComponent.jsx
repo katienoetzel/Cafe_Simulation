@@ -54,7 +54,6 @@ const ListItemsComponent = () => {
 					<thead>
 						<tr>
 							<th>Item Name</th>
-							<th>Description</th>
 							<th>Price</th>
 							<th>Actions</th>
 						</tr>
@@ -65,7 +64,6 @@ const ListItemsComponent = () => {
 							items.map((item) =>
 								<tr key={item.id}>
 									<td>{item.name}</td>
-									<td>{item.description}</td>
 									<td>{item.price}</td>
 									
 									<td>
