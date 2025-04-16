@@ -40,13 +40,17 @@ const TodoComponent = () => {
 		       alert("Price must be a valid number.");
 		       return;
 		   }
+		let parsedAmount = null;
 
 		   // Validate amount as a positive integer
-		   const parsedAmount = parseInt(amount);
-		   if (isNaN(parsedAmount) || parsedAmount <= 0) {
-		       alert("Amount must be a number greater than 0.");
-		       return;
-		   }
+		if (pageTitle() === "Add Item") {
+			parsedAmount = parseInt(amount);
+			if (isNaN(parsedAmount) || parsedAmount <= 0) {
+				alert("Amount must be a number greater than 0.");
+				return;
+			}
+		}
+		   
 		
         const item = {name, price, amount}
         console.log(item)
@@ -111,7 +115,7 @@ const TodoComponent = () => {
                             </input>
                         </div>
 						
-						<div className='form-group mb-2'>
+						{ pageTitle() === "Add Item" && ( <div className='form-group mb-2'>
 						                            <label className='form-label'>Item Amount:</label>
 													<input 
 						                                type='text'
@@ -122,7 +126,7 @@ const TodoComponent = () => {
 						                                onChange={(e) => setAmount(e.target.value)}
 						                            >
 						                            </input>
-						                        </div>
+						                        </div> )}
 
                         <button type='submit' className='btn btn-success' onClick={(e) => saveOrUpdateItem(e)}>Submit</button>
                     </form>
