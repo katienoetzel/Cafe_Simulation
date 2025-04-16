@@ -10,7 +10,7 @@ const ListItemsComponent = () => {
 
 	const navigate = useNavigate()
 
-	const isAdmin = isAdminUser() || isStaffUser()
+	//const isAdmin = isAdminUser() || isStaffUser()
 	
 	useEffect(() => {
 	    listItems()
@@ -47,10 +47,8 @@ const ListItemsComponent = () => {
 		<div className='container'>
 			<br /> <br />
 		    <h2 className='text-center'>Items</h2>
-			{
-				isAdmin && 
 				<button className='btn btn-primary mb-2' onClick={addNewItem}>Add Item</button>
-			}
+		
 			<div>
 				<table className='table table-bordered table-striped'>
 					<thead>
@@ -58,10 +56,12 @@ const ListItemsComponent = () => {
 							<th>Item Name</th>
 							<th>Description</th>
 							<th>Price</th>
+							<th>Amount</th>
 							<th>Actions</th>
 						</tr>
 					</thead>
 					<tbody>
+					
 						{
 							items.map((item) =>
 								<tr key={item.id}>
@@ -69,12 +69,22 @@ const ListItemsComponent = () => {
 									<td>{item.description}</td>
 									<td>{item.price}</td>
 									<td>
-										{
-											isAdmin && <button className='btn btn-info' onClick={() => updateItem(item.id)}>Update</button>
-										}
-										{
-											isAdmin && <button className='btn btn-danger' onClick={() => deleteItem(item.id)}style={{marginLeft: "10px"}}>Delete</button>
-										}
+										<input 
+										type="number"
+										name="itemNewAmount"
+										id="newAmount"
+										defaultValue={amount}
+										onChange={(e) => handleAmountChange(item.name, e.target.value)}
+										>
+										</input>
+									</td>
+									<td>
+										
+											<button className='btn btn-info' onClick={() => updateItem(item.id)}>Update</button>
+										
+										
+											<button className='btn btn-danger' onClick={() => deleteItem(item.id)}style={{marginLeft: "10px"}}>Delete</button>
+										
 									</td>
 								</tr>
 							)
