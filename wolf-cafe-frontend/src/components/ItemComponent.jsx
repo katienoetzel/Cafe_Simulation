@@ -43,7 +43,7 @@ const TodoComponent = () => {
 		let parsedAmount = null;
 
 		   // Validate amount as a positive integer
-		if (pageTitle() === "Add Item") {
+		if (!id) {
 			parsedAmount = parseInt(amount);
 			if (isNaN(parsedAmount) || parsedAmount <= 0) {
 				alert("Amount must be a number greater than 0.");
@@ -115,7 +115,7 @@ const TodoComponent = () => {
                             </input>
                         </div>
 						
-						{ pageTitle() === "Add Item" && ( <div className='form-group mb-2'>
+						{ !id && ( <div className='form-group mb-2'>
 						                            <label className='form-label'>Item Amount:</label>
 													<input 
 						                                type='text'
