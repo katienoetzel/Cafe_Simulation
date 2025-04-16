@@ -17,6 +17,7 @@ import CustomerMakeOrderComponent from './components/CustomerMakeOrderComponent'
 import { isUserLoggedIn } from './services/AuthService'
 import ListRecipesComponent from './components/ListRecipesComponent'
 import ListOrderComponent from './components/ListOrderComponent'
+import ListOrderHistoryComponent from './components/ListOrderHistoryComponent'
 import EditRecipeComponent from './components/EditRecipeComponent'
 import RecipeComponent from './components/RecipeComponent'
 import InventoryComponent from './components/InventoryComponent' // Make sure this component exists
@@ -40,13 +41,14 @@ function App() {
 	  <Routes>
 	  	<Route path='/' element={<LoginComponent />}></Route>
 		<Route path='/register' element={<RegisterComponent />}></Route>
-		
 		<Route path='/login' element={<LoginComponent />}></Route>
+		
 		<Route path='/items' element={<AuthenticatedRoute><ListItemsComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/admin-home' element={<AuthenticatedRoute><AdminHomeComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/add-item' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/update-item/:id' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/fulfillOrder' element={<AuthenticatedRoute><ListOrderComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/orderHistory' element={<AuthenticatedRoute><ListOrderHistoryComponent/></AuthenticatedRoute>}></Route>
 		
 		<Route path='/modify-customers' element={<AuthenticatedRoute><ModifyCustomersComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/add-staff' element={<AuthenticatedRoute><AddStaffComponent /></AuthenticatedRoute>}></Route>
