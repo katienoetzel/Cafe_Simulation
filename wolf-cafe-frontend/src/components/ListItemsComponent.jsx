@@ -56,7 +56,6 @@ const ListItemsComponent = () => {
 							<th>Item Name</th>
 							<th>Description</th>
 							<th>Price</th>
-							<th>Amount</th>
 							<th>Actions</th>
 						</tr>
 					</thead>
@@ -68,16 +67,7 @@ const ListItemsComponent = () => {
 									<td>{item.name}</td>
 									<td>{item.description}</td>
 									<td>{item.price}</td>
-									<td>
-										<input 
-										type="number"
-										name="itemNewAmount"
-										id="newAmount"
-										defaultValue={amount}
-										onChange={(e) => handleAmountChange(item.name, e.target.value)}
-										>
-										</input>
-									</td>
+									
 									<td>
 										
 											<button className='btn btn-info' onClick={() => updateItem(item.id)}>Update</button>
