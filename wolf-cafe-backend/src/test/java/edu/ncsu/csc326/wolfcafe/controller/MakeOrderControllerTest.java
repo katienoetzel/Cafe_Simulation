@@ -164,7 +164,7 @@ class MakeOrderControllerTest {
                 .perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isBadRequest() ).andReturn().getResponse().getContentAsString();
 
-        assertEquals( "Your order has not yet been completed.", response );
+        assertEquals( "-1.0", response );
 
         // now fulfill the order
 
@@ -177,7 +177,7 @@ class MakeOrderControllerTest {
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "Your order was completed! Your change: 522.15", response );
+        assertEquals( "522.15", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.ingredients.Coffee" ).value( "9" ) )
@@ -275,8 +275,8 @@ class MakeOrderControllerTest {
 
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "Your order was not successful because of insufficient payment or inventory.", response );
+                .andExpect( status().isPaymentRequired() ).andReturn().getResponse().getContentAsString();
+        assertEquals( "890.0", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.ingredients.Coffee" ).value( "12" ) )
