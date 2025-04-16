@@ -66,7 +66,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "CHEF" )
     public void testGetRecipe () throws Exception {
         final String recipe = mvc.perform( get( "/api/recipes" ) ).andDo( print() ).andExpect( status().isOk() )
                 .andReturn().getResponse().getContentAsString();
@@ -90,7 +90,7 @@ public class RecipeControllerTest {
      * @throws Exception
      */
     @Test
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "CHEF" )
     public void testCreateRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
@@ -113,7 +113,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "CHEF" )
     public void testCreateRecipeDupeName () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
@@ -138,7 +138,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "CHEF" )
     public void testEditRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
@@ -173,7 +173,7 @@ public class RecipeControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "CHEF" )
     public void testDeleteRecipe () throws Exception {
         final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );

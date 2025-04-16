@@ -60,7 +60,7 @@ public class MakeOrderController {
      *            amount paid
      * @return The change the customer is due if successful
      */
-    // @PreAuthorize ( "hasRole('STAFF')" )
+    @PreAuthorize ( "hasRole('CHEF')" )
     @PutMapping ( "{id}" )
     public ResponseEntity<Double> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );

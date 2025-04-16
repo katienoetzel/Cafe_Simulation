@@ -14,45 +14,46 @@ import edu.ncsu.csc326.wolfcafe.dto.TaxDto;
 import edu.ncsu.csc326.wolfcafe.service.TaxService;
 
 /**
- * Controller for CoffeeMaker's tax.  The tax is a singleton; there's
- * only one row in the database that contains the current tax for the system.
+ * Controller for CoffeeMaker's tax. The tax is a singleton; there's only one
+ * row in the database that contains the current tax for the system.
  */
-@CrossOrigin("*")
+@CrossOrigin ( "*" )
 @RestController
-@RequestMapping("/api/tax")
+@RequestMapping ( "/api/tax" )
 public class TaxController {
-	
-	/**
-	 * Connection to tax service for manipulating the Tax model.
-	 */
-	@Autowired
-	private TaxService taxService;
-	
-	 /**
+
+    /**
+     * Connection to tax service for manipulating the Tax model.
+     */
+    @Autowired
+    private TaxService taxService;
+
+    /**
      * REST API endpoint to provide GET access to the CoffeeMaker's singleton
-     * Tax. 
+     * Tax.
      *
      * @return response to the request
      */
 
-	@GetMapping
-	public ResponseEntity<TaxDto> getTax() {
-		TaxDto taxDto = taxService.getTax();
-		return ResponseEntity.ok(taxDto);
-	}
-	
-	/**
-	 * REST API endpoint to provide update access to the CoffeeMaker's singleton
-	 * Tax.
+    @GetMapping
+    public ResponseEntity<TaxDto> getTax () {
+        final TaxDto taxDto = taxService.getTax();
+        return ResponseEntity.ok( taxDto );
+    }
+
+    /**
+     * REST API endpoint to provide update access to the CoffeeMaker's singleton
+     * Tax.
+     *
      * @param tax
      *            amounts to add to tax
      * @return response to the request
-	 */
-//	@PreAuthorize("hasRole('ADMIN')")
-	@PutMapping
-	public ResponseEntity<TaxDto> updateTax(@RequestBody TaxDto taxDto) {
-		TaxDto savedTaxDto = taxService.updateTax(taxDto);
-		return ResponseEntity.ok(savedTaxDto);
-	}
+     */
+    @PreAuthorize ( "hasRole('ADMIN')" )
+    @PutMapping
+    public ResponseEntity<TaxDto> updateTax ( @RequestBody final TaxDto taxDto ) {
+        final TaxDto savedTaxDto = taxService.updateTax( taxDto );
+        return ResponseEntity.ok( savedTaxDto );
+    }
 
 }
