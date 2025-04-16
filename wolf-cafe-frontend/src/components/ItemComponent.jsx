@@ -29,6 +29,25 @@ const TodoComponent = () => {
 
     function saveOrUpdateItem(e) {
         e.preventDefault()
+		
+		if (name === "") {
+			alert("Name cannot be empty.");
+			return;
+		}
+		
+		const parsedPrice = parseFloat(price);
+		   if (isNaN(parsedPrice)) {
+		       alert("Price must be a valid number.");
+		       return;
+		   }
+
+		   // Validate amount as a positive integer
+		   const parsedAmount = parseInt(amount);
+		   if (isNaN(parsedAmount) || parsedAmount <= 0) {
+		       alert("Amount must be a number greater than 0.");
+		       return;
+		   }
+		
         const item = {name, price, amount}
         console.log(item)
 
