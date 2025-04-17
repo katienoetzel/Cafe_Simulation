@@ -24,10 +24,12 @@ public class Item {
 
     @Id
     @GeneratedValue ( strategy = GenerationType.IDENTITY )
-    private Long   id;
+    private Long    id;
     @Column ( nullable = false, unique = true )
-    private String name;
+    private String  name;
     @Column ( nullable = false )
-    private Double price;
+    private Double  price;
+    @Column ( nullable = false )
+    private Integer amount;
 
 }
