@@ -142,7 +142,7 @@ class AdminControllerTest {
     @WithMockUser ( username = "admin", roles = "ADMIN" )
     void testDeleteUser () throws Exception {
         final RegisterDto registerDto = new RegisterDto( "user name", "deleteuser", "deleteuser@ex.com", "pass",
-                UserRoles.ROLE_CHEF );
+                UserRoles.ROLE_MANAGER );
 
         mvc.perform( post( "/api/admin/staff" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( registerDto ) ) ).andExpect( status().isCreated() );

@@ -44,8 +44,10 @@ public class AdminServiceImpl implements AdminService {
     public String createStaff ( final RegisterDto registerDto ) {
         // Validate that given role is ROLE_STAFF
         if ( registerDto.getRole() == null
-                || !registerDto.getRole().name().equals( Roles.UserRoles.ROLE_STAFF.name() ) ) {
-            throw new WolfCafeAPIException( HttpStatus.BAD_REQUEST, "Only ROLE_STAFF is allowed when creating staff." );
+                || ! ( registerDto.getRole().name().equals( Roles.UserRoles.ROLE_CHEF.name() )
+                        || registerDto.getRole().name().equals( Roles.UserRoles.ROLE_MANAGER.name() ) ) ) {
+            throw new WolfCafeAPIException( HttpStatus.BAD_REQUEST,
+                    "Only ROLE_CHEF and ROLE_MANAGER is allowed when creating staff." );
         }
 
         // Delegate user creation to authService.register
