@@ -7,6 +7,8 @@ import ItemComponent from './components/ItemComponent'
 import RegisterComponent from './components/RegisterComponent'
 import LoginComponent from './components/LoginComponent'
 import AdminHomeComponent from './components/AdminHomeComponent'
+import ChefHomeComponent from './components/ChefHomeComponent'
+import ManagerHomeComponent from './components/ManagerHomeComponent'
 import AddStaffComponent from './components/AddStaffComponent' 
 import ModifyCustomersComponent from './components/ModifyCustomersComponent'
 import ModifyStaffComponent from './components/ModifyStaffComponent'
@@ -45,6 +47,8 @@ function App() {
 		
 		<Route path='/items' element={<AuthenticatedRoute><ListItemsComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/admin-home' element={<AuthenticatedRoute><AdminHomeComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/chef-home' element={<AuthenticatedRoute><ChefHomeComponent /></AuthenticatedRoute>}></Route>
+		<Route path='/manager-home' element={<AuthenticatedRoute><ManagerHomeComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/add-item' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/update-item/:id' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
 		<Route path='/fulfillOrder' element={<AuthenticatedRoute><ListOrderComponent /></AuthenticatedRoute>}></Route>

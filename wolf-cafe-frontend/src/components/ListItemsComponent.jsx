@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { isAdminUser, isStaffUser } from '../services/AuthService'
+import { isAdminUser } from '../services/AuthService'
 import { getAllItems, deleteItemById } from '../services/ItemService'
 
 

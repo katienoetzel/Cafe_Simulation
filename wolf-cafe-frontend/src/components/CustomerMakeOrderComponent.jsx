@@ -194,7 +194,7 @@ const CustomerMakeOrderComponent = () => {
 
     return (
         <div className="container">
-            <h2 className="text-center">Create Your Order</h2>
+            <h2 className="text-center">Welcome to WolfCafe!</h2>
             {errors.general && (
                 <div className="alert alert-danger">{errors.general}</div>
             )}
