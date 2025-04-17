@@ -10,7 +10,7 @@ const ListItemsComponent = () => {
 
 	const navigate = useNavigate()
 
-	const isAdmin = isAdminUser() || isStaffUser()
+	//const isAdmin = isAdminUser() || isStaffUser()
 	
 	useEffect(() => {
 	    listItems()
@@ -47,34 +47,32 @@ const ListItemsComponent = () => {
 		<div className='container'>
 			<br /> <br />
 		    <h2 className='text-center'>Items</h2>
-			{
-				isAdmin && 
 				<button className='btn btn-primary mb-2' onClick={addNewItem}>Add Item</button>
-			}
+		
 			<div>
 				<table className='table table-bordered table-striped'>
 					<thead>
 						<tr>
 							<th>Item Name</th>
-							<th>Description</th>
 							<th>Price</th>
 							<th>Actions</th>
 						</tr>
 					</thead>
 					<tbody>
+					
 						{
 							items.map((item) =>
 								<tr key={item.id}>
 									<td>{item.name}</td>
-									<td>{item.description}</td>
 									<td>{item.price}</td>
+									
 									<td>
-										{
-											isAdmin && <button className='btn btn-info' onClick={() => updateItem(item.id)}>Update</button>
-										}
-										{
-											isAdmin && <button className='btn btn-danger' onClick={() => deleteItem(item.id)}style={{marginLeft: "10px"}}>Delete</button>
-										}
+										
+											<button className='btn btn-info' onClick={() => updateItem(item.id)}>Update</button>
+										
+										
+											<button className='btn btn-danger' onClick={() => deleteItem(item.id)}style={{marginLeft: "10px"}}>Delete</button>
+										
 									</td>
 								</tr>
 							)

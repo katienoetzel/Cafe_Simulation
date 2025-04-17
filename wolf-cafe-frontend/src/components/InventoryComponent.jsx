@@ -89,7 +89,7 @@ const InventoryComponent = () => {
 	        <table className="table table-striped table-bordered">
 	            <thead>
 	                <tr>
-	                    <th>Ingredient</th>
+	                    <th>Component</th>
 	                    <th>Amount</th>
 	                    <th>New Amount</th>
 	                </tr>
