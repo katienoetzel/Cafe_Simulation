@@ -1,30 +1,32 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import { getStaff, deleteUser, editUser} from '../services/ModifyStaffService'
+import { getStaff, deleteUser, editUser } from '../services/ModifyStaffService'
 
 const ModifyStaffComponent = () => {
 	const navigate = useNavigate();
 	const [staffMembers, setStaffMembers] = useState([])
 	const [editingId, setEditingId] = useState(null);
+	//error text
+	    const [errors, setErrors] = useState("")
 	const [editFormData, setEditFormData] = useState({
 		name: '',
 		position: '',
-		payRate: '',
-		hours: ''
+		username: '',
+		email: ''
 	});
-	
-	useEffect(() => {
-		    listStaff()
-		}, [])
 
-		function listStaff() {
-		    getStaff().then((response) => {
-		        setStaffMembers(response.data)
-		    }).catch(error => {
-		        console.error(error)
-		    })
-		}
+	useEffect(() => {
+		listStaff()
+	}, [])
+
+	function listStaff() {
+		getStaff().then((response) => {
+			setStaffMembers(response.data)
+		}).catch(error => {
+			console.error(error)
+		})
+	}
 
 
 
@@ -33,8 +35,8 @@ const ModifyStaffComponent = () => {
 		setEditFormData({
 			name: staff.name,
 			position: staff.position,
-			payRate: staff.payRate,
-			hours: staff.hours
+			username: staff.username,
+			email: staff.email
 		});
 	};
 
@@ -47,14 +49,26 @@ const ModifyStaffComponent = () => {
 	};
 
 	const handleSaveClick = () => {
+		role = ""
+		if (editFormData.position == "Chef") {
+			role = "ROLE_CHEF"
+		}
+		else if (editFormData == "Manager") {
+			role = "ROLE_MANAGER"
+		}
+		else {
+			setErrors("Position must be Chef or Manager")
+			return
+		}
+		
 		const updatedStaff = staffMembers.map(staff => {
 			if (staff.id === editingId) {
 				return {
 					...staff,
 					name: editFormData.name,
 					position: editFormData.position,
-					payRate: parseFloat(editFormData.payRate),
-					hours: parseInt(editFormData.hours)
+					username: editFormData.username,
+					email: editFormData.email
 				};
 			}
 			return staff;
@@ -63,7 +77,8 @@ const ModifyStaffComponent = () => {
 		setEditingId(null);
 	};
 
-	const handleCancelClick = () => {
+	const handleDeleteClick = () => {
+		deleteUser(editingId)
 		setEditingId(null);
 	};
 
@@ -76,8 +91,8 @@ const ModifyStaffComponent = () => {
 					<tr>
 						<th style={styles.th}>Name</th>
 						<th style={styles.th}>Position</th>
-						<th style={styles.th}>Pay Rate ($)</th>
-						<th style={styles.th}>Hours</th>
+						<th style={styles.th}>Username</th>
+						<th style={styles.th}>Email</th>
 						<th style={styles.th}>Actions</th>
 					</tr>
 				</thead>
@@ -106,19 +121,18 @@ const ModifyStaffComponent = () => {
 									</td>
 									<td style={styles.td}>
 										<input
-											type="number"
-											name="payRate"
-											value={editFormData.payRate}
+											type="text"
+											name="username"
+											value={editFormData.username}
 											onChange={handleEditFormChange}
 											style={styles.input}
-											step="0.01"
 										/>
 									</td>
 									<td style={styles.td}>
 										<input
-											type="number"
-											name="hours"
-											value={editFormData.hours}
+											type="text"
+											name="email"
+											value={editFormData.email}
 											onChange={handleEditFormChange}
 											style={styles.input}
 										/>
@@ -128,8 +142,8 @@ const ModifyStaffComponent = () => {
 											<button onClick={handleSaveClick} style={styles.actionButton}>
 												Save
 											</button>
-											<button onClick={handleCancelClick} style={{ ...styles.actionButton }}>
-												Cancel
+											<button onClick={handleDeleteClick} style={{ ...styles.actionButton }}>
+												Delete
 											</button>
 										</div>
 									</td>
@@ -138,8 +152,8 @@ const ModifyStaffComponent = () => {
 								<>
 									<td style={styles.td}>{staff.name}</td>
 									<td style={styles.td}>{staff.position}</td>
-									<td style={styles.td}>${staff.payRate.toFixed(2)}</td>
-									<td style={styles.td}>{staff.hours}</td>
+									<td style={styles.td}>{staff.username}</td>
+									<td style={styles.td}>{staff.email}</td>
 									<td style={styles.td}>
 										<button onClick={() => handleEditClick(staff)} style={styles.actionButton}>
 											Edit
