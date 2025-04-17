@@ -1,5 +1,14 @@
 # WolfCafe
 
+## EXTRA CREDIT COMPLETED
+
+### Order History
+- Manager can view a history of successful and unsuccessful orders
+
+### Additional user roles
+- Manager: manages inventory, items, and order history
+- Chef: manages recipes, views and fulfills orders 
+
 ## Install Lombok
 Lombok is a library that lets us use annotations to automatically generate getters, setters, and constructors.  For Lombok to work in Eclipse (and other IDEs like IntelliJ or VS Code), you need to set up Lombok with the IDE in addition to including in the pom.xml file.
 
