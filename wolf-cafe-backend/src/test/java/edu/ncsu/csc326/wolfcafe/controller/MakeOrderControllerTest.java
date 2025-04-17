@@ -85,9 +85,11 @@ class MakeOrderControllerTest {
         cokeItem = new ItemDto();
         cokeItem.setName( "Coke" );
         cokeItem.setPrice( 50.0 );
+        cokeItem.setAmount( 10 );
         waterBottleItem = new ItemDto();
         waterBottleItem.setName( "Water bottle" );
         waterBottleItem.setPrice( 40.0 );
+        waterBottleItem.setAmount( 10 );
 
     }
 

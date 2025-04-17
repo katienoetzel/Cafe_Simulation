@@ -24,7 +24,7 @@ public class Inventory {
 
     /** Map of the ingredients and their amounts */
     @ElementCollection
-    private Map<String, Integer> contents;
+    private Map<String, Integer> ingredients;
 
     /**
      * Empty constructor for Hibernate
@@ -81,7 +81,7 @@ public class Inventory {
      * @return amount of the ingredient
      */
     public Integer getAmount ( final String ingredientName ) {
-        final Integer amount = contents.get( ingredientName );
+        final Integer amount = ingredients.get( ingredientName );
         if ( amount != null ) {
             return amount;
         }
@@ -99,7 +99,7 @@ public class Inventory {
      */
     public void setAmount ( final String ingredientName, final int amount ) {
         if ( amount >= 0 ) {
-            contents.put( ingredientName, amount );
+            ingredients.put( ingredientName, amount );
         }
     }
 
@@ -110,7 +110,7 @@ public class Inventory {
      *            the ingredients to set
      */
     public void setIngredients ( final Map<String, Integer> ingredients ) {
-        this.contents = ingredients;
+        this.ingredients = ingredients;
     }
 
     /**
@@ -119,7 +119,7 @@ public class Inventory {
      * @return the map of ingredients
      */
     public Map<String, Integer> getIngredients () {
-        return contents;
+        return ingredients;
     }
 
     /**
@@ -128,7 +128,7 @@ public class Inventory {
      * @param itemName
      */
     public void removeItem ( final String itemName ) {
-        contents.remove( itemName );
+        ingredients.remove( itemName );
 
     }
 }

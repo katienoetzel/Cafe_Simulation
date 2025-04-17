@@ -48,15 +48,15 @@ class ItemServiceTest {
     public void testGetAllItems () {
         List<ItemDto> itemList = itemService.getAllItems();
         assertEquals( 0.0, itemList.size() );
-        final ItemDto i1 = new ItemDto( 0L, "Water", 1.0 );
+        final ItemDto i1 = new ItemDto( 0L, "Water", 1.0, 10 );
         final ItemDto returnedI1 = itemService.addItem( i1 );
-        final ItemDto i2 = new ItemDto( 1L, "Milk", 2.0 );
+        final ItemDto i2 = new ItemDto( 1L, "Milk", 2.0, 10 );
         final ItemDto returnedI2 = itemService.addItem( i2 );
         itemList = itemService.getAllItems();
         assertEquals( itemList.get( 0 ).getId(), returnedI1.getId() );
         assertEquals( itemList.get( 1 ).getId(), returnedI2.getId() );
         assertEquals( 2, itemList.size() );
-        final ItemDto i3 = new ItemDto( 2L, "Orange", 5.0 );
+        final ItemDto i3 = new ItemDto( 2L, "Orange", 5.0, 10 );
         final ItemDto returnedI3 = itemService.addItem( i3 );
         itemList = itemService.getAllItems();
         assertEquals( itemList.get( 0 ).getId(), returnedI1.getId() );
@@ -70,9 +70,9 @@ class ItemServiceTest {
      */
     @Test
     public void testUpdateItem () {
-        final ItemDto i1 = new ItemDto( 0L, "Water", 1.0 );
+        final ItemDto i1 = new ItemDto( 0L, "Water", 1.0, 10 );
         final ItemDto returnedI1 = itemService.addItem( i1 );
-        final ItemDto i2 = new ItemDto( 1L, "Milk", 2.0 );
+        final ItemDto i2 = new ItemDto( 1L, "Milk", 2.0, 10 );
 
         final ItemDto retrievedItem = itemService.getItem( returnedI1.getId() );
         assertAll( "Item contents", () -> assertEquals( returnedI1.getId(), retrievedItem.getId() ),
@@ -94,9 +94,9 @@ class ItemServiceTest {
     public void testDeleteItem () {
         List<ItemDto> itemList = itemService.getAllItems();
         assertEquals( 0.0, itemList.size() );
-        final ItemDto i1 = new ItemDto( 0L, "Water", 1.0 );
+        final ItemDto i1 = new ItemDto( 0L, "Water", 1.0, 10 );
         final ItemDto returnedI1 = itemService.addItem( i1 );
-        final ItemDto i2 = new ItemDto( 1L, "Milk", 2.0 );
+        final ItemDto i2 = new ItemDto( 1L, "Milk", 2.0, 10 );
         final ItemDto returnedI2 = itemService.addItem( i2 );
         itemList = itemService.getAllItems();
         assertEquals( itemList.get( 0 ).getId(), returnedI1.getId() );

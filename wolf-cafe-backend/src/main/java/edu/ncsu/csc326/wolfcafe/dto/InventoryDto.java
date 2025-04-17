@@ -12,7 +12,7 @@ public class InventoryDto {
     /** id for inventory entry */
     private Long                 id;
     /** Map of the ingredients and their amounts */
-    private Map<String, Integer> contents;
+    private Map<String, Integer> ingredients;
 
     /**
      * Default InventoryDto constructor.
@@ -63,7 +63,7 @@ public class InventoryDto {
      * @return amount of the ingredient
      */
     public Integer getAmount ( final String ingredientName ) {
-        final Integer amount = contents.get( ingredientName );
+        final Integer amount = ingredients.get( ingredientName );
         if ( amount != null ) {
             return amount;
         }
@@ -81,7 +81,7 @@ public class InventoryDto {
      */
     public void setAmount ( final String ingredientName, final int amount ) {
         if ( amount >= 0 ) {
-            contents.put( ingredientName, amount );
+            ingredients.put( ingredientName, amount );
         }
     }
 
@@ -94,10 +94,10 @@ public class InventoryDto {
      */
     public void setIngredients ( final Map<String, Integer> ingredients ) {
         if ( ingredients != null ) {
-            this.contents = ingredients;
+            this.ingredients = ingredients;
         }
         else {
-            this.contents = new HashMap<String, Integer>();
+            this.ingredients = new HashMap<String, Integer>();
         }
     }
 
@@ -107,7 +107,7 @@ public class InventoryDto {
      * @return the map of ingredients
      */
     public Map<String, Integer> getIngredients () {
-        return contents;
+        return ingredients;
     }
 
     /**
@@ -117,7 +117,7 @@ public class InventoryDto {
      *            name of item to remove
      */
     public void removeItem ( final String itemName ) {
-        contents.remove( itemName );
+        ingredients.remove( itemName );
 
     }
 
