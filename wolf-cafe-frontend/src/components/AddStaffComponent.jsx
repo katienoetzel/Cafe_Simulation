@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { createStaff} from '../services/ModifyStaffService'
 
 
 const AddStaffComponent = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
-    position: '',
-    payRate: '',
-    hours: ''
+	username: '',
+    email:'',
+    password:'',
+    role:''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -23,6 +25,19 @@ const AddStaffComponent = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+	const register = {name, username, email, password, role:"ROLE_CUSTOMER"}
+	if (formData.role == "Chef") {
+		register.role = "ROLE_CHEF"
+	}
+	else if (formData.role == "Manager") {
+		register.role =ROLE_MANAGER
+	}
+	createStaff(register).then((response) => {
+	                console.log(response.data)
+	                navigate('/items')
+	            }).catch(error => {
+	                console.error(error)
+	            })
 
     navigate('/admin-home')
     

@@ -1,6 +1,7 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
+import { getStaff, deleteUser, editUser} from '../services/ModifyStaffService'
 
 const ModifyStaffComponent = () => {
 	const navigate = useNavigate();
@@ -18,8 +19,8 @@ const ModifyStaffComponent = () => {
 		}, [])
 
 		function listStaff() {
-		    getAllItems().then((response) => {
-		        setItems(response.data)
+		    getStaff().then((response) => {
+		        setStaffMembers(response.data)
 		    }).catch(error => {
 		        console.error(error)
 		    })
@@ -58,7 +59,7 @@ const ModifyStaffComponent = () => {
 			}
 			return staff;
 		});
-		setStaffMembers(updatedStaff);
+		editUser(updatedStaff);
 		setEditingId(null);
 	};
 

@@ -13,6 +13,16 @@ const getAuthHeaders = () => ({
 export const getStaff = () => axios.get(REST_API_BASE_URL + "/staff", {
     headers: getAuthHeaders()
   })
+  
+  /** POST Staff - creates new staff*/
+  export const createStaff = (staff) => axios.get(REST_API_BASE_URL + "/staff", staff, {
+      headers: getAuthHeaders()
+    })
+  
+  /** GET Customers - returns all customers */
+  export const getCustomers = () => axios.get(REST_API_BASE_URL + "/customers", {
+      headers: getAuthHeaders()
+    })
 
 /** PUT User - updates the user */
 export const editUser = (user) => axios.put(REST_API_BASE_URL + "/user", user, {
