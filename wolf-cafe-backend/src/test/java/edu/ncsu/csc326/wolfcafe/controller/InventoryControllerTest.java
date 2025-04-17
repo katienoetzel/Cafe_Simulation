@@ -68,7 +68,7 @@ public class InventoryControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser(username = "staff", roles = "STAFF")
+    @WithMockUser ( username = "staff", roles = "MANAGER" )
     public void testGetInventory () throws Exception {
         final InventoryDto expectedInventory = new InventoryDto( 1L, null );
 
@@ -85,7 +85,7 @@ public class InventoryControllerTest {
      */
     @Test
     @Transactional
-    @WithMockUser(username = "staff", roles = "STAFF")
+    @WithMockUser ( username = "staff", roles = "MANAGER" )
     public void testUpdateInventory () throws Exception {
         final InventoryDto expectedInventory = new InventoryDto( 1L, null );
 

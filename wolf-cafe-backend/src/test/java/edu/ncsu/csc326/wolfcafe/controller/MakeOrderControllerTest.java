@@ -27,6 +27,7 @@ import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
 import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.dto.TaxDto;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 
@@ -48,8 +49,19 @@ class MakeOrderControllerTest {
 
     private ItemDto       waterBottleItem;
 
+    void setUpTax () throws Exception {
+        final TaxDto tax = new TaxDto();
+        tax.setRate( 10 );
+        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 0 ) );
+
+        mvc.perform( put( "/api/tax" ).contentType( MediaType.APPLICATION_JSON )
+                .content( TestUtils.asJsonString( tax ) ).accept( MediaType.APPLICATION_JSON ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( "10.0" ) );
+        mvc.perform( get( "/api/tax" ) ).andExpect( status().isOk() ).andExpect( jsonPath( "$.rate" ).value( 10.0 ) );
+    }
+
     @BeforeEach
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = { "CHEF", "ADMIN" } )
     void setUp () throws Exception {
         entityManager.createNativeQuery( "SET FOREIGN_KEY_CHECKS = 0" ).executeUpdate();
         entityManager.createNativeQuery( "TRUNCATE TABLE inventory" ).executeUpdate();
@@ -63,30 +75,33 @@ class MakeOrderControllerTest {
         final Map<String, Integer> mochaIng = new HashMap<String, Integer>();
         mochaIng.put( "Creamer", 2 );
         mochaIng.put( "Coffee", 3 );
-        mochaRecipe = new RecipeDto( 0L, "MochaDrink", 200, mochaIng );
+        mochaRecipe = new RecipeDto( 0L, "MochaDrink", 200.0, mochaIng );
 
         final Map<String, Integer> latteIng = new HashMap<String, Integer>();
         latteIng.put( "Milk", 4 );
         latteIng.put( "Coffee", 4 );
-        latteRecipe = new RecipeDto( 1L, "Latte", 100, latteIng );
+        latteRecipe = new RecipeDto( 1L, "Latte", 100.0, latteIng );
 
         cokeItem = new ItemDto();
         cokeItem.setName( "Coke" );
-        cokeItem.setPrice( 50 );
+        cokeItem.setPrice( 50.0 );
+        cokeItem.setAmount( 10 );
         waterBottleItem = new ItemDto();
         waterBottleItem.setName( "Water bottle" );
-        waterBottleItem.setPrice( 40 );
+        waterBottleItem.setPrice( 40.0 );
+        waterBottleItem.setAmount( 10 );
+
     }
 
     @Test
-    @WithMockUser ( username = "customer", roles = { "STAFF", "CUSTOMER" } )
+    @WithMockUser ( username = "customer", roles = { "CHEF", "CUSTOMER", "MANAGER", "ADMIN" } )
     @Transactional
     void testSubmitAndFulfillValidOrder () throws Exception {
-
+        setUpTax();
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( mochaRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "MochaDrink" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) );
         final String result = mvc.perform( get( "/api/recipes/{name}", "MochaDrink" ) ).andDo( print() )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
         assertTrue( result.contains( "MochaDrink" ) );
@@ -94,7 +109,7 @@ class MakeOrderControllerTest {
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( latteRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Latte" ) )
-                .andExpect( jsonPath( "$.price" ).value( "100" ) );
+                .andExpect( jsonPath( "$.price" ).value( "100.0" ) );
         // result = mvc.perform( get( "/api/recipes/{name}", "MochaDrink" )
         // ).andDo( print() ).andExpect( status().isOk() )
         // .andReturn().getResponse().getContentAsString();
@@ -104,11 +119,11 @@ class MakeOrderControllerTest {
         mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( cokeItem ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Coke" ) )
-                .andExpect( jsonPath( "$.price" ).value( "50" ) );
+                .andExpect( jsonPath( "$.price" ).value( "50.0" ) );
         mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( waterBottleItem ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Water bottle" ) )
-                .andExpect( jsonPath( "$.price" ).value( "40" ) );
+                .andExpect( jsonPath( "$.price" ).value( "40.0" ) );
 
         // fill inventory ----------------------------
 
@@ -138,11 +153,11 @@ class MakeOrderControllerTest {
         final HashMap<String, Integer> items = new HashMap<>();
         items.put( "Coke", 1 );
         items.put( "Water bottle", 1 );
-        final OrderDto order = new OrderDto( 1L, items, recipes, 890 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 15, 1 );
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andExpect( jsonPath( "$.payment" ).value( "890" ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.payment" ).value( "890.0" ) )
                 .andExpect( jsonPath( "$.id" ).value( "1" ) );
 
         // try to pickup order before complete
@@ -151,7 +166,7 @@ class MakeOrderControllerTest {
                 .perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isBadRequest() ).andReturn().getResponse().getContentAsString();
 
-        assertEquals( "Your order has not yet been completed.", response );
+        assertEquals( "-1.0", response );
 
         // now fulfill the order
 
@@ -159,12 +174,12 @@ class MakeOrderControllerTest {
                 .perform( put( "/api/makeOrder/{id}", order.getId() ).contentType( MediaType.APPLICATION_JSON )
                         .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "600", response );
+        assertEquals( "522.15", response );
 
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "Your order was completed! Your change: 600", response );
+        assertEquals( "522.15", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.ingredients.Coffee" ).value( "9" ) )
@@ -178,7 +193,7 @@ class MakeOrderControllerTest {
 
     @Test
     @Transactional
-    @WithMockUser ( username = "staff", roles = { "CUSTOMER", "STAFF" } )
+    @WithMockUser ( username = "staff", roles = { "CUSTOMER", "MANAGER", "CHEF", "ADMIN" } )
     void testSubmitAndFulfillInvalidOrderInventory () throws Exception {
         // final String result = mvc.perform( get( "/api/recipes" ) ).andExpect(
         // status().isOk() ).andReturn()
@@ -193,26 +208,27 @@ class MakeOrderControllerTest {
         // catch ( final ResourceNotFoundException e ) {
         // }
         // }
+        setUpTax();
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( latteRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "Latte" ) )
-                .andExpect( jsonPath( "$.price" ).value( "100" ) );
+                .andExpect( jsonPath( "$.price" ).value( "100.0" ) );
 
         mvc.perform( post( "/api/recipes" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( mochaRecipe ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.name" ).value( "MochaDrink" ) )
-                .andExpect( jsonPath( "$.price" ).value( "200" ) );
+                .andExpect( jsonPath( "$.price" ).value( "200.0" ) );
         // create items --------------------------------------------
 
         mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( cokeItem ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Coke" ) )
-                .andExpect( jsonPath( "$.price" ).value( "50" ) );
+                .andExpect( jsonPath( "$.price" ).value( "50.0" ) );
         mvc.perform( post( "/api/items" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( waterBottleItem ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isCreated() ).andExpect( jsonPath( "$.name" ).value( "Water bottle" ) )
-                .andExpect( jsonPath( "$.price" ).value( "40" ) );
+                .andExpect( jsonPath( "$.price" ).value( "40.0" ) );
 
         // fill inventory ----------------------------
         final InventoryDto expectedInventory = new InventoryDto( 1L, null );
@@ -245,11 +261,11 @@ class MakeOrderControllerTest {
         final HashMap<String, Integer> items = new HashMap<>();
         items.put( "Coke", 2 );
         items.put( "Water bottle", 1 );
-        final OrderDto order = new OrderDto( 1L, items, recipes, 890 );
+        final OrderDto order = new OrderDto( 1L, items, recipes, 890, 0, 0 );
 
         mvc.perform( post( "/api/makeOrder" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andExpect( jsonPath( "$.payment" ).value( "890" ) )
+                .andExpect( status().isOk() ).andExpect( jsonPath( "$.payment" ).value( "890.0" ) )
                 .andExpect( jsonPath( "$.id" ).value( "1" ) );
 
         // now fulfill the order
@@ -257,12 +273,12 @@ class MakeOrderControllerTest {
                 .perform( put( "/api/makeOrder/{id}", order.getId() ).contentType( MediaType.APPLICATION_JSON )
                         .content( TestUtils.asJsonString( order ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isBadRequest() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "890", response );
+        assertEquals( "890.0", response );
 
         // now pickup order
         response = mvc.perform( get( "/api/makeOrder/{id}", order.getId() ).accept( MediaType.APPLICATION_JSON ) )
-                .andExpect( status().isOk() ).andReturn().getResponse().getContentAsString();
-        assertEquals( "Your order was not successful because of insufficient payment or inventory.", response );
+                .andExpect( status().isPaymentRequired() ).andReturn().getResponse().getContentAsString();
+        assertEquals( "890.0", response );
 
         mvc.perform( get( "/api/inventory" ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.ingredients.Coffee" ).value( "12" ) )

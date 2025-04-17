@@ -38,10 +38,10 @@ public class ItemControllerTest {
     private static final String       ENCODING         = "utf-8";
     private static final String       ITEM_NAME        = "Coffee";
     private static final String       ITEM_DESCRIPTION = "Coffee is life";
-    private static final Integer      ITEM_PRICE       = 3;
+    private static final Double       ITEM_PRICE       = 3.0;
 
     @Test
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "MANAGER" )
     public void testCreateItem () throws Exception {
         // Create ItemDto with all contents but the id
         final ItemDto itemDto = new ItemDto();
@@ -81,7 +81,7 @@ public class ItemControllerTest {
     }
 
     @Test
-    @WithMockUser ( username = "staff", roles = "STAFF" )
+    @WithMockUser ( username = "staff", roles = "MANAGER" )
     public void testGetItemById () throws Exception {
         final ItemDto itemDto = new ItemDto();
         itemDto.setId( 27L );

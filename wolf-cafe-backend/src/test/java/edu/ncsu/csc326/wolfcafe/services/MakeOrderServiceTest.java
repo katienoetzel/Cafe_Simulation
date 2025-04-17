@@ -10,16 +10,19 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
 import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
+import edu.ncsu.csc326.wolfcafe.dto.TaxDto;
 import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
 import edu.ncsu.csc326.wolfcafe.service.InventoryService;
 import edu.ncsu.csc326.wolfcafe.service.ItemService;
 import edu.ncsu.csc326.wolfcafe.service.MakeOrderService;
 import edu.ncsu.csc326.wolfcafe.service.RecipeService;
+import edu.ncsu.csc326.wolfcafe.service.TaxService;
 import jakarta.transaction.Transactional;
 
 @SpringBootTest
@@ -50,7 +53,11 @@ class MakeOrderServiceTest {
     @Autowired
     private InventoryService    inventoryService;
 
+    @Autowired
+    private TaxService          taxService;
+
     @BeforeEach
+    @WithMockUser ( username = "admin", roles = "ADMIN" )
     void setUp () throws Exception {
         if ( invenRepo != null ) {
 
@@ -60,24 +67,30 @@ class MakeOrderServiceTest {
         final Map<String, Integer> mochaIng = new HashMap<String, Integer>();
         mochaIng.put( "Spice", 2 );
         mochaIng.put( "Coffee", 3 );
-        final RecipeDto mochaRecipe = new RecipeDto( 0L, "MochaCoffee", 200, mochaIng );
+        final RecipeDto mochaRecipe = new RecipeDto( 0L, "MochaCoffee", 200.0, mochaIng );
 
         final Map<String, Integer> latteIng = new HashMap<String, Integer>();
         latteIng.put( "Milk", 4 );
         latteIng.put( "Coffee", 4 );
-        final RecipeDto latteRecipe = new RecipeDto( 1L, "Latte", 100, latteIng );
+        final RecipeDto latteRecipe = new RecipeDto( 1L, "Latte", 100.0, latteIng );
 
         final ItemDto cokeItem = new ItemDto();
         cokeItem.setName( "Coke" );
-        cokeItem.setPrice( 50 );
+        cokeItem.setPrice( 50.0 );
+        cokeItem.setAmount( 10 );
         final ItemDto waterBottleItem = new ItemDto();
         waterBottleItem.setName( "Water bottle" );
-        waterBottleItem.setPrice( 40 );
+        waterBottleItem.setPrice( 40.0 );
+        waterBottleItem.setAmount( 10 );
 
         mocha = recipeService.createRecipe( mochaRecipe );
         latte = recipeService.createRecipe( latteRecipe );
         coke = itemService.addItem( cokeItem );
         waterBottle = itemService.addItem( waterBottleItem );
+
+        final TaxDto initialTax = new TaxDto();
+        initialTax.setRate( 0 );
+        taxService.createTax( initialTax );
 
     }
 
@@ -103,7 +116,7 @@ class MakeOrderServiceTest {
         recipes.put( "MochaCoffee", 2 );
         recipes.put( "Latte", 1 );
 
-        order = new OrderDto( 1L, items, recipes, 1000 );
+        order = new OrderDto( 1L, items, recipes, 1000.0, 0, 0 );
         inventoryDto = inventoryService.createInventory( inventoryDto );
 
         assertEquals( 310, makeOrderService.fulfillOrder( inventoryDto, order ) );
@@ -141,7 +154,7 @@ class MakeOrderServiceTest {
         recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
-        order = new OrderDto( 1L, items, recipes, 490 );
+        order = new OrderDto( 1L, items, recipes, 490.0, 0, 0 );
         inventoryDto = inventoryService.createInventory( inventoryDto );
 
         assertEquals( 0, makeOrderService.fulfillOrder( inventoryDto, order ) );
@@ -169,7 +182,7 @@ class MakeOrderServiceTest {
         recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
-        order = new OrderDto( 1L, items, recipes, 490 );
+        order = new OrderDto( 1L, items, recipes, 490, 0, 0 );
         final InventoryDto savedInventory = inventoryService.createInventory( inventoryDto );
 
         final Exception e = assertThrows( IllegalArgumentException.class,
@@ -209,7 +222,7 @@ class MakeOrderServiceTest {
         recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
-        order = new OrderDto( 1L, items, recipes, 490 );
+        order = new OrderDto( 1L, items, recipes, 490, 0, 0 );
         final InventoryDto savedInventory = inventoryService.createInventory( inventoryDto );
 
         final Exception e = assertThrows( IllegalArgumentException.class,
@@ -249,7 +262,7 @@ class MakeOrderServiceTest {
         recipes.put( "MochaCoffee", 1 );
         recipes.put( "Latte", 1 );
 
-        order = new OrderDto( 1L, items, recipes, 489 );
+        order = new OrderDto( 1L, items, recipes, 489, 0, 0 );
         final InventoryDto savedInventory = inventoryService.createInventory( inventoryDto );
 
         final Exception e = assertThrows( IllegalArgumentException.class,

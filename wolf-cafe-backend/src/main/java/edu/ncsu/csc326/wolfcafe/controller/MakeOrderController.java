@@ -1,5 +1,6 @@
 package edu.ncsu.csc326.wolfcafe.controller;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,22 +60,23 @@ public class MakeOrderController {
      *            amount paid
      * @return The change the customer is due if successful
      */
-    @PreAuthorize ( "hasRole('STAFF')" )
+    @PreAuthorize ( "hasRole('CHEF')" )
     @PutMapping ( "{id}" )
-    public ResponseEntity<Integer> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
+    public ResponseEntity<Double> fulfillOrder ( @PathVariable ( "id" ) final Long id ) {
         final Optional<Order> o = orderRepo.findById( id );
         if ( !o.isPresent() ) {
             System.out.println( "No order exists with id: " + id );
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
-
         final OrderDto order = OrderMapper.mapToOrderDto( o.get() );
+        System.out.println( "The order payment: " + order.getPayment() );
         if ( order.getCompleted() ) { // order is already complete
             System.out.println( "The requested order is already complete." );
+
             return new ResponseEntity<>( HttpStatus.BAD_REQUEST );
         }
 
-        int change;
+        double change;
         try {
             change = fulfillOrder( order );
         }
@@ -88,6 +90,9 @@ public class MakeOrderController {
         order.setCompleted( true );
         order.setChange( change );
         orderRepo.save( OrderMapper.mapToOrder( order ) );
+        System.out.println( "The order was successful change: " + order.getChange() );
+
+        System.out.println( "The order was successful payment: " + order.getPayment() );
         return ResponseEntity.ok( change );
     }
 
@@ -101,12 +106,23 @@ public class MakeOrderController {
      * @return change if there was enough money to make the coffee, throws
      *         exceptions if not
      */
-    private int fulfillOrder ( final OrderDto order ) {
+    private double fulfillOrder ( final OrderDto order ) {
 
         final InventoryDto inventoryDto = inventoryService.getInventory();
-        final int change = makeOrderService.fulfillOrder( inventoryDto, order );
+        final double change = makeOrderService.fulfillOrder( inventoryDto, order );
         return change;
 
+    }
+
+    /**
+     * REST API method to provide GET access to all recipes in the system
+     *
+     * @return JSON representation of all recipes
+     */
+    // @PreAuthorize ( "hasRole('STAFF')" )
+    @GetMapping
+    public List<OrderDto> getOrders () {
+        return makeOrderService.getAllOrders();
     }
 
     /**
@@ -120,7 +136,7 @@ public class MakeOrderController {
     @PreAuthorize ( "hasRole('CUSTOMER')" )
     @PostMapping
     public ResponseEntity<OrderDto> submitOrder ( @RequestBody final Order order ) {
-    	System.out.println("Saving order");
+        System.out.println( "Saving order" );
         final Order savedOrder = orderRepo.save( order );
         return ResponseEntity.ok( OrderMapper.mapToOrderDto( savedOrder ) );
     }
@@ -135,7 +151,7 @@ public class MakeOrderController {
      */
     @PreAuthorize ( "hasRole('CUSTOMER')" )
     @GetMapping ( "{id}" )
-    public ResponseEntity<String> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
+    public ResponseEntity<Double> pickupOrder ( @PathVariable ( "id" ) final Long id ) {
         final OrderDto orderDto;
         try {
             orderDto = makeOrderService.pickupOrder( id );
@@ -143,18 +159,18 @@ public class MakeOrderController {
         }
         catch ( final IllegalArgumentException e ) { // order with this id
                                                      // doesn't exist
-            return new ResponseEntity<>( "The order with the request id does not exist.", HttpStatus.NOT_FOUND );
+            return new ResponseEntity<>( -1.0, HttpStatus.NOT_FOUND );
         }
         if ( !orderDto.getCompleted() ) {
-            return new ResponseEntity<>( "Your order has not yet been completed.", HttpStatus.BAD_REQUEST );
+            return new ResponseEntity<>( -1.0, HttpStatus.BAD_REQUEST );
         }
         else if ( orderDto.getChange().equals( orderDto.getPayment() ) ) {
-            orderRepo.deleteById( id );
-            return ResponseEntity.ok( "Your order was not successful because of insufficient payment or inventory." );
+            // orderRepo.deleteById( id );
+            return new ResponseEntity<>( orderDto.getChange(), HttpStatus.PAYMENT_REQUIRED );
         }
-
-        orderRepo.deleteById( id );
-        return ResponseEntity.ok( "Your order was completed! Your change: " + orderDto.getChange() );
+        //
+        // orderRepo.deleteById( id );
+        return ResponseEntity.ok( orderDto.getChange() );
     }
 
 }

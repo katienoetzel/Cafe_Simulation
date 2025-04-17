@@ -62,7 +62,7 @@ public class AuthControllerTest {
     @Transactional
     public void testCreateStaffAndLogin () throws Exception {
         final RegisterDto registerDto = new RegisterDto( "Jordan Estes", "jestes", "vitae.erat@yahoo.edu",
-                "JXB16TBD4LC", UserRoles.ROLE_STAFF );
+                "JXB16TBD4LC", UserRoles.ROLE_CHEF );
 
         mvc.perform( post( "/api/auth/register" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( registerDto ) ).accept( MediaType.APPLICATION_JSON ) )
@@ -73,7 +73,7 @@ public class AuthControllerTest {
         mvc.perform( post( "/api/auth/login" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( loginDto ) ).accept( MediaType.APPLICATION_JSON ) )
                 .andExpect( status().isOk() ).andExpect( jsonPath( "$.tokenType" ).value( "Bearer" ) )
-                .andExpect( jsonPath( "$.role" ).value( "ROLE_STAFF" ) );
+                .andExpect( jsonPath( "$.role" ).value( "ROLE_CHEF" ) );
     }
 
 }

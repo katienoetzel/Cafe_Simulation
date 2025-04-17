@@ -1,24 +1,31 @@
 package edu.ncsu.csc326.wolfcafe.service.impl;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
+import edu.ncsu.csc326.wolfcafe.dto.RecipeDto;
 import edu.ncsu.csc326.wolfcafe.entity.Inventory;
 import edu.ncsu.csc326.wolfcafe.entity.Item;
 import edu.ncsu.csc326.wolfcafe.entity.Order;
 import edu.ncsu.csc326.wolfcafe.entity.Recipe;
+import edu.ncsu.csc326.wolfcafe.entity.Tax;
+import edu.ncsu.csc326.wolfcafe.exception.ResourceNotFoundException;
 import edu.ncsu.csc326.wolfcafe.mapper.InventoryMapper;
 import edu.ncsu.csc326.wolfcafe.mapper.OrderMapper;
+import edu.ncsu.csc326.wolfcafe.mapper.RecipeMapper;
 import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
 import edu.ncsu.csc326.wolfcafe.repository.ItemRepository;
 import edu.ncsu.csc326.wolfcafe.repository.OrderRepository;
 import edu.ncsu.csc326.wolfcafe.repository.RecipeRepository;
+import edu.ncsu.csc326.wolfcafe.repository.TaxRepository;
 import edu.ncsu.csc326.wolfcafe.service.MakeOrderService;
 
 /**
@@ -39,6 +46,9 @@ public class MakeOrderServiceImpl implements MakeOrderService {
 
     @Autowired
     private OrderRepository     orderRepository;
+
+    @Autowired
+    private TaxRepository       taxRepository;
 
     /**
      * Customer can pick up their order.
@@ -73,12 +83,22 @@ public class MakeOrderServiceImpl implements MakeOrderService {
      *             insufficient.
      */
     @Override
-    public int fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
+    public double fulfillOrder ( final InventoryDto inventoryDto, final OrderDto orderDto ) {
+        final List<Tax> tax = taxRepository.findAll();
+        if ( tax.size() == 0 ) {
+            throw new ResourceNotFoundException( "The tax rate has not yet been set." );
+        }
+        final double taxRate = tax.get( 0 ).getRate() / 100 + 1.0;
+        System.out.printf( "The tax rate is %f\n", taxRate );
+
         final Inventory realInventory = InventoryMapper.mapToInventory( inventoryDto );
         final Inventory tempInventory = new Inventory( realInventory.getId(),
                 new HashMap<>( realInventory.getIngredients() ) );
+
         final Order order = OrderMapper.mapToOrder( orderDto );
-        int amtPaid = order.getPayment();
+        double orderCost = 0;
+        final double tipRate = order.getTipRate();
+        final double flatTip = order.getFlatTip();
 
         // check through recipes
         final Map<String, Integer> recipes = order.getRecipes();
@@ -97,7 +117,7 @@ public class MakeOrderServiceImpl implements MakeOrderService {
                 final int needed = e.getValue() * entry.getValue();
                 tempInventory.setAmount( e.getKey(), currentAmount - needed );
             }
-            amtPaid -= recipe.getPrice() * entry.getValue();
+            orderCost += recipe.getPrice() * entry.getValue();
         }
 
         // check through items
@@ -113,15 +133,21 @@ public class MakeOrderServiceImpl implements MakeOrderService {
             if ( !enoughIngredients( tempInventory, item, entry.getValue() ) ) {
                 throw new IllegalArgumentException( "Insufficient inventory." );
             }
-            amtPaid -= item.getPrice() * entry.getValue();
+            orderCost += item.getPrice() * entry.getValue();
             tempInventory.setAmount( entry.getKey(), tempInventory.getAmount( entry.getKey() ) - entry.getValue() );
         }
-        if ( amtPaid >= 0 ) {
-            inventoryRepository.save( tempInventory );
-            return amtPaid;
+
+        // add tax
+        orderCost *= taxRate;
+        // add tip
+        orderCost += orderCost * tipRate / 100 + flatTip;
+
+        if ( order.getPayment() < orderCost ) {
+            throw new IllegalArgumentException( "Insufficient payment." );
         }
 
-        throw new IllegalArgumentException( "Insufficient payment." );
+        inventoryRepository.save( tempInventory );
+        return order.getPayment() - orderCost; // return change
 
     }
 
@@ -162,6 +188,18 @@ public class MakeOrderServiceImpl implements MakeOrderService {
             }
         }
         return isEnough;
+    }
+    
+    /**
+     * Returns a list of all the recipes
+     *
+     * @return all the orders
+     */
+    @Override
+    public List<OrderDto> getAllOrders () {
+        final List<Order> orders = orderRepository.findAll();
+        return orders.stream().map( ( order ) -> OrderMapper.mapToOrderDto( order) )
+                .collect( Collectors.toList() );
     }
 
 }

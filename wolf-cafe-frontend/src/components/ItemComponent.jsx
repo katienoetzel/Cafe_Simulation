@@ -6,8 +6,9 @@ import { useNavigate, useParams } from 'react-router-dom'
 const TodoComponent = () => {
 
     const [name, setName] = useState('')
-    const [description, setDescription] = useState('')
 	const [price, setPrice] = useState('')
+
+	const [amount, setAmount] = useState('')
     const { id } = useParams()
 
     const navigate = useNavigate()
@@ -17,8 +18,9 @@ const TodoComponent = () => {
             getItemById(id).then((response) => {
                 console.log(response.data)
                 setName(response.data.name)
-                setDescription(response.data.description)
 				setPrice(response.data.price)
+
+				setAmount(response.data.amount)
             }).catch(error => {
                 console.error(error)
             })
@@ -27,7 +29,30 @@ const TodoComponent = () => {
 
     function saveOrUpdateItem(e) {
         e.preventDefault()
-        const item = {name, description, price}
+		
+		if (name === "") {
+			alert("Name cannot be empty.");
+			return;
+		}
+		
+		const parsedPrice = parseFloat(price);
+		   if (isNaN(parsedPrice)) {
+		       alert("Price must be a valid number.");
+		       return;
+		   }
+		let parsedAmount = null;
+
+		   // Validate amount as a positive integer
+		if (!id) {
+			parsedAmount = parseInt(amount);
+			if (isNaN(parsedAmount) || parsedAmount <= 0) {
+				alert("Amount must be a number greater than 0.");
+				return;
+			}
+		}
+		   
+		
+        const item = {name, price, amount}
         console.log(item)
 
         if (id) {
@@ -78,19 +103,6 @@ const TodoComponent = () => {
                         </div>
 
                         <div className='form-group mb-2'>
-                            <label className='form-label'>Item Description:</label>
-                            <input 
-                                type='text'
-                                className='form-control'
-                                placeholder='Enter Item Description'
-                                name='description'
-                                value={description}
-                                onChange={(e) => setDescription(e.target.value)}
-                            >
-                            </input>
-                        </div>
-
-                        <div className='form-group mb-2'>
                             <label className='form-label'>Item Price:</label>
 							<input 
                                 type='text'
@@ -102,6 +114,19 @@ const TodoComponent = () => {
                             >
                             </input>
                         </div>
+						
+						{ !id && ( <div className='form-group mb-2'>
+						                            <label className='form-label'>Item Amount:</label>
+													<input 
+						                                type='text'
+						                                className='form-control'
+						                                placeholder='Enter Item Amount'
+						                                name='amount'
+						                                value={amount}
+						                                onChange={(e) => setAmount(e.target.value)}
+						                            >
+						                            </input>
+						                        </div> )}
 
                         <button type='submit' className='btn btn-success' onClick={(e) => saveOrUpdateItem(e)}>Submit</button>
                     </form>

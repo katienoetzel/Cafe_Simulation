@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { loginAPICall, saveLoggedInUser, storeToken, isAdminUser, isCustomerUser, isStaffUser } from '../services/AuthService'
+import { loginAPICall, saveLoggedInUser, storeToken, isAdminUser, isCustomerUser } from '../services/AuthService'
 import { useNavigate } from 'react-router-dom'
 
 const LoginComponent = () => {
@@ -9,19 +9,18 @@ const LoginComponent = () => {
 
     const navigator = useNavigate()
 	const isCustomer = isCustomerUser()
-	const isStaff = isStaffUser()
 	const isAdmin = isAdminUser()
 
     async function handleLoginForm(e) {
         e.preventDefault()
-
+		localStorage.removeItem('token'); // added by ailene
         const loginObj = {usernameOrEmail, password}
 
         console.log(loginObj)
 
         await loginAPICall(usernameOrEmail, password).then((response) => {
             console.log(response.data)
-
+	
             // const token = 'Basic ' + window.btoa(usernameOrEmail + ':' + password);
             const token = 'Bearer ' + response.data.accessToken
 
@@ -30,11 +29,14 @@ const LoginComponent = () => {
             storeToken(token)
             saveLoggedInUser(usernameOrEmail, role)
 			if (role == "ROLE_CUSTOMER") {
-				navigator('/items')
+				navigator('/makeOrder')
 				
 			}
-			else if (role == "ROLE_STAFF") {
-				navigator('/staff-home')
+			else if (role == "ROLE_CHEF") {
+				navigator('/chef-home')
+			}
+			else if (role == "ROLE_MANAGER") {
+				navigator('/manager-home')
 			}
 			else if (role == "ROLE_ADMIN") {
 				navigator('/admin-home')

@@ -2,29 +2,47 @@ import React, { useEffect, useState } from 'react';
 import { listRecipes } from '../services/RecipesService';
 import { submitOrder } from '../services/MakeOrderService';
 import { getAllItems } from '../services/ItemService';
+import { getTax } from '../services/TaxService';
 import { useNavigate } from 'react-router-dom';
 
 const CustomerMakeOrderComponent = () => {
-	const navigate = useNavigate();
-    const [products, setProducts] = useState([]); 
+    const navigate = useNavigate();
+    const [products, setProducts] = useState([]);
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [quantity, setQuantity] = useState(1);
     const [orderItems, setOrderItems] = useState([]);
     const [amtPaid, setAmtPaid] = useState(0);
-    const [change, setChange] = useState(0);
     const [errors, setErrors] = useState({ general: "" });
     const [orderTotal, setOrderTotal] = useState(0);
+    const [subtotal, setSubtotal] = useState(0);
     const [tipPercentage, setTipPercentage] = useState(15);
     const [customTip, setCustomTip] = useState('');
     const [isCustomTip, setIsCustomTip] = useState(false);
+    const [taxRate, setTaxRate] = useState(0);
 
     useEffect(() => {
         fetchProducts();
+        fetchTaxRate();
     }, []);
 
     useEffect(() => {
+        calculateSubtotal();
+    }, [orderItems]);
+
+    useEffect(() => {
         updateOrderTotal();
-    }, [orderItems, tipPercentage, customTip]);
+    }, [subtotal, tipPercentage, customTip, taxRate]);
+
+    async function fetchTaxRate() {
+        try {
+            const response = await getTax();
+			
+            setTaxRate(response.rate || 0);
+        } catch (error) {
+            console.error("Error fetching tax rate:", error);
+            setErrors({ general: "Failed to load tax rate" });
+        }
+    }
 
     async function fetchProducts() {
         try {
@@ -49,6 +67,13 @@ const CustomerMakeOrderComponent = () => {
             console.error("Error fetching products:", error);
             setErrors({ general: "Failed to load products" });
         }
+    }
+
+    function calculateSubtotal() {
+        const total = orderItems.reduce((sum, item) => {
+            return sum + (item.product.price * item.quantity);
+        }, 0);
+        setSubtotal(total);
     }
 
     function addToOrder() {
@@ -80,15 +105,16 @@ const CustomerMakeOrderComponent = () => {
     }
 
     function updateOrderTotal() {
-        const subtotal = orderItems.reduce((sum, item) => {
-            return sum + (item.product.price * item.quantity);
-        }, 0);
+        let taxAmount = subtotal * (taxRate / 100);
+        let sub = subtotal + taxAmount;
+        let tipAmount = 0;
+        if (isCustomTip) {
+            tipAmount = parseFloat(customTip) || 0;
+        } else {
+            tipAmount = sub * (tipPercentage / 100);
+        }
 
-        const tipAmount = isCustomTip 
-            ? parseFloat(customTip) || 0
-            : subtotal * (tipPercentage / 100);
-
-        setOrderTotal(subtotal + tipAmount);
+        setOrderTotal(sub + tipAmount);
     }
 
     function validateForm() {
@@ -107,52 +133,56 @@ const CustomerMakeOrderComponent = () => {
         return valid;
     }
 
-	async function submitCustomerOrder() {
-	    if (!validateForm()) return;
-	    if (orderItems.length === 0) {
-	        setErrors({ general: "Please add items to your order" });
-	        return;
-	    }
+    async function submitCustomerOrder() {
+        if (!validateForm()) return;
+        if (orderItems.length === 0) {
+            setErrors({ general: "Please add items to your order" });
+            return;
+        }
 
-	    try {
-	        const tipAmount = isCustomTip 
-	            ? parseFloat(customTip) || 0
-	            : orderItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0) * (tipPercentage / 100);
-	        const totalAmount = orderItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0) + tipAmount;
+        try {
+            // Calculate tip amount
+            const tipAmount = isCustomTip 
+                ? parseFloat(customTip) || 0
+                : subtotal * (tipPercentage / 100);
 
-	        // Separate recipes and items
-	        const recipes = {};
-	        const items = {};
+            // Separate recipes and items
+            const recipes = {};
+            const items = {};
 
-	        orderItems.forEach(item => {
-	            if (item.product.type === 'recipe') {
-	                recipes[item.product.name] = item.quantity;
-	            } else {
-	                items[item.product.name] = item.quantity;
-	            }
-	        });
+            orderItems.forEach(item => {
+                if (item.product.type === 'recipe') {
+                    recipes[item.product.name] = item.quantity;
+                } else {
+                    items[item.product.name] = item.quantity;
+                }
+            });
 
-	        const order = {
-	            items: items,
-	            recipes: recipes,
-	            payment: Math.round(totalAmount * 100) // Convert to cents as integer
-	        };
+            // Create order DTO
+            const order = {
+                items: items,
+                recipes: recipes,
+                payment: amtPaid, // Convert to cents
+                tipRate: isCustomTip ? 0 : tipPercentage, // Store as decimal
+                flatTip: isCustomTip ? parseFloat(customTip) || 0 : 0
+            };
 
-	        const response = await submitOrder(order);
-			navigate(`/makeorder/${response.id}`);
-	    } catch (error) {
-	        console.error(error);
-	        const errorsCopy = { ...errors };
-	        if (error.response?.status === 409) {
-	            errorsCopy.general = "Insufficient funds to pay.";
-	        } else if (error.response?.status === 400) {
-	            errorsCopy.general = "Insufficient inventory.";
-	        } else {
-	            errorsCopy.general = "Failed to submit order. Please try again.";
-	        }
-	        setErrors(errorsCopy);
-	    }
-	}
+            const response = await submitOrder(order);
+            navigate(`/makeorder/${response.id}`);
+        } catch (error) {
+            console.error(error);
+            const errorsCopy = { ...errors };
+            if (error.response?.status === 409) {
+                errorsCopy.general = "Insufficient funds to pay.";
+            } else if (error.response?.status === 400) {
+                errorsCopy.general = "Insufficient inventory.";
+            } else {
+                errorsCopy.general = "Failed to submit order. Please try again.";
+            }
+            setErrors(errorsCopy);
+        }
+    }
+
     function handleTipChange(e) {
         if (e.target.value === 'custom') {
             setIsCustomTip(true);
@@ -164,7 +194,7 @@ const CustomerMakeOrderComponent = () => {
 
     return (
         <div className="container">
-            <h2 className="text-center">Create Your Order</h2>
+            <h2 className="text-center">Welcome to WolfCafe!</h2>
             {errors.general && (
                 <div className="alert alert-danger">{errors.general}</div>
             )}
@@ -277,11 +307,24 @@ const CustomerMakeOrderComponent = () => {
                                 <input
                                     type="text"
                                     className="form-control"
-                                    value={`$${orderItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0).toFixed(2)}`}
+                                    value={`$${subtotal.toFixed(2)}`}
                                     readOnly
                                 />
                             </div>
                         </div>
+                        <div className="col-md-6">
+                            <div className="form-group">
+                                <label className="form-label">Tax ({taxRate}%)</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    value={`$${(subtotal * (taxRate / 100)).toFixed(2)}`}
+                                    readOnly
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="row mb-3">
                         <div className="col-md-6">
                             <div className="form-group">
                                 <label className="form-label">Tip</label>
@@ -308,6 +351,17 @@ const CustomerMakeOrderComponent = () => {
                                 )}
                             </div>
                         </div>
+                        <div className="col-md-6">
+                            <div className="form-group">
+                                <label className="form-label">Tip Amount</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    value={`$${(isCustomTip ? parseFloat(customTip) || 0 : subtotal * (tipPercentage / 100)).toFixed(2)}`}
+                                    readOnly
+                                />
+                            </div>
+                        </div>
                     </div>
                     <div className="row mb-3">
                         <div className="col-md-6">
@@ -331,6 +385,19 @@ const CustomerMakeOrderComponent = () => {
                                     className={`form-control ${errors.general ? "is-invalid" : ""}`}
                                     value={amtPaid}
                                     onChange={(e) => setAmtPaid(parseFloat(e.target.value) || 0)}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="row mb-3">
+                        <div className="col-md-6">
+                            <div className="form-group">
+                                <label className="form-label">Change</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    value={`$${Math.max(0, amtPaid - orderTotal).toFixed(2)}`}
+                                    readOnly
                                 />
                             </div>
                         </div>

@@ -121,4 +121,14 @@ public class Inventory {
     public Map<String, Integer> getIngredients () {
         return ingredients;
     }
+
+    /**
+     * Deletes an item from the inventory
+     *
+     * @param itemName
+     */
+    public void removeItem ( final String itemName ) {
+        ingredients.remove( itemName );
+
+    }
 }

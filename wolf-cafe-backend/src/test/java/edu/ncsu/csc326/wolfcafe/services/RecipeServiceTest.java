@@ -27,8 +27,7 @@ import edu.ncsu.csc326.wolfcafe.service.RecipeService;
 /**
  * Tests the RecipeServiceTest class
  *
- * @author Zack Brooks (zobrook2)
- * 		   Katie Noetzel (klnoetze)
+ * @author Zack Brooks (zobrook2) Katie Noetzel (klnoetze)
  */
 @SpringBootTest
 public class RecipeServiceTest {
@@ -58,19 +57,19 @@ public class RecipeServiceTest {
     @Test
     @Transactional
     public void testCreateRecipe () {
-    	final Map<String, Integer> ingredients = new HashMap<String, Integer>();
+        final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 1L, "Mocha", 200, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 1L, "Mocha", 200.0, ingredients );
         final RecipeDto savedRecipe = recipeService.createRecipe( recipeDto );
         assertAll( "Recipe contents", () -> assertTrue( savedRecipe.getId() > 1L ),
                 () -> assertEquals( "Mocha", savedRecipe.getName() ),
-                () -> assertEquals( 200, savedRecipe.getPrice() ) );
+                () -> assertEquals( 200.0, savedRecipe.getPrice() ) );
 
         final RecipeDto retrievedRecipe = recipeService.getRecipeById( savedRecipe.getId() );
         assertAll( "Recipe contents", () -> assertEquals( savedRecipe.getId(), retrievedRecipe.getId() ),
                 () -> assertEquals( "Mocha", retrievedRecipe.getName() ),
-                () -> assertEquals( 200, retrievedRecipe.getPrice() ) );
+                () -> assertEquals( 200.0, retrievedRecipe.getPrice() ) );
     }
 
     /**
@@ -79,10 +78,10 @@ public class RecipeServiceTest {
      */
     @Test
     public void testIsDuplicateName () {
-    	final Map<String, Integer> ingredients = new HashMap<String, Integer>();
+        final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto = new RecipeDto( 0L, "Coffee", 50, ingredients );
+        final RecipeDto recipeDto = new RecipeDto( 0L, "Coffee", 50.0, ingredients );
         final RecipeDto savedRecipe1 = recipeService.createRecipe( recipeDto );
 
         assertEquals( savedRecipe1.getId(), recipeService.getRecipeByName( "Coffee" ).getId() );
@@ -99,19 +98,19 @@ public class RecipeServiceTest {
     @Test
     public void testGetAllRecipes () {
         List<RecipeDto> recipeList = recipeService.getAllRecipes();
-        assertEquals( 0, recipeList.size() );
-    	final Map<String, Integer> ingredients = new HashMap<String, Integer>();
+        assertEquals( 0.0, recipeList.size() );
+        final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto1 = new RecipeDto( 0L, "Coffee", 50, ingredients );
-        final RecipeDto recipeDto2 = new RecipeDto( 1L, "Milk", 50, ingredients );
+        final RecipeDto recipeDto1 = new RecipeDto( 0L, "Coffee", 50.0, ingredients );
+        final RecipeDto recipeDto2 = new RecipeDto( 1L, "Milk", 50.0, ingredients );
         final RecipeDto savedRecipe1 = recipeService.createRecipe( recipeDto1 );
         final RecipeDto savedRecipe2 = recipeService.createRecipe( recipeDto2 );
         recipeList = recipeService.getAllRecipes();
         assertEquals( recipeList.get( 0 ).getId(), savedRecipe1.getId() );
         assertEquals( recipeList.get( 1 ).getId(), savedRecipe2.getId() );
         assertEquals( 2, recipeList.size() );
-        final RecipeDto recipeDto3 = new RecipeDto( 2L, "Mocha", 50, ingredients );
+        final RecipeDto recipeDto3 = new RecipeDto( 2L, "Mocha", 50.0, ingredients );
         final RecipeDto savedRecipe3 = recipeService.createRecipe( recipeDto3 );
         recipeList = recipeService.getAllRecipes();
         assertEquals( recipeList.get( 0 ).getId(), savedRecipe1.getId() );
@@ -126,24 +125,24 @@ public class RecipeServiceTest {
      */
     @Test
     public void testUpdateRecipe () {
-    	final Map<String, Integer> ingredients = new HashMap<String, Integer>();
+        final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto1 = new RecipeDto( 0L, "Coffee", 50, ingredients );
+        final RecipeDto recipeDto1 = new RecipeDto( 0L, "Coffee", 50.0, ingredients );
         final RecipeDto savedRecipe1 = recipeService.createRecipe( recipeDto1 );
-        final RecipeDto recipeDto3 = new RecipeDto( 2L, "Mocha", 50, ingredients );
+        final RecipeDto recipeDto3 = new RecipeDto( 2L, "Mocha", 50.0, ingredients );
 
         final RecipeDto retrievedRecipe = recipeService.getRecipeById( savedRecipe1.getId() );
         assertAll( "Recipe contents", () -> assertEquals( savedRecipe1.getId(), retrievedRecipe.getId() ),
                 () -> assertEquals( "Coffee", retrievedRecipe.getName() ),
-                () -> assertEquals( 50, retrievedRecipe.getPrice() ) );
+                () -> assertEquals( 50.0, retrievedRecipe.getPrice() ) );
 
         recipeService.updateRecipe( savedRecipe1.getId(), recipeDto3 );
 
         final RecipeDto retrievedRecipe2 = recipeService.getRecipeById( savedRecipe1.getId() );
         assertAll( "Recipe contents", () -> assertEquals( savedRecipe1.getId(), retrievedRecipe2.getId() ),
                 () -> assertEquals( "Mocha", retrievedRecipe2.getName() ),
-                () -> assertEquals( 50, retrievedRecipe2.getPrice() ) );
+                () -> assertEquals( 50.0, retrievedRecipe2.getPrice() ) );
     }
 
     /**
@@ -153,12 +152,12 @@ public class RecipeServiceTest {
     @Test
     public void testDeleteRecipe () {
         List<RecipeDto> recipeList = recipeService.getAllRecipes();
-        assertEquals( 0, recipeList.size() );
-    	final Map<String, Integer> ingredients = new HashMap<String, Integer>();
+        assertEquals( 0.0, recipeList.size() );
+        final Map<String, Integer> ingredients = new HashMap<String, Integer>();
         ingredients.put( "spice", 2 );
         ingredients.put( "green tea", 3 );
-        final RecipeDto recipeDto1 = new RecipeDto( 0L, "Coffee", 50, ingredients );
-        final RecipeDto recipeDto2 = new RecipeDto( 1L, "Milk", 50, ingredients);
+        final RecipeDto recipeDto1 = new RecipeDto( 0L, "Coffee", 50.0, ingredients );
+        final RecipeDto recipeDto2 = new RecipeDto( 1L, "Milk", 50.0, ingredients );
         final RecipeDto savedRecipe1 = recipeService.createRecipe( recipeDto1 );
         final RecipeDto savedRecipe2 = recipeService.createRecipe( recipeDto2 );
         recipeList = recipeService.getAllRecipes();
@@ -184,7 +183,7 @@ public class RecipeServiceTest {
 
         recipeService.deleteRecipe( savedRecipe1.getId() );
         recipeList = recipeService.getAllRecipes();
-        assertEquals( 0, recipeList.size() );
+        assertEquals( 0.0, recipeList.size() );
 
     }
 

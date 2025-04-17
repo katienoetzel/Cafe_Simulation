@@ -28,11 +28,14 @@ const CustomerWaitingPage = () => {
                 const response = await pickupOrder(id);
                 
                 // Order is ready
-                if (response.status === 200) {
+				console.log("Response dat:", response);
+				console.log(response.status);
+                if (response >= 0) {
+					console.log("valid");
                     setStatus({
                         state: 'ready',
                         message: 'Your order is ready!',
-                        change: response.data
+						change: response
                     });
                     clearInterval(interval);
                 }
@@ -54,6 +57,14 @@ const CustomerWaitingPage = () => {
                     });
                     clearInterval(interval);
                 }
+				else if (err.response?.status === 402) {
+				                    setStatus({
+				                        state: 'ready',
+				                        message: 'Order could not be completed, please try again. ',
+				                        change: err.response.data
+				                    });
+				                    clearInterval(interval);
+				                }
                 // Other errors
                 else {
                     setStatus({
@@ -92,7 +103,7 @@ const CustomerWaitingPage = () => {
                 <>
                     <p>{status.message}</p>
                     {status.change !== null && (
-                        <p>Your change: ${(status.change / 100).toFixed(2)}</p>
+                        <p>Your change: ${(status.change).toFixed(2)}</p>
                     )}
                 </>
             )}

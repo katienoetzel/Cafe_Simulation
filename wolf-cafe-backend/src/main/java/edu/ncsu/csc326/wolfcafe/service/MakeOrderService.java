@@ -1,5 +1,7 @@
 package edu.ncsu.csc326.wolfcafe.service;
 
+import java.util.List;
+
 import edu.ncsu.csc326.wolfcafe.dto.InventoryDto;
 import edu.ncsu.csc326.wolfcafe.dto.OrderDto;
 
@@ -18,7 +20,7 @@ public interface MakeOrderService {
      *            order to make
      * @return updated inventory
      */
-    int fulfillOrder ( InventoryDto inventoryDto, OrderDto orderDto );
+    double fulfillOrder ( InventoryDto inventoryDto, OrderDto orderDto );
 
     /**
      * Customer can pick up their order.
@@ -30,5 +32,12 @@ public interface MakeOrderService {
      *             if order with id does not exist
      */
     OrderDto pickupOrder ( Long orderId );
+
+	/**
+	 * Returns a list of all the orders
+	 *
+	 * @return all the orders
+	 */
+	List<OrderDto> getAllOrders();
 
 }

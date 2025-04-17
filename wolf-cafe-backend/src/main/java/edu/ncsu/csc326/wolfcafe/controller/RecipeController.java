@@ -70,7 +70,7 @@ public class RecipeController {
      *         the inventory, or an error if it could not be
      */
     @PostMapping
-    @PreAuthorize ( "hasRole('STAFF')" )
+    @PreAuthorize ( "hasRole('CHEF')" )
     public ResponseEntity<RecipeDto> createRecipe ( @RequestBody final RecipeDto recipeDto ) {
         if ( recipeService.getAllRecipes().size() >= 3 ) {
             return new ResponseEntity<>( recipeDto, HttpStatus.INSUFFICIENT_STORAGE );
@@ -94,7 +94,7 @@ public class RecipeController {
      *         or an error if it could not be
      */
     @PutMapping ( "{name}" )
-    @PreAuthorize ( "hasRole('STAFF')" )
+    @PreAuthorize ( "hasRole('CHEF')" )
     public ResponseEntity<RecipeDto> editRecipe ( @PathVariable ( "name" ) final String name,
             @RequestBody final RecipeDto recipeDto ) {
         if ( ! ( recipeService.isDuplicateName( recipeDto.getName() ) ) ) {
@@ -124,7 +124,7 @@ public class RecipeController {
      *         does not exist
      */
     @DeleteMapping ( "{id}" )
-    @PreAuthorize ( "hasRole('STAFF')" )
+    @PreAuthorize ( "hasRole('CHEF')" )
     public ResponseEntity<String> deleteRecipe ( @PathVariable ( "id" ) final Long recipeId ) {
         recipeService.deleteRecipe( recipeId );
         return ResponseEntity.ok( "Recipe deleted successfully." );

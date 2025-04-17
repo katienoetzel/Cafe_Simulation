@@ -28,6 +28,8 @@ public class Item {
     @Column ( nullable = false, unique = true )
     private String  name;
     @Column ( nullable = false )
-    private Integer price;
+    private Double  price;
+    @Column ( nullable = false )
+    private Integer amount;
 
 }

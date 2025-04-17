@@ -110,4 +110,15 @@ public class InventoryDto {
         return ingredients;
     }
 
+    /**
+     * Deletes an item from the inventory
+     *
+     * @param itemName
+     *            name of item to remove
+     */
+    public void removeItem ( final String itemName ) {
+        ingredients.remove( itemName );
+
+    }
+
 }
