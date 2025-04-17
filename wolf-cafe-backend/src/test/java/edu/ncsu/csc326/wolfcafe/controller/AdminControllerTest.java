@@ -1,0 +1,171 @@
+/**
+ * 
+ */
+package edu.ncsu.csc326.wolfcafe.controller;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.Optional;
+
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.transaction.annotation.Transactional;
+
+import edu.ncsu.csc326.wolfcafe.TestUtils;
+import edu.ncsu.csc326.wolfcafe.config.Roles.UserRoles;
+import edu.ncsu.csc326.wolfcafe.dto.RegisterDto;
+import edu.ncsu.csc326.wolfcafe.dto.UserDto;
+import edu.ncsu.csc326.wolfcafe.entity.User;
+import edu.ncsu.csc326.wolfcafe.repository.UserRepository;
+
+/**
+ * Tests for AdminController.
+ */
+@SpringBootTest
+@AutoConfigureMockMvc
+class AdminControllerTest {
+	
+	@Value ( "${app.admin-user-password}" )
+    private String  adminUserPassword;
+
+    @Autowired
+    private MockMvc mvc;
+    
+    @Autowired
+    private UserRepository userRepository;
+
+   
+
+	/**
+	 * Test method for {@link edu.ncsu.csc326.wolfcafe.controller.AdminController#createStaff(edu.ncsu.csc326.wolfcafe.dto.RegisterDto)}.
+	 */
+    @Test
+	@Transactional
+	@WithMockUser(username = "admin", roles = "ADMIN")
+    void testCreateStaff() throws Exception {
+        RegisterDto newStaff = new RegisterDto("Test Staff", "staffuser", "staff@ex.com", "pass", UserRoles.ROLE_STAFF);
+
+        mvc.perform(post("/api/admin/staff")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(TestUtils.asJsonString(newStaff)))
+                .andExpect(status().isCreated())
+                .andExpect(content().string("User registered successfully."));
+    }
+
+	/**
+	 * Test method for {@link edu.ncsu.csc326.wolfcafe.controller.AdminController#getStaff()}.
+	 * @throws Exception 
+	 */
+    @Test
+    @Transactional
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void testGetStaff() throws Exception {
+        RegisterDto registerDto = new RegisterDto("Staff Member", "staff2", "staff2@ex.com", "pass", UserRoles.ROLE_STAFF);
+
+        mvc.perform(post("/api/admin/staff")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(TestUtils.asJsonString(registerDto)))
+                .andExpect(status().isCreated());
+
+        mvc.perform(get("/api/admin/staff"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andReturn();
+        
+ 
+    }
+
+	/**
+	 * Test method for {@link edu.ncsu.csc326.wolfcafe.controller.AdminController#getCustomers()}.
+	 */
+    @Test
+    @Transactional
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void testGetCustomers() throws Exception {
+        RegisterDto registerDto = new RegisterDto("Customer", "cust1", "cust1@ex.com", "pass", UserRoles.ROLE_CUSTOMER);
+
+        mvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(TestUtils.asJsonString(registerDto)))
+                .andExpect(status().isCreated());
+
+        mvc.perform(get("/api/admin/customers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+    }
+
+	/**
+	 * Test method for {@link edu.ncsu.csc326.wolfcafe.controller.AdminController#editUser(edu.ncsu.csc326.wolfcafe.dto.UserDto)}.
+	 */
+    @Test
+    @Transactional
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void testEditUser() throws Exception {
+        RegisterDto registerDto = new RegisterDto("Old Name", "edituser", "edit@example.com", "pass", UserRoles.ROLE_STAFF);
+
+        mvc.perform(post("/api/admin/staff")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(TestUtils.asJsonString(registerDto)))
+                .andExpect(status().isCreated());
+
+        // Get the created user directly from DB
+        User user = userRepository.findByUsername("edituser")
+                .orElseThrow(() -> new AssertionError("User not found in repository"));
+
+        // Create UserDto for update
+        UserDto updatedUser = new UserDto();
+        updatedUser.setId(user.getId());
+        updatedUser.setUsername(user.getUsername());
+        updatedUser.setName("New Name");
+        updatedUser.setEmail(user.getEmail());
+        updatedUser.setPassword("pass"); 
+
+        mvc.perform(put("/api/admin/user")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(TestUtils.asJsonString(updatedUser)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("New Name"));
+    }
+
+	/**
+	 * Test method for {@link edu.ncsu.csc326.wolfcafe.controller.AdminController#deleteUser(java.lang.Long)}.
+	 */
+    @Test
+    @Transactional
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void testDeleteUser() throws Exception {
+    	RegisterDto registerDto = new RegisterDto("user name", "deleteuser", "deleteuser@ex.com", "pass", UserRoles.ROLE_STAFF);
+
+        mvc.perform(post("/api/admin/staff")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(TestUtils.asJsonString(registerDto)))
+                .andExpect(status().isCreated());
+
+        User user = userRepository.findByUsername("deleteuser")
+                .orElseThrow(() -> new AssertionError("User not found in repository"));
+
+        mvc.perform(delete("/api/admin/user/{id}", user.getId()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("User deleted successfully."));
+
+        Optional<User> deletedUser = userRepository.findById(user.getId());
+        assertFalse(deletedUser.isPresent(), "User should be deleted");
+    }
+
+
+}
