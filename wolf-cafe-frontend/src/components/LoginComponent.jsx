@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { loginAPICall, saveLoggedInUser, storeToken, isAdminUser, isCustomerUser, isStaffUser } from '../services/AuthService'
+import { loginAPICall, saveLoggedInUser, storeToken, isAdminUser, isCustomerUser } from '../services/AuthService'
 import { useNavigate } from 'react-router-dom'
 
 const LoginComponent = () => {
@@ -9,7 +9,6 @@ const LoginComponent = () => {
 
     const navigator = useNavigate()
 	const isCustomer = isCustomerUser()
-	const isStaff = isStaffUser()
 	const isAdmin = isAdminUser()
 
     async function handleLoginForm(e) {
@@ -30,11 +29,14 @@ const LoginComponent = () => {
             storeToken(token)
             saveLoggedInUser(usernameOrEmail, role)
 			if (role == "ROLE_CUSTOMER") {
-				navigator('/items')
+				navigator('/makeOrder')
 				
 			}
-			else if (role == "ROLE_STAFF") {
-				navigator('/staff-home')
+			else if (role == "ROLE_CHEF") {
+				navigator('/chef-home')
+			}
+			else if (role == "ROLE_MANAGER") {
+				navigator('/manager-home')
 			}
 			else if (role == "ROLE_ADMIN") {
 				navigator('/admin-home')

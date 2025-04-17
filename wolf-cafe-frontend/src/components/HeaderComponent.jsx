@@ -1,85 +1,84 @@
-import React from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
-import { isUserLoggedIn, logout } from '../services/AuthService'
+import { isAdminUser, isChefUser, isCustomerUser, isManagerUser, isUserLoggedIn, logout } from '../services/AuthService'
 
 const HeaderComponent = () => {
-	
+
 	const isAuth = isUserLoggedIn()
 
+	const [role, setRole] = useState("")
+
+	const [home, setHome] = useState("")
+
+	useEffect(() => {
+		let roleTemp = sessionStorage.getItem("role")
+		if (roleTemp == "ROLE_ADMIN") {
+			setHome("/admin-home")
+			setRole("Admin")
+		}
+		else if (roleTemp == "ROLE_CHEF") {
+			setHome("/chef-home")
+			setRole("Chef")
+		}
+		else if (roleTemp == "ROLE_MANAGER") {
+			setHome("/manager-home")
+			setRole("Manager")
+		}
+		else if (roleTemp == "ROLE_CUSTOMER") {
+			setHome("/makeOrder")
+			setRole("Customer")
+		}
+		else {
+			navigator('/login')
+		}
+	}, [])
+
 	function handleLogout() {
-	    logout()
-	    navigator('/login')
+		logout()
+		setRole("")
+		navigator('/login')
 	}
 
-    const navigator = useNavigate()
+	const navigator = useNavigate()
 
-  return (
-    <div>
-        <header>
-            <nav className='navbar navbar-expand-md navbar-dark bg-dark'>
-                <div>
-                    <a href='http://localhost:3000' className='navbar-brand'>
-                        WolfCafe
-                    </a>
-                </div>
-                <div className='collapse navbar-collapse'>
+	return (
+		<div>
+			<header>
+				<nav className='navbar navbar-expand-md navbar-dark bg-dark'>
+					<div>
+						<a href={home} className='navbar-brand'>
+							WolfCafe
+						</a>
+					</div>
+					<div className='collapse navbar-collapse' style={{ color: "white" }}>
+						{role}
+					</div>
 					<ul className='navbar-nav'>
-					{
-						isAuth &&
-						<li className='nav-item'>
-							<NavLink to='/items' className='nav-link'>Items</NavLink>
-						</li>
-						
-					}
-					{
-						isAuth &&
-						<li className='nav-item'>
-							<NavLink to='/makeorder' className='nav-link'>Order</NavLink>
-						</li>
-					}
-					{
-												<li className='nav-item'>
-													<NavLink to='/fulfillOrder' className='nav-link'>Fulfill</NavLink>
-												</li>
-					}
-					
-					<li className="nav-item">
-					  <NavLink className="nav-link" to="/inventory">Inventory</NavLink>
-					</li>
-					<li className="nav-item">
-					  <NavLink className="nav-link" to="/recipes">Recipes</NavLink>
-					</li>
-					<li className="nav-item"> {/*adding an add ingredient page */}
-						<NavLink className="nav-link" to="/add-ingredient">Add Ingredient</NavLink>
-					</li>
+						{
+							!isAuth &&
+							<li className='nav-item'>
+								<NavLink to='/register' className='nav-link'>Register</NavLink>
+							</li>
+						}
+						{
+							!isAuth &&
+							<li className='nav-item'>
+								<NavLink to='/login' className='nav-link'>Login</NavLink>
+							</li>
+						}
+						{
+							isAuth &&
+							<li className='nav-item'>
+								<NavLink to='/login' className='nav-link' onClick={handleLogout}>Logout</NavLink>
+							</li>
+						}
+
 					</ul>
-				</div>
-				<ul className='navbar-nav'>
-                    {
-                        !isAuth && 
-                        <li className='nav-item'>
-                            <NavLink to='/register' className='nav-link'>Register</NavLink>
-                        </li>
-                    }
-                    {
-                        !isAuth &&
-                        <li className='nav-item'>
-                            <NavLink to='/login' className='nav-link'>Login</NavLink>
-                        </li>
-                    } 
-                    {
-                        isAuth &&
-                        <li className='nav-item'>
-                            <NavLink to='/login' className='nav-link' onClick={handleLogout}>Logout</NavLink>
-                        </li>
-                    }
-					
-                </ul>
-            </nav>
-        </header>
-    </div>
-  )
+				</nav>
+			</header>
+		</div>
+	)
 }
 
 export default HeaderComponent

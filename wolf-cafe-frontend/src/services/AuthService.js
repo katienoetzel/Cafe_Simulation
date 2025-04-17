@@ -38,9 +38,13 @@ export const isAdminUser = () => {
     return role != null && role == 'ROLE_ADMIN';
 }
 
-export const isStaffUser = () => {
+export const isChefUser = () => {
     let role = sessionStorage.getItem('role')
-    return role != null && role == 'ROLE_STAFF';
+    return role != null && role == 'ROLE_CHEF';
+}
+export const isManagerUser = () => {
+    let role = sessionStorage.getItem('role')
+    return role != null && role == 'ROLE_MANAGER';
 }
 
 export const isCustomerUser = () => {
