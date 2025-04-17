@@ -9,8 +9,11 @@ const ManagerHomeComponent = () => {
 		if (pageNumber == 1) {
 			navigator('/inventory')
 		}
-		else {
+		else if(pageNumber == 2){
 			navigator('/items')
+		}
+		else {
+			navigator('/add-ingredient')
 		}
   	};
 
@@ -29,6 +32,9 @@ const ManagerHomeComponent = () => {
 			    <button style={styles.button} onClick={() => handleButtonClick(2)}>
 			          Items
 			    </button>
+				<button style={styles.button} onClick={() => handleButtonClick(3)}>
+							          Ingredients
+							    </button>
 			</div>
 	      </div>
 		  </div>
