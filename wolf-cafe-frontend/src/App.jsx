@@ -13,64 +13,105 @@ import AddStaffComponent from './components/AddStaffComponent'
 import ModifyCustomersComponent from './components/ModifyCustomersComponent'
 import ModifyStaffComponent from './components/ModifyStaffComponent'
 import TaxRateComponent from './components/TaxRateComponent'
-
 import CustomerMakeOrderComponent from './components/CustomerMakeOrderComponent'
-
-import { isUserLoggedIn } from './services/AuthService'
+import { 
+  isUserLoggedIn, 
+  isAdminUser as checkAdmin, 
+  isChefUser as checkChef, 
+  isManagerUser as checkManager, 
+  isCustomerUser as checkCustomer 
+} from './services/AuthService'
 import ListRecipesComponent from './components/ListRecipesComponent'
 import ListOrderComponent from './components/ListOrderComponent'
 import ListOrderHistoryComponent from './components/ListOrderHistoryComponent'
 import EditRecipeComponent from './components/EditRecipeComponent'
 import RecipeComponent from './components/RecipeComponent'
-import InventoryComponent from './components/InventoryComponent' // Make sure this component exists
-import AddIngredientComponent from './components/IngredientsComponent' // Make sure this component exists
+import InventoryComponent from './components/InventoryComponent'
+import AddIngredientComponent from './components/IngredientsComponent'
 import CustomerWaitingPage from './components/CustomerWaitPage';
 
 function App() {
-
-  function AuthenticatedRoute({children}) {
-    const isAuth = isUserLoggedIn()
-	if (isAuth) {
-	  return children
-	}
-	return <Navigate to='/' />
+  
+  function AdminRoute({ children }) {
+    const isAuth = isUserLoggedIn();
+    const isAdmin = checkAdmin();
+    
+    if (isAuth && isAdmin) {
+      return children;
+    }
+    return <Navigate to="/" />;
   }
+
+  function ChefRoute({ children }) {
+    const isAuth = isUserLoggedIn();
+    const isChef = checkChef();
+    
+    if (isAuth && isChef) {
+      return children;
+    }
+    return <Navigate to="/" />;
+  }
+
+  function ManagerRoute({ children }) {
+    const isAuth = isUserLoggedIn();
+    const isManager = checkManager();
+    
+    if (isAuth && isManager) {
+      return children;
+    }
+    return <Navigate to="/" />;
+  }
+
+  function CustomerRoute({ children }) {
+    const isAuth = isUserLoggedIn();
+    const isCustomer = checkCustomer();
+    
+    if (isAuth && isCustomer) {
+      return children;
+    }
+    return <Navigate to="/" />;
+  }
+
 
   return (
     <>
       <BrowserRouter>
-	  <HeaderComponent />
-	  <Routes>
-	  	<Route path='/' element={<LoginComponent />}></Route>
-		<Route path='/register' element={<RegisterComponent />}></Route>
-		<Route path='/login' element={<LoginComponent />}></Route>
-		
-		<Route path='/items' element={<AuthenticatedRoute><ListItemsComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/admin-home' element={<AuthenticatedRoute><AdminHomeComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/chef-home' element={<AuthenticatedRoute><ChefHomeComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/manager-home' element={<AuthenticatedRoute><ManagerHomeComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/add-item' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/update-item/:id' element={<AuthenticatedRoute><ItemComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/fulfillOrder' element={<AuthenticatedRoute><ListOrderComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/orderHistory' element={<AuthenticatedRoute><ListOrderHistoryComponent/></AuthenticatedRoute>}></Route>
-		
-		<Route path='/modify-customers' element={<AuthenticatedRoute><ModifyCustomersComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/add-staff' element={<AuthenticatedRoute><AddStaffComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/modify-staff' element={<AuthenticatedRoute><ModifyStaffComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/tax' element={<AuthenticatedRoute><TaxRateComponent /></AuthenticatedRoute>}></Route>
+        <HeaderComponent />
+        <Routes>
+          {/* Public routes */}
+          <Route path='/' element={<LoginComponent />}></Route>
+          <Route path='/register' element={<RegisterComponent />}></Route>
+          <Route path='/login' element={<LoginComponent />}></Route>
+          
+          {/* Admin-only routes */}
+          <Route path='/admin-home' element={<AdminRoute><AdminHomeComponent /></AdminRoute>}></Route>
+          <Route path='/add-staff' element={<AdminRoute><AddStaffComponent /></AdminRoute>}></Route>
+          <Route path='/modify-staff' element={<AdminRoute><ModifyStaffComponent /></AdminRoute>}></Route>
+          <Route path='/modify-customers' element={<AdminRoute><ModifyCustomersComponent /></AdminRoute>}></Route>
+          <Route path='/tax' element={<AdminRoute><TaxRateComponent /></AdminRoute>}></Route>
 
-		<Route path='/fulfillOrder' element={<ListOrderComponent />}></Route>
-		<Route path='/makeOrder/:id' element={<CustomerWaitingPage />}></Route>
-		<Route path='/makeOrder' element={<AuthenticatedRoute><CustomerMakeOrderComponent /></AuthenticatedRoute>}></Route>
-		<Route path='/recipes' element = { <ListRecipesComponent /> }></Route>
-		<Route path='/add-recipe' element = { <RecipeComponent /> }></Route>
-		<Route path='/inventory' element = { <InventoryComponent /> }></Route>
-		<Route path='/add-ingredient' element = { <AddIngredientComponent />}></Route>
-		<Route path='/edit-recipe/:incomingName' element = { <EditRecipeComponent /> }></Route>
+          {/* Manager-only routes */}
+          <Route path='/manager-home' element={<ManagerRoute><ManagerHomeComponent /></ManagerRoute>}></Route>
+          <Route path='/items' element={<ManagerRoute><ListItemsComponent /></ManagerRoute>}></Route>
+          <Route path='/add-item' element={<ManagerRoute><ItemComponent /></ManagerRoute>}></Route>
+          <Route path='/update-item/:id' element={<ManagerRoute><ItemComponent /></ManagerRoute>}></Route>
+          <Route path='/orderHistory' element={<ManagerRoute><ListOrderHistoryComponent /></ManagerRoute>}></Route>
+          <Route path='/inventory' element={<ManagerRoute><InventoryComponent /></ManagerRoute>}></Route>
+          <Route path='/add-ingredient' element={<ManagerRoute><AddIngredientComponent /></ManagerRoute>}></Route>
 
-	  </Routes>
-	  <FooterComponent />
-	  </BrowserRouter>
+          {/* Chef-only routes */}
+          <Route path='/chef-home' element={<ChefRoute><ChefHomeComponent /></ChefRoute>}></Route>
+          <Route path='/fulfillOrder' element={<ChefRoute><ListOrderComponent /></ChefRoute>}></Route>
+          <Route path='/recipes' element={<ChefRoute><ListRecipesComponent /></ChefRoute>}></Route>
+          <Route path='/add-recipe' element={<ChefRoute><RecipeComponent /></ChefRoute>}></Route>
+          <Route path='/edit-recipe/:incomingName' element={<ChefRoute><EditRecipeComponent /></ChefRoute>}></Route>
+
+          {/* Customer-only routes */}
+          <Route path='/makeOrder' element={<CustomerRoute><CustomerMakeOrderComponent /></CustomerRoute>}></Route>
+          <Route path='/makeOrder/:id' element={<CustomerRoute><CustomerWaitingPage /></CustomerRoute>}></Route>
+        </Routes>
+        <FooterComponent />
+      </BrowserRouter>
     </>
   )
 }
