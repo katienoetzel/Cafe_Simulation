@@ -1,5 +1,7 @@
 package edu.ncsu.csc326.wolfcafe.controller;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -21,6 +23,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
 import edu.ncsu.csc326.wolfcafe.service.ItemService;
+import jakarta.transaction.Transactional;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -60,6 +63,23 @@ public class ItemControllerTest {
                 .andExpect( jsonPath( "$.id", Matchers.equalTo( 57 ) ) )
                 .andExpect( jsonPath( "$.name", Matchers.equalTo( ITEM_NAME ) ) )
                 .andExpect( jsonPath( "$.price", Matchers.equalTo( ITEM_PRICE ) ) );
+    }
+
+    @Test
+    @Transactional
+    @WithMockUser ( username = "staff", roles = "MANAGER" )
+    public void testDeleteItem () throws Exception {
+        final ItemDto itemDto = new ItemDto();
+        itemDto.setName( ITEM_NAME );
+        itemDto.setPrice( ITEM_PRICE );
+        Mockito.when( itemService.addItem( ArgumentMatchers.any() ) ).thenReturn( itemDto );
+        // Set id for the response
+        itemDto.setId( 57L );
+        final String responseTwo = mvc.perform( delete( API_PATH + "/{id}", 57L ) ).andExpect( status().isOk() )
+                .andReturn().getResponse().getContentAsString();
+
+        assertTrue( responseTwo.contains( "Item deleted successfully" ) );
+
     }
 
     @Test
