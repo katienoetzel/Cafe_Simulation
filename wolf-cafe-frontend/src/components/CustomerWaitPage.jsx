@@ -11,6 +11,7 @@ const CustomerWaitingPage = () => {
         change: null
     });
     const [time, setTime] = useState(0);
+	const [buttonMessage, setButtonMessage] =  useState("Return Home");
 
     useEffect(() => {
         if (!id) {
@@ -37,6 +38,7 @@ const CustomerWaitingPage = () => {
                         message: 'Your order is ready!',
 						change: response
                     });
+					setButtonMessage("Pickup Order")
                     clearInterval(interval);
                 }
             } catch (err) {
@@ -120,8 +122,8 @@ const CustomerWaitingPage = () => {
                 <p style={{ color: 'red' }}>{status.message}</p>
             )}
 
-            <button onClick={() => navigate('/')}>
-                Return Home
+            <button onClick={() => navigate('/makeOrder')}>
+                {buttonMessage}
             </button>
         </div>
     );
