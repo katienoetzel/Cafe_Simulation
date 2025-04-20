@@ -29,6 +29,7 @@ import edu.ncsu.csc326.wolfcafe.config.Roles.UserRoles;
 import edu.ncsu.csc326.wolfcafe.dto.RegisterDto;
 import edu.ncsu.csc326.wolfcafe.dto.UserDto;
 import edu.ncsu.csc326.wolfcafe.entity.User;
+import edu.ncsu.csc326.wolfcafe.mapper.UserMapper;
 import edu.ncsu.csc326.wolfcafe.repository.UserRepository;
 
 /**
@@ -129,7 +130,7 @@ class AdminControllerTest {
         updatedUser.setPassword( "pass" );
 
         mvc.perform( put( "/api/admin/user" ).contentType( MediaType.APPLICATION_JSON )
-                .content( TestUtils.asJsonString( updatedUser ) ) ).andExpect( status().isOk() )
+                .content( TestUtils.asJsonString( UserMapper.mapToUser( updatedUser ) ) ) ).andExpect( status().isOk() )
                 .andExpect( jsonPath( "$.name" ).value( "New Name" ) );
     }
 
