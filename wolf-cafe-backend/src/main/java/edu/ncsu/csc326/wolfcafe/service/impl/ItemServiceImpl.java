@@ -1,6 +1,7 @@
 package edu.ncsu.csc326.wolfcafe.service.impl;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
@@ -110,10 +111,10 @@ public class ItemServiceImpl implements ItemService {
         final List<Inventory> inventory = inventoryRepository.findAll();
         if ( inventory.size() > 0 ) {
             final Inventory inventoryRetreived = inventory.get( 0 );
-            inventoryRetreived.setAmount( item.getName(), item.getAmount() );
-            if ( !oldName.equals( item.getName() ) ) {
-                inventoryRetreived.removeItem( oldName );
-            }
+            inventoryRetreived.removeItem( oldName );
+            final Map<String, Integer> items = inventoryRetreived.getIngredients();
+            items.put( item.getName(), item.getAmount() );
+            inventoryRetreived.setIngredients( items );
             inventoryService.updateInventory( InventoryMapper.mapToInventoryDto( inventoryRetreived ) );
         }
         return modelMapper.map( updatedItem, ItemDto.class );
