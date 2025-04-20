@@ -5,7 +5,7 @@ import { createStaff } from '../services/ModifyStaffService'
 
 const AddStaffComponent = () => {
 	//error text
-	    const [errors, setErrors] = useState("")
+	const [errors, setErrors] = useState("")
 	const navigate = useNavigate();
 	const [formData, setFormData] = useState({
 		name: '',
@@ -27,19 +27,19 @@ const AddStaffComponent = () => {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		setIsSubmitting(true);
-		const role = "ROLE_CHEF"
+		let role = ""
 		const name = formData.name
 		const username = formData.username
 		const email = formData.email
 		const password = formData.password
 		if (formData.role == "Chef") {
-			role = "ROLE_CHEF"
+			role = "ROLE_CHEF";
 		}
 		else if (formData.role == "Manager") {
-			role = "ROLE_MANAGER"
+			role = "ROLE_MANAGER";
 		}
 		else {
-			console.error("role must be Manager or Chef")
+			console.error("Role must be Manager or Chef")
 			setErrors("Role must be Manager or Chef")
 			return
 		}
@@ -50,6 +50,7 @@ const AddStaffComponent = () => {
 			navigate('/modify-staff')
 		}).catch(error => {
 			console.error(error)
+			setIsSubmitting(false)
 			setErrors("This staff member already exists")
 		})
 
@@ -76,12 +77,12 @@ const AddStaffComponent = () => {
 				</div>
 
 				<div style={styles.formGroup}>
-					<label htmlFor="position" style={styles.label}>Position (Manager or Chef):</label>
+					<label htmlFor="username" style={styles.label}>Username:</label>
 					<input
 						type="text"
-						id="position"
-						name="position"
-						value={formData.position}
+						id="username"
+						name="username"
+						value={formData.username}
 						onChange={handleInputChange}
 						style={styles.input}
 						required
@@ -113,6 +114,18 @@ const AddStaffComponent = () => {
 						required
 					/>
 				</div>
+				<div style={styles.formGroup}>
+					<label htmlFor="role" style={styles.label}>Position (Chef or Manager):</label>
+					<input
+						type="text"
+						id="role"
+						name="role"
+						value={formData.role}
+						onChange={handleInputChange}
+						style={styles.input}
+						required
+					/>
+				</div>
 
 				<button
 					type="submit"
@@ -122,8 +135,8 @@ const AddStaffComponent = () => {
 					{isSubmitting ? 'Adding...' : 'Add Staff'}
 				</button>
 				<div className="text-danger mb-2">
-									{<div>{errors}</div>}
-								</div>
+					{<div>{errors}</div>}
+				</div>
 			</form>
 		</div>
 	);

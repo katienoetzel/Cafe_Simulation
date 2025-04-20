@@ -1,188 +1,222 @@
-import React, { useState } from 'react';
+import React from 'react'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom';
+import { getCustomers, deleteUser, editUser } from '../services/ModifyStaffService'
 
-function ModifyCustomersComponent() {
-  // Initial customer data
-  const initialCustomers = [
-    { id: 1, name: 'John Johnson', username: 'johnjohnson', email: 'john@mail.com', password: 'password123' },
-    { id: 2, name: 'Rick Sanchez', username: 'sanchez', email: 'sanchez@mail.com', password: 'picklerick123' }
-  ];
+const ModifyCustomersComponent = () => {
+	const navigate = useNavigate();
+	const [customers, setCustomers] = useState([])
+	const [editingId, setEditingId] = useState(null);
+	//error text
+	const [errors, setErrors] = useState("")
+	const [finalId, setFinalId] = useState(0)
+	const [editFormData, setEditFormData] = useState({
+		name: '',
+		username: '',
+		email: '',
+		password: ''
+	});
 
-  const [customers, setCustomers] = useState(initialCustomers);
-  const [editingId, setEditingId] = useState(null);
-  const [editFormData, setEditFormData] = useState({
-    name: '',
-    username: '',
-    email: '',
-    password: ''
-  });
+	useEffect(() => {
+		listCustomers()
+	}, [])
 
-  // Handle edit button click
-  const handleEditClick = (customer) => {
-    setEditingId(customer.id);
-    setEditFormData({
-      name: customer.name,
-      username: customer.username,
-      email: customer.email,
-      password: customer.password
-    });
-  };
+	function listCustomers() {
+		getCustomers().then((response) => {
+			setCustomers(response.data),
+				console.log(response.data)
+		}).catch(error => {
+			console.error(error)
+		})
 
-  // Handle form input changes
-  const handleEditFormChange = (e) => {
-    const { name, value } = e.target;
-    setEditFormData({
-      ...editFormData,
-      [name]: value
-    });
-  };
+	}
 
-  // Save edited customer
-  const handleSaveClick = () => {
-    const updatedCustomers = customers.map(customer => {
-      if (customer.id === editingId) {
-        return { ...customer, ...editFormData };
-      }
-      return customer;
-    });
 
-    setCustomers(updatedCustomers);
-    setEditingId(null);
-  };
 
-  // Cancel editing
-  const handleCancelClick = () => {
-    setEditingId(null);
-  };
+	const handleEditClick = (customer) => {
+		setEditingId(customer.id);
+		setEditFormData({
+			name: customer.name,
+			username: customer.username,
+			email: customer.email,
+			password: customer.password
+		});
+		setFinalId(customer.id)
+	};
 
-  // Delete a customer
-  const handleDeleteClick = (customerId) => {
-    const updatedCustomers = customers.filter(customer => customer.id !== customerId);
-    setCustomers(updatedCustomers);
-  };
+	const handleEditFormChange = (e) => {
+		const { name, value } = e.target;
+		setEditFormData({
+			...editFormData,
+			[name]: value
+		})
 
-  // Style objects
-  const containerStyle = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    width: '100%'
-  };
+	};
 
-  const tableStyle = {
-    borderCollapse: 'collapse',
-    width: '80%',
-    margin: '20px 0',
-    boxShadow: '0 0 10px rgba(0, 0, 0, 0.1)'
-  };
+	const handleSaveClick = () => {
+		const updatedCustomer = {
+			id: finalId,
+			name: editFormData.name,
+			username: editFormData.username,
+			email: editFormData.email,
+			password: editFormData.password,
+			roles: [{id: 4, name: "ROLE_CUSTOMER"}]
+		}
+		console.log(updatedCustomer)
+		editUser(updatedCustomer).then((response) => {
+			console.log(response.data)
+		}).catch(error => {
+			console.error(error)
+		})
+		setEditingId(null);
+		location.reload();
+	};
 
-  const thStyle = {
-    backgroundColor: '#f2f2f2',
-    padding: '12px',
-    textAlign: 'left',
-    borderBottom: '1px solid #ddd'
-  };
+	const handleDeleteClick = () => {
+		deleteUser(editingId)
+		location.reload()
+		setEditingId(null);
+	};
 
-  const tdStyle = {
-    padding: '10px',
-    borderBottom: '1px solid #ddd',
-	gap: '5px',  // Adds vertical spacing between buttons
-	alignItems: 'flex-start', // Aligns buttons to the left
-  };
-  const verticalButtonGroup = {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '5px',  // Adds vertical spacing between buttons
-      alignItems: 'flex-start', // Aligns buttons to the left
-    };
+	return (
+		<div style={styles.container}>
+			<h1 style={styles.title}>Modify Customers</h1>
 
-  const buttonStyle = {
-	backgroundColor: '#4285f4',
-	color: 'white',
-	border: 'none',
-	padding: '4px 8px',
-	width:'60px',
-	borderRadius: '4px',
-	cursor: 'pointer',
-	transition: 'background-color 0.3s'
-  };
+			<table style={styles.table}>
+				<thead>
+					<tr>
+						<th style={styles.th}>Name</th>
+						<th style={styles.th}>Username</th>
+						<th style={styles.th}>Email</th>
+						<th style={styles.th}>Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					{customers.map((customer) => (
+						<tr key={customer.id}>
+							{editingId === customer.id ? (
+								<>
+									<td style={styles.td}>
+										<input
+											type="text"
+											name="name"
+											value={editFormData.name}
+											onChange={handleEditFormChange}
+											style={styles.input}
+										/>
+									</td>
+									<td style={styles.td}>
+										<input
+											type="text"
+											name="username"
+											value={editFormData.username}
+											onChange={handleEditFormChange}
+											style={styles.input}
+										/>
+									</td>
+									<td style={styles.td}>
+										<input
+											type="text"
+											name="email"
+											value={editFormData.email}
+											onChange={handleEditFormChange}
+											style={styles.input}
+										/>
+									</td>
+									<td style={styles.td}>
+										<div style={styles.verticalButtonGroup}>
+											<button onClick={handleSaveClick} style={styles.actionButton}>
+												Save
+											</button>
+											<button onClick={handleDeleteClick} style={{ ...styles.actionButton }}>
+												Delete
+											</button>
+										</div>
+									</td>
+								</>
+							) : (
+								<>
 
-  return (
-    <div style={containerStyle}>
-      <h1>Modify Customers</h1>
-      <table style={tableStyle}>
-        <thead>
-          <tr>
-            <th style={thStyle}>Name</th>
-            <th style={thStyle}>Username</th>
-            <th style={thStyle}>Email</th>
-            <th style={thStyle}>Password</th>
-            <th style={thStyle}>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {customers.map(customer => (
-            <tr key={customer.id}>
-              {editingId === customer.id ? (
-                <>
-                  <td style={tdStyle}>
-                    <input
-                      type="text"
-                      name="name"
-                      value={editFormData.name}
-                      onChange={handleEditFormChange}
-                    />
-                  </td>
-                  <td style={tdStyle}>
-                    <input
-                      type="text"
-                      name="username"
-                      value={editFormData.username}
-                      onChange={handleEditFormChange}
-                    />
-                  </td>
-                  <td style={tdStyle}>
-                    <input
-                      type="email"
-                      name="email"
-                      value={editFormData.email}
-                      onChange={handleEditFormChange}
-                    />
-                  </td>
-                  <td style={tdStyle}>
-                    <input
-                      type="text"
-                      name="password"
-                      value={editFormData.password}
-                      onChange={handleEditFormChange}
-                    />
-                  </td>
-                  <td style={tdStyle}>
-				  <div style={verticalButtonGroup}>
-                    <button style={buttonStyle} onClick={handleSaveClick}>Save</button>
-                    <button style={buttonStyle} onClick={handleCancelClick}>Cancel</button>
-				</div>
-                  </td>
-                </>
-              ) : (
-                <>
-                  <td style={tdStyle}>{customer.name}</td>
-                  <td style={tdStyle}>{customer.username}</td>
-                  <td style={tdStyle}>{customer.email}</td>
-                  <td style={tdStyle}>{customer.password}</td>
-                  <td style={tdStyle}>
-				  <div style={verticalButtonGroup}>
-                    <button style={buttonStyle} onClick={() => handleEditClick(customer)}>Edit</button>
-                    <button style={buttonStyle} onClick={() => handleDeleteClick(customer.id)}>Delete</button>
-					</div>
-                  </td>
-                </>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+									<td style={styles.td}>{customer.name}</td>
+									<td style={styles.td}>{customer.username}</td>
+									<td style={styles.td}>{customer.email}</td>
+									<td style={styles.td}>
+										<button onClick={() => handleEditClick(customer)} style={styles.actionButton}>
+											Edit
+										</button>
+									</td>
+								</>
+							)}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	);
+};
+
+const styles = {
+	container: {
+		padding: '20px',
+		maxWidth: '1000px',
+		margin: '0 auto',
+	},
+	title: {
+		textAlign: 'center',
+		color: '#333',
+		marginBottom: '30px',
+	},
+	table: {
+		width: '100%',
+		borderCollapse: 'collapse',
+		marginBottom: '20px',
+		boxShadow: '0 2px 5px rgba(0,0,0,0.1)',
+	},
+	th: {
+		backgroundColor: '#61728f',
+		color: 'white',
+		padding: '12px',
+		textAlign: 'center'
+	},
+	td: {
+		padding: '12px',
+		borderBottom: '1px solid #ddd',
+	},
+	input: {
+		width: '90%',
+		padding: '8px',
+		borderRadius: '4px',
+		border: '1px solid #ddd',
+	},
+	verticalButtonGroup: {
+		display: 'flex',
+		flexDirection: 'column',
+		gap: '5px',  // Adds vertical spacing between buttons
+		alignItems: 'flex-start', // Aligns buttons to the left
+	},
+	actionButton: {
+
+		backgroundColor: '#4285f4',
+		color: 'white',
+		border: 'none',
+		padding: '4px 8px',
+		width: '60px',
+		borderRadius: '4px',
+		cursor: 'pointer',
+		transition: 'background-color 0.3s',
+	},
+	addButton: {
+		backgroundColor: '#4285f4',
+		color: 'white',
+		border: 'none',
+		padding: '12px 20px',
+		borderRadius: '4px',
+		cursor: 'pointer',
+		fontSize: '16px',
+		display: 'block',
+		margin: '0 auto',
+		transition: 'background-color 0.3s',
+	},
+};
 
 export default ModifyCustomersComponent;
