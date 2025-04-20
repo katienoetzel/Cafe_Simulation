@@ -12,6 +12,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -28,8 +30,10 @@ import edu.ncsu.csc326.wolfcafe.TestUtils;
 import edu.ncsu.csc326.wolfcafe.config.Roles.UserRoles;
 import edu.ncsu.csc326.wolfcafe.dto.RegisterDto;
 import edu.ncsu.csc326.wolfcafe.dto.UserDto;
+import edu.ncsu.csc326.wolfcafe.entity.Role;
 import edu.ncsu.csc326.wolfcafe.entity.User;
 import edu.ncsu.csc326.wolfcafe.mapper.UserMapper;
+import edu.ncsu.csc326.wolfcafe.repository.RoleRepository;
 import edu.ncsu.csc326.wolfcafe.repository.UserRepository;
 
 /**
@@ -47,6 +51,9 @@ class AdminControllerTest {
 
     @Autowired
     private UserRepository userRepository;
+    
+    @Autowired
+    private RoleRepository roleRepository;
 
     /**
      * Test method for
@@ -128,6 +135,9 @@ class AdminControllerTest {
         updatedUser.setName( "New Name" );
         updatedUser.setEmail( user.getEmail() );
         updatedUser.setPassword( "pass" );
+        final Collection<Role> roles = new HashSet<Role>();
+		roles.add(roleRepository.findByName("ROLE_CHEF"));
+        updatedUser.setRoles(roles);
 
         mvc.perform( put( "/api/admin/user" ).contentType( MediaType.APPLICATION_JSON )
                 .content( TestUtils.asJsonString( UserMapper.mapToUser( updatedUser ) ) ) ).andExpect( status().isOk() )
