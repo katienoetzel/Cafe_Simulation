@@ -7,6 +7,8 @@ const RegisterComponent = () => {
     const [username, setUsername] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+	const [errorMessage, setErrorMessage] = useState("");
+	const [successMessage, setSuccessMessage] = useState("");
 
     function handleRegistrationForm(e) {
         e.preventDefault();
@@ -15,10 +17,19 @@ const RegisterComponent = () => {
 
         console.log(register)
 
+		if (!name || name.length == 0 || !email || email.length == 0 || !username || username.length == 0 || !password || password.length == 0) {
+			setErrorMessage("All fields must be filled.");
+			return;
+		}
         registerAPICall(register).then((response) => {
             console.log(response.data)
+			setErrorMessage("");
+			setSuccessMessage("User registered successfully.");
         }).catch(error => {
-            console.error(error)
+            console.error(error);
+			setSuccessMessage("");
+			setErrorMessage(error.response.data.message);
+			
         })
     }
 
@@ -51,7 +62,7 @@ const RegisterComponent = () => {
                             <div className='row mb-3'>
                                 <label className='col-md-3 control-label'>Username</label>
                                 <div className='col-md-9'>
-                                    <input
+                                    <input required
                                         type='text'
                                         name='username'
                                         className='form-control'
@@ -66,7 +77,7 @@ const RegisterComponent = () => {
                             <div className='row mb-3'>
                                 <label className='col-md-3 control-label'>Email</label>
                                 <div className='col-md-9'>
-                                    <input
+                                    <input required
                                         type='text'
                                         name='email'
                                         className='form-control'
@@ -81,7 +92,7 @@ const RegisterComponent = () => {
                             <div className='row mb-3'>
                                 <label className='col-md-3 control-label'>Password</label>
                                 <div className='col-md-9'>
-                                    <input
+                                    <input required
                                         type='password'
                                         name='password'
                                         className='form-control'
@@ -95,6 +106,8 @@ const RegisterComponent = () => {
 
                             <div className='form-group mb-3'>
                                 <button className='btn btn-primary' onClick={(e) => handleRegistrationForm(e)}>Submit</button>
+								<div className="text-danger">{errorMessage}</div>
+								<div className="text-success">{successMessage}</div>
                             </div>
                         </form>
                     </div>

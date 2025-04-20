@@ -8,12 +8,17 @@ const ModifyStaffComponent = () => {
 	const [staffMembers, setStaffMembers] = useState([])
 	const [editingId, setEditingId] = useState(null);
 	//error text
-	    const [errors, setErrors] = useState("")
+	const [errors, setErrors] = useState("")
+	const [finalId, setFinalId] = useState(0)
+	const [newroless, setNewRoless] = useState([{
+		id: 0,
+		name: ''
+	}]);
 	const [editFormData, setEditFormData] = useState({
 		name: '',
-		position: '',
 		username: '',
-		email: ''
+		email: '',
+		password: ''
 	});
 
 	useEffect(() => {
@@ -22,10 +27,20 @@ const ModifyStaffComponent = () => {
 
 	function listStaff() {
 		getStaff().then((response) => {
-			setStaffMembers(response.data)
+			setStaffMembers(response.data),
+			console.log(response.data)
 		}).catch(error => {
 			console.error(error)
 		})
+		
+	}
+	function getRole(name) {
+		if (name == "ROLE_CHEF") {
+			return "Chef"
+		}
+		else {
+			return "Manager"
+		}
 	}
 
 
@@ -34,51 +49,60 @@ const ModifyStaffComponent = () => {
 		setEditingId(staff.id);
 		setEditFormData({
 			name: staff.name,
-			position: staff.position,
 			username: staff.username,
-			email: staff.email
+			email: staff.email,
+			password: staff.password
 		});
+		setFinalId(staff.id)
+		setNewRoless(staff.roles)
 	};
 
 	const handleEditFormChange = (e) => {
 		const { name, value } = e.target;
-		setEditFormData({
-			...editFormData,
-			[name]: value
-		});
+		if (name == "roles") {
+			const newRoles = [...newroless]
+			if (value == "Chef") {
+				newRoles[0] = { id: 2, name: "ROLE_CHEF" }
+				setNewRoless(newRoles)
+			}
+			else if (value == "Manager") {
+				newRoles[0] = { id: 3, name: "ROLE_MANAGER" }
+				setNewRoless(newRoles)
+			}
+			return
+
+		}
+		else {
+			setEditFormData({
+				...editFormData,
+				[name]: value
+			});
+		}
+
 	};
 
 	const handleSaveClick = () => {
-		role = ""
-		if (editFormData.position == "Chef") {
-			role = "ROLE_CHEF"
+		const updatedStaff = {
+			id: finalId,
+			name: editFormData.name,
+			username: editFormData.username,
+			email: editFormData.email,
+			password: editFormData.password,
+			roles: newroless
 		}
-		else if (editFormData == "Manager") {
-			role = "ROLE_MANAGER"
-		}
-		else {
-			setErrors("Position must be Chef or Manager")
-			return
-		}
-		
-		const updatedStaff = staffMembers.map(staff => {
-			if (staff.id === editingId) {
-				return {
-					...staff,
-					name: editFormData.name,
-					position: editFormData.position,
-					username: editFormData.username,
-					email: editFormData.email
-				};
-			}
-			return staff;
-		});
-		editUser(updatedStaff);
+		console.log(updatedStaff)
+		editUser(updatedStaff).then((response) => {
+					console.log(response.data)
+				}).catch(error => {
+					console.error(error)
+				})
 		setEditingId(null);
+		location.reload();
 	};
 
 	const handleDeleteClick = () => {
 		deleteUser(editingId)
+		location.reload()
 		setEditingId(null);
 	};
 
@@ -90,9 +114,9 @@ const ModifyStaffComponent = () => {
 				<thead>
 					<tr>
 						<th style={styles.th}>Name</th>
-						<th style={styles.th}>Position</th>
 						<th style={styles.th}>Username</th>
 						<th style={styles.th}>Email</th>
+						<th style={styles.th}>Role</th>
 						<th style={styles.th}>Actions</th>
 					</tr>
 				</thead>
@@ -106,15 +130,6 @@ const ModifyStaffComponent = () => {
 											type="text"
 											name="name"
 											value={editFormData.name}
-											onChange={handleEditFormChange}
-											style={styles.input}
-										/>
-									</td>
-									<td style={styles.td}>
-										<input
-											type="text"
-											name="position"
-											value={editFormData.position}
 											onChange={handleEditFormChange}
 											style={styles.input}
 										/>
@@ -138,6 +153,15 @@ const ModifyStaffComponent = () => {
 										/>
 									</td>
 									<td style={styles.td}>
+										<input
+											type="text"
+											name="roles"
+											defaultValue={getRole(newroless[0].name)}
+											onChange={handleEditFormChange}
+											style={styles.input}
+										/>
+									</td>
+									<td style={styles.td}>
 										<div style={styles.verticalButtonGroup}>
 											<button onClick={handleSaveClick} style={styles.actionButton}>
 												Save
@@ -150,10 +174,15 @@ const ModifyStaffComponent = () => {
 								</>
 							) : (
 								<>
+
 									<td style={styles.td}>{staff.name}</td>
-									<td style={styles.td}>{staff.position}</td>
 									<td style={styles.td}>{staff.username}</td>
 									<td style={styles.td}>{staff.email}</td>
+									{staff.roles.map((role) => (
+
+										<td key={role.id} style={styles.td}>{getRole(role.name)}</td>
+									))}
+
 									<td style={styles.td}>
 										<button onClick={() => handleEditClick(staff)} style={styles.actionButton}>
 											Edit
@@ -197,7 +226,7 @@ const styles = {
 		backgroundColor: '#61728f',
 		color: 'white',
 		padding: '12px',
-		textAlign: 'left',
+		textAlign: 'center'
 	},
 	td: {
 		padding: '12px',

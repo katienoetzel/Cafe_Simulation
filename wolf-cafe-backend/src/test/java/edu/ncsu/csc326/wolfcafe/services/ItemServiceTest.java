@@ -11,9 +11,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import edu.ncsu.csc326.wolfcafe.dto.ItemDto;
 import edu.ncsu.csc326.wolfcafe.exception.ResourceNotFoundException;
+import edu.ncsu.csc326.wolfcafe.repository.InventoryRepository;
 import edu.ncsu.csc326.wolfcafe.repository.ItemRepository;
 import edu.ncsu.csc326.wolfcafe.service.ItemService;
 
@@ -24,11 +26,19 @@ import edu.ncsu.csc326.wolfcafe.service.ItemService;
 class ItemServiceTest {
 
     @Autowired
-    private ItemService    itemService;
+    private ItemService         itemService;
 
     /** Reference to recipe repository */
     @Autowired
-    private ItemRepository itemRepository;
+    private ItemRepository      itemRepository;
+
+    /** Reference to InventoryService (and InventoryServiceImpl). */
+    // @Autowired
+    // private InventoryService inventoryService;
+
+    /** Reference to inventory repository */
+    @Autowired
+    private InventoryRepository inventoryRepository;
 
     /**
      * Sets up the test case.
@@ -39,6 +49,8 @@ class ItemServiceTest {
     @BeforeEach
     public void setUp () throws Exception {
         itemRepository.deleteAll();
+
+        inventoryRepository.deleteAll();
     }
 
     /**
@@ -69,21 +81,29 @@ class ItemServiceTest {
      * Test method for updating item
      */
     @Test
+    @Transactional
     public void testUpdateItem () {
-        final ItemDto i1 = new ItemDto( 0L, "Water", 1.0, 10 );
+        final ItemDto i1 = new ItemDto( 0L, "Cheese", 1.0, 10 );
         final ItemDto returnedI1 = itemService.addItem( i1 );
-        final ItemDto i2 = new ItemDto( 1L, "Milk", 2.0, 10 );
+        final ItemDto i2 = new ItemDto( 1L, "Sponge", 2.0, 10 );
 
         final ItemDto retrievedItem = itemService.getItem( returnedI1.getId() );
         assertAll( "Item contents", () -> assertEquals( returnedI1.getId(), retrievedItem.getId() ),
-                () -> assertEquals( "Water", retrievedItem.getName() ),
+                () -> assertEquals( "Cheese", retrievedItem.getName() ),
                 () -> assertEquals( 1.0, retrievedItem.getPrice() ) );
 
+        /**
+         * final Map<String, Integer> ingredients = new HashMap<String,
+         * Integer>(); ingredients.put( i1.getName(), 33 ); final InventoryDto
+         * inventoryDto = new InventoryDto( 1L, ingredients );
+         *
+         * inventoryService.createInventory( inventoryDto );
+         */
         itemService.updateItem( returnedI1.getId(), i2 );
 
         final ItemDto retrievedItem2 = itemService.getItem( returnedI1.getId() );
         assertAll( "Item contents", () -> assertEquals( returnedI1.getId(), retrievedItem2.getId() ),
-                () -> assertEquals( "Milk", retrievedItem2.getName() ),
+                () -> assertEquals( "Sponge", retrievedItem2.getName() ),
                 () -> assertEquals( 2.0, retrievedItem2.getPrice() ) );
     }
 
