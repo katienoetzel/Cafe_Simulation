@@ -6,6 +6,7 @@ const LoginComponent = () => {
 
     const [usernameOrEmail, setUsernameOrEmail] = useState('')
     const [password, setPassword] = useState('')
+	const [errorMessage, setErrorMessage] = useState('');
 
     const navigator = useNavigate()
 	const isCustomer = isCustomerUser()
@@ -20,6 +21,7 @@ const LoginComponent = () => {
 
         await loginAPICall(usernameOrEmail, password).then((response) => {
             console.log(response.data)
+			setErrorMessage("");
 	
             // const token = 'Basic ' + window.btoa(usernameOrEmail + ':' + password);
             const token = 'Bearer ' + response.data.accessToken
@@ -46,6 +48,7 @@ const LoginComponent = () => {
             window.location.reload(false)
         }).catch(error => {
             console.error('ERROR1' + error)
+			setErrorMessage("Invalid username or password.");
         })
     }
 
@@ -93,6 +96,7 @@ const LoginComponent = () => {
 
                             <div className='form-group mb-3'>
                                 <button className='btn btn-primary' onClick={(e) => handleLoginForm(e)}>Submit</button>
+								<div className="text-danger">{errorMessage}</div>
                             </div>
                         </form>
                     </div>
